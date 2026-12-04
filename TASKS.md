@@ -159,6 +159,20 @@ See `docs/verification/hardening.md` and `docs/deployment/operations.md`. Real b
 
 See `docs/verification/feature-modules.md`. Real browser rendering/E2E, live PostgreSQL, hosted operation, remote CI and anonymous public live inference remain separate gates.
 
+## Official game portraits and icons — 2026-12-04
+
+- [x] Verify actual official Data Dragon contracts/releases, including archived legacy exports and the new square champion icons; use no unverified third-party artwork.
+- [x] Add a frontend-only game-assets feature with seven reviewed Portuguese catalog snapshots, provenance/hashes, explicit offline-checked refresh pipeline and lazy typed loading for sets 13/15/16/18/19.
+- [x] Resolve exact/uniquely cased IDs within the requested set, preserve authored demo alias isolation and canonical observations; unknown/ambiguous/unavailable assets retain readable fallbacks.
+- [x] Apply champion portraits/stars to every observed final unit in history; add trait/champion/named-item images to match detail and overview while preserving metrics, filters and links.
+- [x] Configure restricted Next.js image optimization, reserved dimensions, keyboard/tooltips/Escape and image/import-failure fallback; update privacy disclosure for official image fetching.
+- [x] Verify 182 API tests (2 optional PostgreSQL skips), 26 frontend tests, Ruff/format/mypy, web lint/types/format/build and offline metadata validation; no new dependencies.
+- [x] Verify 21 official CDN image samples and two actual local optimized-image responses, plus local app HTTP smoke. No live Riot match lookup or AI/embedding call used.
+- [x] Update ADR 0009, architecture, README, actual verification and interview notes; no database migration, publication or remote push.
+- [ ] Real-browser desktop/mobile/visual interaction QA: supported browser selection reports unavailable and discovery list is empty. DOM and HTTP checks passed; unknown scopes and missing official assets remain explicit fallbacks.
+
+See `docs/verification/game-assets.md`. The reviewed catalog requires explicit updates; it is not universal historical/current-meta coverage.
+
 ## Phase 6 — Later
 
 ### Operational follow-up — 2026-12-04

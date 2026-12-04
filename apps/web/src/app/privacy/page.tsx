@@ -42,6 +42,12 @@ export default function PrivacyPage() {
           </a>
           . Não envie credenciais ou informações pessoais nas perguntas.
         </p>
+        <h2>Imagens do jogo</h2>
+        <p>
+          Retratos e ícones vêm do catálogo oficial Data Dragon da Riot. O servidor do site pode
+          buscar e armazenar essas imagens em cache. Essas consultas usam apenas a versão e o
+          arquivo da imagem, sem enviar seu Riot ID, histórico ou conversas.
+        </p>
         <h2>Navegador e registros</h2>
         <p>
           O navegador pode guardar o perfil escolhido e um identificador anônimo de sessão para o

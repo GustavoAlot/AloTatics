@@ -1,0 +1,121 @@
+.game-asset {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  vertical-align: middle;
+}
+.game-asset-visual {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid #59476c;
+  border-radius: 7px;
+  background: #231d2d;
+}
+.game-asset-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.game-asset-trait .game-asset-visual {
+  border-color: #46414f;
+  background: #282532;
+}
+.game-asset-image-trait,
+.game-asset-image-item {
+  object-fit: contain;
+  padding: 3px;
+}
+.game-asset-fallback {
+  color: #d3c3e8;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.game-asset-name {
+  overflow-wrap: anywhere;
+}
+.game-asset-fallback-label {
+  max-width: 64px;
+  color: #d3c3e8;
+  font-size: 0.65rem;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.game-asset-compact {
+  position: relative;
+  flex-direction: column;
+  gap: 3px;
+  border-radius: 7px;
+  outline-offset: 4px;
+}
+.game-asset-stars {
+  display: block;
+  color: #d4c28b;
+  font-size: 0.65rem;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.game-asset-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: 10;
+  width: max-content;
+  max-width: 220px;
+  padding: 7px 10px;
+  background: #19151f;
+  border: 1px solid #665278;
+  border-radius: 6px;
+  color: #f3edf9;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  box-shadow: 0 6px 16px #0006;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  visibility: hidden;
+}
+.game-asset-compact:hover .game-asset-tooltip,
+.game-asset-compact:focus-visible .game-asset-tooltip {
+  visibility: visible;
+}
+.game-asset-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+.champion-lineup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 225px;
+  max-width: 420px;
+  padding: 4px 0 12px;
+}
+.unit-card .game-asset-compact {
+  margin-bottom: 6px;
+}
+.unit-card .unit-equipment {
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.unit-equipment .game-asset-name {
+  font-size: 0.75rem;
+}
+.unit-equipment:empty {
+  display: none;
+}
+@media (max-width: 700px) {
+  .champion-lineup {
+    min-width: 200px;
+    max-width: 290px;
+  }
+}

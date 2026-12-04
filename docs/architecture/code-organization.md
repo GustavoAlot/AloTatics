@@ -35,6 +35,7 @@ apps/web/src/
 | Corpus, embedding compatibility or retrieval | `modules/knowledge` | `features/knowledge` |
 | Shared generation quota/reservation/recovery | `modules/generation/repository.py` | Common execution schema in `shared/contracts/generation.ts` |
 | Execution/evaluation reading or private audit | `modules/activity` | Internal source only; no player route |
+| Official game portraits, labels and icon resolution | Explicit key-free snapshot compiler in `scripts/build_game_asset_catalogs.py`; no API/DB layer needed | `features/game-assets` with reviewed catalogs, loader, renderer and safe fallback |
 | HTTP timeout/error/session handling | Shared HTTP policy and `core` | `shared/http.ts` |
 | Database engine or new migration | `infrastructure/database.py`, feature models, `migrations` | No database access from web |
 

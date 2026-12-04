@@ -3,6 +3,17 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  images: {
+    remotePatterns: ["tft-champion", "tft-trait", "tft-item"].map((group) => ({
+      protocol: "https" as const,
+      hostname: "ddragon.leagueoflegends.com",
+      port: "",
+      pathname: `/cdn/*/img/${group}/*`,
+      search: "",
+    })),
+    maximumRedirects: 0,
+    maximumResponseBody: 5_000_000,
+  },
   headers() {
     return [
       {

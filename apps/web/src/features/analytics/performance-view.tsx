@@ -7,6 +7,7 @@ import { usePlayer } from "@/features/players/player-provider";
 import { SiteFooter } from "@/shared/components/site-footer";
 import type { Dashboard } from "@/features/analytics/contracts";
 import type { Match } from "@/features/players/contracts";
+import { GameAsset } from "@/features/game-assets/game-asset";
 function Metrics({ data }: { data: Dashboard }) {
   const cards = [
     {
@@ -49,7 +50,15 @@ function Metrics({ data }: { data: Dashboard }) {
     </div>
   );
 }
-export function MatchTable({ matches, playerId }: { matches: Match[]; playerId: string }) {
+export function MatchTable({
+  matches,
+  playerId,
+  demo = false,
+}: {
+  matches: Match[];
+  playerId: string;
+  demo?: boolean;
+}) {
   return (
     <div className="table-scroll">
       <table className="match-table">
@@ -90,19 +99,34 @@ export function MatchTable({ matches, playerId }: { matches: Match[]; playerId: 
                   </small>
                 </td>
                 <td>
-                  <div className="unit-line">
-                    {match.units.slice(0, 5).map((unit, i) => (
-                      <span
+                  <div className="champion-lineup">
+                    {match.units.map((unit, i) => (
+                      <GameAsset
                         key={`${unit.character_id}-${i}`}
-                        title={`${displayId(unit.character_id)} · ${unit.tier} estrelas`}
-                      >
-                        {displayId(unit.character_id)}
-                      </span>
+                        kind="champion"
+                        id={unit.character_id}
+                        scope={{ set_number: match.set_number, patch: match.patch, demo }}
+                        compact
+                        size={40}
+                        stars={unit.tier}
+                      />
                     ))}
-                    {match.units.length > 5 && <small>+{match.units.length - 5}</small>}
                   </div>
                 </td>
-                <td>{dominant ? displayId(dominant.name) : "Não informada"}</td>
+                <td>
+                  {dominant ? (
+                    <>
+                      <GameAsset
+                        kind="trait"
+                        id={dominant.name}
+                        scope={{ set_number: match.set_number, patch: match.patch, demo }}
+                      />
+                      <small>{dominant.num_units} unidades</small>
+                    </>
+                  ) : (
+                    "Não informada"
+                  )}
+                </td>
                 <td>{match.level}</td>
                 <td>
                   <Link
@@ -239,7 +263,15 @@ function GroupTables({ data }: { data: Dashboard }) {
               {data.compositions.map((group) => (
                 <tr key={group.key}>
                   <td>
-                    {displayId(group.label)}
+                    <GameAsset
+                      kind="trait"
+                      id={group.label}
+                      scope={{
+                        set_number: Number(group.key.split(":")[0]),
+                        patch: group.key.split(":")[1],
+                        demo: data.player.source === "demo",
+                      }}
+                    />
                     <small>
                       Set {group.key.split(":")[0]} · {group.key.split(":")[1]}
                     </small>
@@ -291,24 +323,48 @@ function Frequencies({ data }: { data: Dashboard }) {
   return (
     <div className="frequency-grid">
       {[
-        { title: "Sinergias frequentes", values: data.traits },
-        { title: "Unidades recorrentes", values: data.units },
-        { title: "Itens recorrentes", values: data.items },
-      ].map(({ title, values }) => (
+        { title: "Sinergias frequentes", values: data.traits, kind: "trait" as const },
+        { title: "Unidades recorrentes", values: data.units, kind: "champion" as const },
+        { title: "Itens recorrentes", values: data.items, kind: "item" as const },
+      ].map(({ title, values, kind }) => (
         <section className="panel" key={title}>
           <div className="panel-heading">
             <h2>{title}</h2>
           </div>
           <ul className="frequency-list">
-            {values.slice(0, 6).map((item) => (
-              <li key={item.name}>
-                <span>{displayId(item.name)}</span>
-                <strong>
-                  {item.count}
-                  <small> partidas</small>
-                </strong>
-              </li>
-            ))}
+            {values.slice(0, 6).map((item) => {
+              const observed =
+                data.matches.find((match) =>
+                  kind === "trait"
+                    ? match.traits.some((trait) => trait.name === item.name)
+                    : kind === "champion"
+                      ? match.units.some((unit) => unit.character_id === item.name)
+                      : match.units.some((unit) => unit.item_names.includes(item.name)),
+                ) || data.matches[0];
+              return (
+                <li key={item.name}>
+                  <span>
+                    {observed ? (
+                      <GameAsset
+                        kind={kind}
+                        id={item.name}
+                        scope={{
+                          set_number: observed.set_number,
+                          patch: observed.patch,
+                          demo: data.player.source === "demo",
+                        }}
+                      />
+                    ) : (
+                      displayId(item.name)
+                    )}
+                  </span>
+                  <strong>
+                    {item.count}
+                    <small> partidas</small>
+                  </strong>
+                </li>
+              );
+            })}
           </ul>
           {values.length === 0 && (
             <p className="chart-caption">Nenhum dado informado nesta amostra.</p>
@@ -363,7 +419,11 @@ export function PerformanceView({ historyOnly = false }: { historyOnly?: boolean
                 {dashboard.matches.length} de até {filters.limit} selecionadas
               </span>
             </div>
-            <MatchTable matches={dashboard.matches} playerId={dashboard.player.id} />
+            <MatchTable
+              matches={dashboard.matches}
+              playerId={dashboard.player.id}
+              demo={dashboard.player.source === "demo"}
+            />
           </section>
           <p className="history-note">
             Atualizado em {date(dashboard.synced_at)} · {dashboard.excluded_matches} partidas fora

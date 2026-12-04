@@ -1,0 +1,1690 @@
+{
+  "set": 13,
+  "version": "14.24.1",
+  "locale": "pt_BR",
+  "captured_at": "2026-12-04T20:30:51.691538Z",
+  "sources": [
+    {
+      "url": "https://ddragon.leagueoflegends.com/cdn/14.24.1/data/pt_BR/tft-champion.json",
+      "sha256": "20c023cd15251e17ccc8fd14ee9e1452283459bb6559cb4a3be6c74ff8dbe7cd"
+    },
+    {
+      "url": "https://ddragon.leagueoflegends.com/cdn/14.24.1/data/pt_BR/tft-trait.json",
+      "sha256": "6715b9ce2cd5f2334ec81cee9a3f161faa7e9c52950d38c3f703e66b741a8865"
+    },
+    {
+      "url": "https://ddragon.leagueoflegends.com/cdn/14.24.1/data/pt_BR/tft-item.json",
+      "sha256": "aa49117b18f27ddf6e74abb0a0b5e8a215b38b9c02da865f9cd738b6ff0fcd65"
+    }
+  ],
+  "champion": {
+    "TFT13_Akali": {
+      "name": "Akali",
+      "file": "TFT13_Akali.TFT_Set13.png"
+    },
+    "TFT13_Ambessa": {
+      "name": "Ambessa",
+      "file": "TFT13_Ambessa.TFT_Set13.png"
+    },
+    "TFT13_Amumu": {
+      "name": "Amumu",
+      "file": "TFT13_Amumu.TFT_Set13.png"
+    },
+    "TFT13_Beardy": {
+      "name": "Loris",
+      "file": "TFT13_Beardy.TFT_Set13.png"
+    },
+    "TFT13_Blitzcrank": {
+      "name": "Blitzcrank",
+      "file": "TFT13_Blitzcrank.TFT_Set13.png"
+    },
+    "TFT13_Blue": {
+      "name": "Powder",
+      "file": "TFT13_Blue.TFT_Set13.png"
+    },
+    "TFT13_Caitlyn": {
+      "name": "Caitlyn",
+      "file": "TFT13_Caitlyn.TFT_Set13.png"
+    },
+    "TFT13_Camille": {
+      "name": "Camille",
+      "file": "TFT13_Camille.TFT_Set13.png"
+    },
+    "TFT13_Cassiopeia": {
+      "name": "Cassiopeia",
+      "file": "TFT13_Cassiopeia.TFT_Set13.png"
+    },
+    "TFT13_Chainsaw": {
+      "name": "Renni",
+      "file": "TFT13_Chainsaw.TFT_Set13.png"
+    },
+    "TFT13_Corki": {
+      "name": "Corki",
+      "file": "TFT13_Corki.TFT_Set13.png"
+    },
+    "TFT13_Darius": {
+      "name": "Darius",
+      "file": "TFT13_Darius.TFT_Set13.png"
+    },
+    "TFT13_DrMundo": {
+      "name": "Dr. Mundo",
+      "file": "TFT13_DrMundo.TFT_Set13.png"
+    },
+    "TFT13_Draven": {
+      "name": "Draven",
+      "file": "TFT13_Draven.TFT_Set13.png"
+    },
+    "TFT13_Ekko": {
+      "name": "Ekko",
+      "file": "TFT13_Ekko.TFT_Set13.png"
+    },
+    "TFT13_Elise": {
+      "name": "Elise",
+      "file": "TFT13_Elise.TFT_Set13.png"
+    },
+    "TFT13_Ezreal": {
+      "name": "Ezreal",
+      "file": "TFT13_Ezreal.TFT_Set13.png"
+    },
+    "TFT13_Fish": {
+      "name": "Steb",
+      "file": "TFT13_Fish.TFT_Set13.png"
+    },
+    "TFT13_FlyGuy": {
+      "name": "Scar",
+      "file": "TFT13_Flyguy.TFT_Set13.png"
+    },
+    "TFT13_Gangplank": {
+      "name": "Gangplank",
+      "file": "TFT13_Gangplank.TFT_Set13.png"
+    },
+    "TFT13_Garen": {
+      "name": "Garen",
+      "file": "TFT13_Garen.TFT_Set13.png"
+    },
+    "TFT13_Gremlin": {
+      "name": "Smeech",
+      "file": "TFT13_Gremlin.TFT_Set13.png"
+    },
+    "TFT13_Heimerdinger": {
+      "name": "Heimerdinger",
+      "file": "TFT13_Heimerdinger.TFT_Set13.png"
+    },
+    "TFT13_Illaoi": {
+      "name": "Illaoi",
+      "file": "TFT13_Illaoi.TFT_Set13.png"
+    },
+    "TFT13_Irelia": {
+      "name": "Irelia",
+      "file": "TFT13_Irelia.TFT_Set13.png"
+    },
+    "TFT13_Jayce": {
+      "name": "Jayce",
+      "file": "TFT13_Jayce.TFT_Set13.png"
+    },
+    "TFT13_Jinx": {
+      "name": "Jinx",
+      "file": "TFT13_Jinx.TFT_Set13.png"
+    },
+    "TFT13_KogMaw": {
+      "name": "Kog'Maw",
+      "file": "TFT13_KogMaw.TFT_Set13.png"
+    },
+    "TFT13_LeBlanc": {
+      "name": "LeBlanc",
+      "file": "TFT13_LeBlanc.TFT_Set13.png"
+    },
+    "TFT13_Leona": {
+      "name": "Leona",
+      "file": "TFT13_Leona.TFT_Set13.png"
+    },
+    "TFT13_Lieutenant": {
+      "name": "Sevika",
+      "file": "TFT13_Lieutenant.TFT_Set13.png"
+    },
+    "TFT13_Lux": {
+      "name": "Lux",
+      "file": "TFT13_Lux.TFT_Set13.png"
+    },
+    "TFT13_Malzahar": {
+      "name": "Malzahar",
+      "file": "TFT13_Malzahar.TFT_Set13.png"
+    },
+    "TFT13_MissMage": {
+      "name": "Mel",
+      "file": "TFT13_MissMage.TFT_Set13_Evolved.png"
+    },
+    "TFT13_Mordekaiser": {
+      "name": "Mordekaiser",
+      "file": "TFT13_Mordekaiser.TFT_Set13.png"
+    },
+    "TFT13_Morgana": {
+      "name": "Morgana",
+      "file": "TFT13_Morgana.TFT_Set13.png"
+    },
+    "TFT13_Nami": {
+      "name": "Nami",
+      "file": "TFT13_Nami.TFT_Set13.png"
+    },
+    "TFT13_Nocturne": {
+      "name": "Nocturne",
+      "file": "TFT13_Nocturne.TFT_Set13.png"
+    },
+    "TFT13_NunuWillump": {
+      "name": "Nunu e Willump",
+      "file": "TFT13_NunuWillump.TFT_Set13.png"
+    },
+    "TFT13_Prime": {
+      "name": "Vander",
+      "file": "TFT13_Prime.TFT_Set13.png"
+    },
+    "TFT13_Red": {
+      "name": "Violet",
+      "file": "TFT13_Red.TFT_Set13.png"
+    },
+    "TFT13_Rell": {
+      "name": "Rell",
+      "file": "TFT13_Rell.TFT_Set13.png"
+    },
+    "TFT13_RenataGlasc": {
+      "name": "Renata Glasc",
+      "file": "TFT13_RenataGlasc.TFT_Set13.png"
+    },
+    "TFT13_Rumble": {
+      "name": "Rumble",
+      "file": "TFT13_Rumble.TFT_Set13.png"
+    },
+    "TFT13_Sett": {
+      "name": "Sett",
+      "file": "TFT13_Sett.TFT_Set13.png"
+    },
+    "TFT13_Shooter": {
+      "name": "Maddie",
+      "file": "TFT13_Shooter.TFT_Set13.png"
+    },
+    "TFT13_Silco": {
+      "name": "Silco",
+      "file": "TFT13_Silco.TFT_Set13.png"
+    },
+    "TFT13_Singed": {
+      "name": "Singed",
+      "file": "TFT13_Singed.TFT_Set13.png"
+    },
+    "TFT13_Swain": {
+      "name": "Swain",
+      "file": "TFT13_Swain.TFT_Set13.png"
+    },
+    "TFT13_Tristana": {
+      "name": "Tristana",
+      "file": "TFT13_Tristana.TFT_Set13.png"
+    },
+    "TFT13_Trundle": {
+      "name": "Trundle",
+      "file": "TFT13_Trundle.TFT_Set13.png"
+    },
+    "TFT13_TwistedFate": {
+      "name": "Twisted Fate",
+      "file": "TFT13_TwistedFate.TFT_Set13.png"
+    },
+    "TFT13_Twitch": {
+      "name": "Twitch",
+      "file": "TFT13_Twitch.TFT_Set13.png"
+    },
+    "TFT13_Urgot": {
+      "name": "Urgot",
+      "file": "TFT13_Urgot.TFT_Set13.png"
+    },
+    "TFT13_Vex": {
+      "name": "Vex",
+      "file": "TFT13_Vex.TFT_Set13.png"
+    },
+    "TFT13_Vi": {
+      "name": "Vi",
+      "file": "TFT13_Vi.TFT_Set13.png"
+    },
+    "TFT13_Viktor": {
+      "name": "Viktor",
+      "file": "TFT13_Viktor.TFT_Set13_Evolved.png"
+    },
+    "TFT13_Vladimir": {
+      "name": "Vladimir",
+      "file": "TFT12_Vladimir.TFT_Set13.png"
+    },
+    "TFT13_Warwick": {
+      "name": "Warwick",
+      "file": "TFT13_Warwick.TFT_Set13_Evolved.png"
+    },
+    "TFT13_Zeri": {
+      "name": "Zeri",
+      "file": "TFT13_Zeri.TFT_Set13.png"
+    },
+    "TFT13_Ziggs": {
+      "name": "Ziggs",
+      "file": "TFT13_Ziggs.TFT_Set13.png"
+    },
+    "TFT13_Zoe": {
+      "name": "Zoe",
+      "file": "TFT13_Zoe.TFT_Set13.png"
+    },
+    "TFT13_Zyra": {
+      "name": "Zyra",
+      "file": "TFT13_Zyra.TFT_Set13.png"
+    }
+  },
+  "trait": {
+    "TFT13_Academy": {
+      "name": "Acadêmico",
+      "file": "Trait_Icon_13_Academy.TFT_Set13.png"
+    },
+    "TFT13_Ambassador": {
+      "name": "Emissário",
+      "file": "Trait_Icon_13_Diplomat.TFT_Set13.png"
+    },
+    "TFT13_Ambusher": {
+      "name": "Emboscador",
+      "file": "Trait_Icon_13_Ambusher.TFT_Set13.png"
+    },
+    "TFT13_BloodHunter": {
+      "name": "Caçada Sangrenta",
+      "file": "Trait_Icon_13_BloodHunter.TFT_Set13.png"
+    },
+    "TFT13_Bruiser": {
+      "name": "Brutamontes",
+      "file": "Trait_Icon_6_Bruiser.png"
+    },
+    "TFT13_Cabal": {
+      "name": "Rosa Negra",
+      "file": "Trait_Icon_13_Cabal.TFT_Set13.png"
+    },
+    "TFT13_Challenger": {
+      "name": "Célere",
+      "file": "Trait_Icon_13_Quickstriker.TFT_Set13.png"
+    },
+    "TFT13_Crime": {
+      "name": "Barão da Química",
+      "file": "Trait_Icon_13_Crime.TFT_Set13.png"
+    },
+    "TFT13_Experiment": {
+      "name": "Experimento",
+      "file": "Trait_Icon_13_Experiment.TFT_Set13.png"
+    },
+    "TFT13_Family": {
+      "name": "Família",
+      "file": "Trait_Icon_13_Family.TFT_Set13.png"
+    },
+    "TFT13_FormSwapper": {
+      "name": "Trocaformas",
+      "file": "Trait_Icon_13_FormSwapper.TFT_Set13.png"
+    },
+    "TFT13_Hextech": {
+      "name": "Autômato",
+      "file": "Trait_Icon_13_Automata.TFT_Set13.png"
+    },
+    "TFT13_HighRoller": {
+      "name": "Apostadora",
+      "file": "Trait_Icon_13_HighRoller.TFT_Set13.png"
+    },
+    "TFT13_Hoverboard": {
+      "name": "Fogolume",
+      "file": "Trait_Icon_13_Hoverboard.TFT_Set13.png"
+    },
+    "TFT13_Infused": {
+      "name": "Dominador",
+      "file": "Trait_Icon_13_Dominator.TFT_Set13.png"
+    },
+    "TFT13_Invoker": {
+      "name": "Visionário",
+      "file": "Trait_Icon_13_Visionary.TFT_Set13.png"
+    },
+    "TFT13_JunkerKing": {
+      "name": "Rei da Sucata",
+      "file": "Trait_Icon_13_JunkerKing.TFT_Set13.png"
+    },
+    "TFT13_MachineHerald": {
+      "name": "Arauto das Máquinas",
+      "file": "Trait_Icon_13_MachineHerald.TFT_Set13.png"
+    },
+    "TFT13_Martialist": {
+      "name": "Artilharia",
+      "file": "Trait_Icon_13_Artillerist.TFT_Set13.png"
+    },
+    "TFT13_MissMageTrait": {
+      "name": "Maga Banida",
+      "file": "Trait_Icon_13_BanishedMage.TFT_Set13.png"
+    },
+    "TFT13_Pugilist": {
+      "name": "Lutador Feroz",
+      "file": "Trait_Icon_13_PitFighter.TFT_Set13.png"
+    },
+    "TFT13_RammusTrait": {
+      "name": "Rammus",
+      "file": "Trait_Icon_8_Threat.png"
+    },
+    "TFT13_Rebel": {
+      "name": "Rebelde",
+      "file": "Trait_Icon_13_Rebel.TFT_Set13.png"
+    },
+    "TFT13_Scrap": {
+      "name": "Sucateiro",
+      "file": "Trait_Icon_6_Scrap.png"
+    },
+    "TFT13_Sniper": {
+      "name": "Atirador de Elite",
+      "file": "Trait_Icon_6_Sniper.png"
+    },
+    "TFT13_Sorcerer": {
+      "name": "Feiticeiro",
+      "file": "Trait_Icon_3_Sorcerer.png"
+    },
+    "TFT13_Squad": {
+      "name": "Defensor",
+      "file": "Trait_Icon_13_Squad.TFT_Set13.png"
+    },
+    "TFT13_Teamup_Betrayal": {
+      "name": "Traição",
+      "file": "TeamUp_Trait_Betrayal.TFT_Set13.png"
+    },
+    "TFT13_Teamup_BloodBrothers": {
+      "name": "O Que Poderia Ter Sido",
+      "file": "TeamUp_Trait_BloodBrothers.TFT_Set13.png"
+    },
+    "TFT13_Teamup_Geniuses": {
+      "name": "Gênios",
+      "file": "TeamUp_Trait_Geniuses.TFT_Set13.png"
+    },
+    "TFT13_Teamup_Menaces": {
+      "name": "Ameaças",
+      "file": "TeamUp_Trait_Menaces.TFT_Set13.png"
+    },
+    "TFT13_Teamup_Mentorship": {
+      "name": "Lei Marcial",
+      "file": "TeamUp_Trait_Mentorship.TFT_Set13.png"
+    },
+    "TFT13_Teamup_Reunion": {
+      "name": "Reunião",
+      "file": "TeamUp_Trait_Reunion.TFT_Set13.png"
+    },
+    "TFT13_Teamup_Sisters": {
+      "name": "Irmãs",
+      "file": "TeamUp_Trait_Sisters.TFT_Set13.png"
+    },
+    "TFT13_Teamup_UnlikelyDuo": {
+      "name": "Dupla Improvável",
+      "file": "TeamUp_Trait_UnlikelyDuo.TFT_Set13.png"
+    },
+    "TFT13_Titan": {
+      "name": "Sentinela",
+      "file": "Trait_Icon_10_Warden.png"
+    },
+    "TFT13_Warband": {
+      "name": "Conquistador",
+      "file": "Trait_Icon_13_Conqueror.TFT_Set13.png"
+    },
+    "TFT13_Watcher": {
+      "name": "Observador",
+      "file": "Trait_Icon_13_Watcher.TFT_Set13.png"
+    }
+  },
+  "item": {
+    "TFT11_Item_ThiefsGlovesSupport": {
+      "name": "Luvas do Cúmplice",
+      "file": "TFT11_Item_ThiefsGlovesSupport.png"
+    },
+    "TFT12_Doodad_Test001": {
+      "name": "Vampirismo I",
+      "file": "TFT12_Doodad_Test001.png"
+    },
+    "TFT12_Doodad_Test002": {
+      "name": "Coração do Vazio",
+      "file": "TFT12_Doodad_Test002.png"
+    },
+    "TFT12_Item_ArcanaEmblemItem": {
+      "name": "Emblema de Arcana",
+      "file": "TFT12_Item_ArcanaEmblemItem.png"
+    },
+    "TFT12_Item_Arcana_Signifier": {
+      "name": "Significante Arcana",
+      "file": "TFT12_Item_Arcana_Signifier.png"
+    },
+    "TFT12_Item_BastionEmblemItem": {
+      "name": "Emblema de Bastião",
+      "file": "TFT12_Item_BastionEmblemItem.png"
+    },
+    "TFT12_Item_BlasterEmblemItem": {
+      "name": "Emblema de Detonador",
+      "file": "TFT12_Item_BlasterEmblemItem.png"
+    },
+    "TFT12_Item_Bound_LightSnack": {
+      "name": "Lanchinho",
+      "file": "TFT12_Item_Bound_LightSnack.png"
+    },
+    "TFT12_Item_ChronoEmblemItem": {
+      "name": "Emblema de Temporal",
+      "file": "TFT12_Item_ChronoEmblemItem.png"
+    },
+    "TFT12_Item_EldritchEmblemItem": {
+      "name": "Emblema de Macabro",
+      "file": "TFT12_Item_EldritchEmblemItem.png"
+    },
+    "TFT12_Item_FaerieEmblemItem": {
+      "name": "Emblema de Fada",
+      "file": "TFT12_Item_FaerieEmblemItem.png"
+    },
+    "TFT12_Item_Faerie_Armor": {
+      "name": "Armadura da Guarda da Rainha",
+      "file": "TFT12_Item_Faerie_Armor.png"
+    },
+    "TFT12_Item_Faerie_ArmorRadiant": {
+      "name": "Armadura da Devoção Eterna",
+      "file": "TFT12_Item_Faerie_ArmorRadiant.png"
+    },
+    "TFT12_Item_Faerie_QueensCrown": {
+      "name": "Coroa da Rainha das Fadas",
+      "file": "TFT12_Item_Faerie_QueensCrown.png"
+    },
+    "TFT12_Item_Faerie_QueensCrownRadiant": {
+      "name": "Coroa do Monarca Eterno",
+      "file": "TFT12_Item_Faerie_QueensCrownRadiant.png"
+    },
+    "TFT12_Item_FrostEmblemItem": {
+      "name": "Emblema de Congelado",
+      "file": "TFT12_Item_FrostEmblemItem.png"
+    },
+    "TFT12_Item_HoneymancyEmblemItem": {
+      "name": "Emblema de Melmancia",
+      "file": "TFT12_Item_HoneymancyEmblemItem.png"
+    },
+    "TFT12_Item_HunterEmblemItem": {
+      "name": "Emblema de Caçador",
+      "file": "TFT12_Item_HunterEmblemItem.png"
+    },
+    "TFT12_Item_IncantorEmblemItem": {
+      "name": "Emblema de Mágico",
+      "file": "TFT12_Item_IncantorEmblemItem.png"
+    },
+    "TFT12_Item_MageEmblemItem": {
+      "name": "Emblema de Mago",
+      "file": "TFT12_Item_MageEmblemItem.png"
+    },
+    "TFT12_Item_MilioThreeStar_CursedGuinsoosRageblade": {
+      "name": "Lâmina da Fúria de Guinsoo Amaldiçoada",
+      "file": "TFT12_Item_MilioThreeStar_CursedGuinsoosRageblade.png"
+    },
+    "TFT12_Item_MilioThreeStar_CursedHextechGunblade": {
+      "name": "Pistola Laminar Hextec Amaldiçoada",
+      "file": "TFT12_Item_MilioThreeStar_CursedHextechGunblade.png"
+    },
+    "TFT12_Item_MilioThreeStar_CursedQuicksilver": {
+      "name": "Mercúrio Amaldiçoado",
+      "file": "TFT12_Item_MilioThreeStar_CursedQuicksilver.png"
+    },
+    "TFT12_Item_MultistrikerEmblemItem": {
+      "name": "Emblema de Multiataque",
+      "file": "TFT12_Item_MultistrikerEmblemItem.png"
+    },
+    "TFT12_Item_PortalEmblemItem": {
+      "name": "Emblema de Portal",
+      "file": "TFT12_Item_PortalEmblemItem.png"
+    },
+    "TFT12_Item_PreserverEmblemItem": {
+      "name": "Emblema de Preservador",
+      "file": "TFT12_Item_PreserverEmblemItem.png"
+    },
+    "TFT12_Item_PyroEmblemItem": {
+      "name": "Emblema de Pirofagia",
+      "file": "TFT12_Item_PyroEmblemItem.png"
+    },
+    "TFT12_Item_ScholarEmblemItem": {
+      "name": "Emblema de Intelectual",
+      "file": "TFT12_Item_ScholarEmblemItem.png"
+    },
+    "TFT12_Item_ShapeshifterEmblemItem": {
+      "name": "Emblema de Metamorfo",
+      "file": "TFT12_Item_ShapeshifterEmblemItem.png"
+    },
+    "TFT12_Item_SugarcraftEmblemItem": {
+      "name": "Emblema de Docemancia",
+      "file": "TFT12_Item_SugarcraftEmblemItem.png"
+    },
+    "TFT12_Item_VanguardEmblemItem": {
+      "name": "Emblema de Vanguarda",
+      "file": "TFT12_Item_VanguardEmblemItem.png"
+    },
+    "TFT12_Item_WarriorEmblemItem": {
+      "name": "Emblema de Guerreiro",
+      "file": "TFT12_Item_WarriorEmblemItem.png"
+    },
+    "TFT12_Item_WitchcraftEmblemItem": {
+      "name": "Emblema de Bruxaria",
+      "file": "TFT12_Item_WitchcraftEmblemItem.png"
+    },
+    "TFT13_AnotherAnomaly_Item": {
+      "name": "Anomalia Portátil",
+      "file": "TFT13_AnotherAnomaly_Item.png"
+    },
+    "TFT13_ChampionItem_Chainsaw": {
+      "name": "Renni 1 Estrela",
+      "file": "TFT13_ChampionItem_Chainsaw.png"
+    },
+    "TFT13_ChampionItem_Chainsaw_2Star": {
+      "name": "Renni 2 Estrelas",
+      "file": "TFT13_ChampionItem_Chainsaw_2Star.png"
+    },
+    "TFT13_ChampionItem_Chainsaw_3Star": {
+      "name": "Renni 3 Estrelas",
+      "file": "TFT13_ChampionItem_Chainsaw_3Star.png"
+    },
+    "TFT13_ChampionItem_Gremlin": {
+      "name": "Smeech 1 Estrela",
+      "file": "TFT13_ChampionItem_Gremlin.png"
+    },
+    "TFT13_ChampionItem_Gremlin_2Star": {
+      "name": "Smeech 2 Estrelas",
+      "file": "TFT13_ChampionItem_Gremlin_2Star.png"
+    },
+    "TFT13_ChampionItem_Gremlin_3Star": {
+      "name": "Smeech 3 Estrelas",
+      "file": "TFT13_ChampionItem_Gremlin_3Star.png"
+    },
+    "TFT13_ChampionItem_Lieutenant": {
+      "name": "Sevika 1 Estrela",
+      "file": "TFT13_ChampionItem_Lieutenant.png"
+    },
+    "TFT13_ChampionItem_Lieutenant_2Star": {
+      "name": "Sevika 2 Estrelas",
+      "file": "TFT13_ChampionItem_Lieutenant_2Star.png"
+    },
+    "TFT13_ChampionItem_Lieutenant_3Star": {
+      "name": "Sevika 3 Estrelas",
+      "file": "TFT13_ChampionItem_Lieutenant_3Star.png"
+    },
+    "TFT13_ChampionItem_RenataGlasc": {
+      "name": "Renata Glasc 1 Estrela",
+      "file": "TFT13_ChampionItem_RenataGlasc.png"
+    },
+    "TFT13_ChampionItem_RenataGlasc_2Star": {
+      "name": "Renata Glasc 2 Estrelas",
+      "file": "TFT13_ChampionItem_RenataGlasc_2Star.png"
+    },
+    "TFT13_ChampionItem_RenataGlasc_3Star": {
+      "name": "Renata Glasc 3 Estrelas",
+      "file": "TFT13_ChampionItem_RenataGlasc_3Star.png"
+    },
+    "TFT13_ChampionItem_Silco": {
+      "name": "Silco 1 Estrela",
+      "file": "TFT13_ChampionItem_Silco.png"
+    },
+    "TFT13_ChampionItem_Silco_2Star": {
+      "name": "Silco 2 Estrelas",
+      "file": "TFT13_ChampionItem_Silco_2Star.png"
+    },
+    "TFT13_ChampionItem_Silco_3Star": {
+      "name": "Silco 3 Estrelas",
+      "file": "TFT13_ChampionItem_Silco_3Star.png"
+    },
+    "TFT13_ChampionItem_Singed": {
+      "name": "Singed 1 Estrela",
+      "file": "TFT13_ChampionItem_Singed.png"
+    },
+    "TFT13_ChampionItem_Singed_2Star": {
+      "name": "Singed 2 Estrelas",
+      "file": "TFT13_ChampionItem_Singed_2Star.png"
+    },
+    "TFT13_ChampionItem_Singed_3Star": {
+      "name": "Singed 3 Estrelas",
+      "file": "TFT13_ChampionItem_Singed_3Star.png"
+    },
+    "TFT13_Crime_Bronze_ChemGrips": {
+      "name": "Engenhoca Reaproveitada",
+      "file": "TFT13_Crime_Bronze_ChemGrips.png"
+    },
+    "TFT13_Crime_Bronze_MageGuard": {
+      "name": "Revólver Reaproveitado",
+      "file": "TFT13_Crime_Bronze_MageGuard.png"
+    },
+    "TFT13_Crime_Bronze_MiningGauntlet": {
+      "name": "Manopla Reaproveitada",
+      "file": "TFT13_Crime_Bronze_MiningGauntlet.png"
+    },
+    "TFT13_Crime_Consumable_LesserShimmerDuplicator": {
+      "name": "Duplicador de Cintila Inferior",
+      "file": "TFT13_Crime_Consumable_LesserShimmerDuplicator.png"
+    },
+    "TFT13_Crime_Consumable_PerfectedShimmer": {
+      "name": "Cintila Aperfeiçoada",
+      "file": "TFT13_Crime_Consumable_PerfectedShimmer.png"
+    },
+    "TFT13_Crime_Consumable_ShimmerDuplicator": {
+      "name": "Duplicador de Cintila",
+      "file": "TFT13_Crime_Consumable_ShimmerDuplicator.png"
+    },
+    "TFT13_Crime_Gold": {
+      "name": "Ouro",
+      "file": "TFT13_Crime_Gold.png"
+    },
+    "TFT13_Crime_Gold_DestabilizedChemtank": {
+      "name": "Quimiotanque Desestabilizado II",
+      "file": "TFT13_Crime_Gold_DestabilizedChemtank.png"
+    },
+    "TFT13_Crime_Gold_ExecutionersVorpalblade": {
+      "name": "Serrespada do Carrasco II",
+      "file": "TFT13_Crime_Gold_ExecutionersVorpalblade.png"
+    },
+    "TFT13_Crime_Gold_FleshRipper": {
+      "name": "Estripador II",
+      "file": "TFT13_Crime_Gold_FleshRipper.png"
+    },
+    "TFT13_Crime_Gold_PiltovenHexplating": {
+      "name": "Armadura Hextec de Piltover II",
+      "file": "TFT13_Crime_Gold_PiltovenHexplating.png"
+    },
+    "TFT13_Crime_Gold_ShimmerBloom": {
+      "name": "Florescência de Cintila II",
+      "file": "TFT13_Crime_Gold_ShimmerBloom.png"
+    },
+    "TFT13_Crime_Gold_UnleashedToxins": {
+      "name": "Toxinas Liberadas II",
+      "file": "TFT13_Crime_Gold_UnleashedToxins.png"
+    },
+    "TFT13_Crime_Gold_VirulentVirus": {
+      "name": "Vírus Virulento II",
+      "file": "TFT13_Crime_Gold_VirulentVirus.png"
+    },
+    "TFT13_Crime_Gold_VoltaicSaber": {
+      "name": "Sabre Voltaico II",
+      "file": "TFT13_Crime_Gold_VoltaicSaber.png"
+    },
+    "TFT13_Crime_OmegaPrismatic_DimensionalHeirloom": {
+      "name": "Herança Dimensional",
+      "file": "TFT13_Crime_OmegaPrismatic_DimensionalHeirloom.png"
+    },
+    "TFT13_Crime_Prismatic_DestabilizedChemtank": {
+      "name": "Quimiotanque Desestabilizado Aperfeiçoado",
+      "file": "TFT13_Crime_Prismatic_DestabilizedChemtank.png"
+    },
+    "TFT13_Crime_Prismatic_ExecutionersVorpalblade": {
+      "name": "Serrespada do Carrasco Aperfeiçoada",
+      "file": "TFT13_Crime_Prismatic_ExecutionersVorpalblade.png"
+    },
+    "TFT13_Crime_Prismatic_FleshRipper": {
+      "name": "Estripador Aperfeiçoado",
+      "file": "TFT13_Crime_Prismatic_FleshRipper.png"
+    },
+    "TFT13_Crime_Prismatic_PiltovenHexplating": {
+      "name": "Armadura Hextec de Piltover Aperfeiçoada",
+      "file": "TFT13_Crime_Prismatic_PiltovenHexplating.png"
+    },
+    "TFT13_Crime_Prismatic_ShimmerBloom": {
+      "name": "Florescência de Cintila Aperfeiçoada",
+      "file": "TFT13_Crime_Prismatic_ShimmerBloom.png"
+    },
+    "TFT13_Crime_Prismatic_UnleashedToxins": {
+      "name": "Toxinas Liberadas Aperfeiçoadas",
+      "file": "TFT13_Crime_Prismatic_UnleashedToxins.png"
+    },
+    "TFT13_Crime_Prismatic_VirulentVirus": {
+      "name": "Vírus Virulento Aperfeiçoado",
+      "file": "TFT13_Crime_Prismatic_VirulentVirus.png"
+    },
+    "TFT13_Crime_Prismatic_VoltaicSaber": {
+      "name": "Sabre Voltaico Aperfeiçoado",
+      "file": "TFT13_Crime_Prismatic_VoltaicSaber.png"
+    },
+    "TFT13_Crime_Silver_DestabilizedChemtank": {
+      "name": "Quimiotanque Desestabilizado",
+      "file": "TFT13_Crime_Silver_DestabilizedChemtank.png"
+    },
+    "TFT13_Crime_Silver_ExecutionersVorpalblade": {
+      "name": "Serrespada do Carrasco",
+      "file": "TFT13_Crime_Silver_ExecutionersVorpalblade.png"
+    },
+    "TFT13_Crime_Silver_FleshRipper": {
+      "name": "Estripador",
+      "file": "TFT13_Crime_Silver_FleshRipper.png"
+    },
+    "TFT13_Crime_Silver_PiltovenHexplating": {
+      "name": "Armadura Hextec de Piltover",
+      "file": "TFT13_Crime_Silver_PiltovenHexplating.png"
+    },
+    "TFT13_Crime_Silver_ShimmerBloom": {
+      "name": "Florescência de Cintila",
+      "file": "TFT13_Crime_Silver_ShimmerBloom.png"
+    },
+    "TFT13_Crime_Silver_UnleashedToxins": {
+      "name": "Toxinas Liberadas",
+      "file": "TFT13_Crime_Silver_UnleashedToxins.png"
+    },
+    "TFT13_Crime_Silver_VirulentVirus": {
+      "name": "Vírus Virulento",
+      "file": "TFT13_Crime_Silver_VirulentVirus.png"
+    },
+    "TFT13_Crime_Silver_VoltaicSaber": {
+      "name": "Sabre Voltaico",
+      "file": "TFT13_Crime_Silver_VoltaicSaber.png"
+    },
+    "TFT13_GoopBuff_Miniaturize_Item": {
+      "name": "Mini-Campeão",
+      "file": "TFT13_GoopBuff_Miniaturize_Item.png"
+    },
+    "TFT13_Item_AcademyEmblemItem": {
+      "name": "Emblema de Acadêmico",
+      "file": "TFT13_Item_AcademyEmblemItem.png"
+    },
+    "TFT13_Item_AmbusherEmblemItem": {
+      "name": "Emblema de Emboscador",
+      "file": "TFT13_Item_AmbusherEmblemItem.png"
+    },
+    "TFT13_Item_AutomataEmblemItem": {
+      "name": "Emblema de Autômato",
+      "file": "TFT13_Item_AutomataEmblemItem.png"
+    },
+    "TFT13_Item_BruiserEmblemItem": {
+      "name": "Emblema de Brutamontes",
+      "file": "TFT13_Item_BruiserEmblemItem.png"
+    },
+    "TFT13_Item_CabalEmblemItem": {
+      "name": "Emblema de Rosa Negra",
+      "file": "TFT13_Item_CabalEmblemItem.png"
+    },
+    "TFT13_Item_ChallengerEmblemItem": {
+      "name": "Emblema de Célere",
+      "file": "TFT13_Item_ChallengerEmblemItem.png"
+    },
+    "TFT13_Item_CrimeEmblemItem": {
+      "name": "Emblema de Barão da Química",
+      "file": "TFT13_Item_CrimeEmblemItem.png"
+    },
+    "TFT13_Item_Crime_ArmoryCashout": {
+      "name": "Converter em Frascos",
+      "file": "TFT13_Item_Crime_ArmoryCashout.png"
+    },
+    "TFT13_Item_Crime_ArmoryContinue": {
+      "name": "Continuar",
+      "file": "TFT13_Item_Crime_ArmoryContinue.png"
+    },
+    "TFT13_Item_DemolitionistEmblemItem": {
+      "name": "Emblema de Artilharia",
+      "file": "TFT13_Item_DemolitionistEmblemItem.png"
+    },
+    "TFT13_Item_ExperimentEmblemItem": {
+      "name": "Emblema de Experimento",
+      "file": "TFT13_Item_ExperimentEmblemItem.png"
+    },
+    "TFT13_Item_FamilyEmblemItem": {
+      "name": "Emblema de Família",
+      "file": "TFT13_Item_FamilyEmblemItem.png"
+    },
+    "TFT13_Item_HoverboardEmblemItem": {
+      "name": "Emblema de Fogolume",
+      "file": "TFT13_Item_HoverboardEmblemItem.png"
+    },
+    "TFT13_Item_InfusedEmblemItem": {
+      "name": "Emblema de Dominador",
+      "file": "TFT13_Item_InfusedEmblemItem.png"
+    },
+    "TFT13_Item_InvokerEmblemItem": {
+      "name": "Emblema de Visionário",
+      "file": "TFT13_Item_InvokerEmblemItem.png"
+    },
+    "TFT13_Item_PitFighterEmblemItem": {
+      "name": "Emblema de Lutador Feroz",
+      "file": "TFT13_Item_PitFighterEmblemItem.png"
+    },
+    "TFT13_Item_RebelEmblemItem": {
+      "name": "Emblema de Rebelde",
+      "file": "TFT13_Item_RebelEmblemItem.png"
+    },
+    "TFT13_Item_ScrapEmblemItem": {
+      "name": "Emblema de Sucateiro",
+      "file": "TFT13_Item_ScrapEmblemItem.png"
+    },
+    "TFT13_Item_SniperEmblemItem": {
+      "name": "Emblema de Atirador de Elite",
+      "file": "TFT13_Item_SniperEmblemItem.png"
+    },
+    "TFT13_Item_SorcererEmblemItem": {
+      "name": "Emblema de Feiticeiro",
+      "file": "TFT13_Item_SorcererEmblemItem.png"
+    },
+    "TFT13_Item_SquadEmblemItem": {
+      "name": "Emblema de Defensor",
+      "file": "TFT13_Item_SquadEmblemItem.png"
+    },
+    "TFT13_Item_SquadStolenItem": {
+      "name": "Confiscado!",
+      "file": "TFT13_Item_SquadStolenItem.png"
+    },
+    "TFT13_Item_TitanEmblemItem": {
+      "name": "Emblema de Sentinela",
+      "file": "TFT13_Item_TitanEmblemItem.png"
+    },
+    "TFT13_Item_WarbandEmblemItem": {
+      "name": "Emblema de Conquistador",
+      "file": "TFT13_Item_WarbandEmblemItem.png"
+    },
+    "TFT13_Item_WatcherEmblemItem": {
+      "name": "Emblema de Observador",
+      "file": "TFT13_Item_WatcherEmblemItem.png"
+    },
+    "TFT13_JunkerKing_3Star": {
+      "name": "Titã do Ferro Velho!",
+      "file": "TFT13_JunkerKing_3Star.png"
+    },
+    "TFT13_JunkerKing_Flamethrower": {
+      "name": "Lança-chamas",
+      "file": "TFT13_JunkerKing_Flamethrower.png"
+    },
+    "TFT13_JunkerKing_Pass": {
+      "name": "Peças Sobressalentes!",
+      "file": "TFT13_JunkerKing_Pass.png"
+    },
+    "TFT13_JunkerKing_PertriciteRod": {
+      "name": "Bastão de Petricita",
+      "file": "TFT13_JunkerKing_PertriciteRod.png"
+    },
+    "TFT13_JunkerKing_RepairingMicrobots": {
+      "name": "Microrrobôs Reparadores",
+      "file": "TFT13_JunkerKing_RepairingMicrobots.png"
+    },
+    "TFT13_JunkerKing_SelfDestructButton": {
+      "name": "Botão de Autodestruição",
+      "file": "TFT13_JunkerKing_SelfDestructButton.png"
+    },
+    "TFT13_JunkerKing_SuperPass": {
+      "name": "Toque Final!",
+      "file": "TFT13_JunkerKing_SuperPass.png"
+    },
+    "TFT13_JunkerKing_Tankbuster": {
+      "name": "Destruidor de Tanques",
+      "file": "TFT13_JunkerKing_Tankbuster.png"
+    },
+    "TFT4_Item_OrnnAnimaVisage": {
+      "name": "Semblante de Anima",
+      "file": "TFT4_Item_OrnnAnimaVisage.png"
+    },
+    "TFT4_Item_OrnnDeathsDefiance": {
+      "name": "Desafio da Morte",
+      "file": "TFT4_Item_OrnnDeathsDefiance.png"
+    },
+    "TFT4_Item_OrnnEternalWinter": {
+      "name": "Inverno Eterno",
+      "file": "TFT4_Item_OrnnEternalWinter.png"
+    },
+    "TFT4_Item_OrnnInfinityForce": {
+      "name": "Força do Infinito",
+      "file": "TFT4_Item_OrnnInfinityForce.png"
+    },
+    "TFT4_Item_OrnnMuramana": {
+      "name": "Manazane",
+      "file": "TFT4_Item_OrnnMuramana.png"
+    },
+    "TFT4_Item_OrnnObsidianCleaver": {
+      "name": "Cutelo Obsidiano",
+      "file": "TFT4_Item_OrnnObsidianCleaver.png"
+    },
+    "TFT4_Item_OrnnRanduinsSanctum": {
+      "name": "Presságio de Randuin",
+      "file": "TFT4_Item_OrnnRanduinsSanctum.png"
+    },
+    "TFT4_Item_OrnnRocketPropelledFist": {
+      "name": "Punho do Puxão Biônico do Choncc",
+      "file": "TFT4_Item_OrnnRocketPropelledFist.png"
+    },
+    "TFT4_Item_OrnnTheCollector": {
+      "name": "Coletor de Ouro",
+      "file": "TFT4_Item_OrnnTheCollector.png"
+    },
+    "TFT4_Item_OrnnZhonyasParadox": {
+      "name": "Paradoxo de Zhonya",
+      "file": "TFT4_Item_OrnnZhonyasParadox.png"
+    },
+    "TFT5_Item_AdaptiveHelmRadiant": {
+      "name": "Jak'Sho, o Inconstante",
+      "file": "TFT5_Item_AdaptiveHelmRadiant.png"
+    },
+    "TFT5_Item_ArchangelsStaffRadiant": {
+      "name": "Cajado do Urfcanjo",
+      "file": "TFT5_Item_ArchangelsStaffRadiant.png"
+    },
+    "TFT5_Item_BloodthirsterRadiant": {
+      "name": "Sedenta por Sangue Abençoada",
+      "file": "TFT5_Item_BloodthirsterRadiant.png"
+    },
+    "TFT5_Item_BlueBuffRadiant": {
+      "name": "Bênção Azul",
+      "file": "TFT5_Item_BlueBuffRadiant.png"
+    },
+    "TFT5_Item_BrambleVestRadiant": {
+      "name": "Armadura de Espinhos de Rosa",
+      "file": "TFT5_Item_BrambleVestRadiant.png"
+    },
+    "TFT5_Item_CrownguardRadiant": {
+      "name": "Escudo da Coroa Real",
+      "file": "TFT5_Item_CrownguardRadiant.png"
+    },
+    "TFT5_Item_DeathbladeRadiant": {
+      "name": "Lâmina Mortal Luminosa",
+      "file": "TFT5_Item_DeathbladeRadiant.png"
+    },
+    "TFT5_Item_DragonsClawRadiant": {
+      "name": "Vontade do Dragão",
+      "file": "TFT5_Item_DragonsClawRadiant.png"
+    },
+    "TFT5_Item_FrozenHeartRadiant": {
+      "name": "Promessa do Bastião",
+      "file": "TFT5_Item_FrozenHeartRadiant.png"
+    },
+    "TFT5_Item_GargoyleStoneplateRadiant": {
+      "name": "Placa Gargolítica de Dvarapala",
+      "file": "TFT5_Item_GargoyleStoneplateRadiant.png"
+    },
+    "TFT5_Item_GiantSlayerRadiant": {
+      "name": "Mata-Demônios",
+      "file": "TFT5_Item_GiantSlayerRadiant.png"
+    },
+    "TFT5_Item_GuardianAngelRadiant": {
+      "name": "Prelúdio da Alvorada",
+      "file": "TFT5_Item_GuardianAngelRadiant.png"
+    },
+    "TFT5_Item_GuinsoosRagebladeRadiant": {
+      "name": "Contestação de Guinsoo",
+      "file": "TFT5_Item_GuinsoosRagebladeRadiant.png"
+    },
+    "TFT5_Item_HandOfJusticeRadiant": {
+      "name": "Punho da Justiça",
+      "file": "TFT5_Item_HandOfJusticeRadiant.png"
+    },
+    "TFT5_Item_HextechGunbladeRadiant": {
+      "name": "Lâmina Vital Hextec",
+      "file": "TFT5_Item_HextechGunbladeRadiant.png"
+    },
+    "TFT5_Item_InfinityEdgeRadiant": {
+      "name": "Gume Zênite",
+      "file": "TFT5_Item_InfinityEdgeRadiant.png"
+    },
+    "TFT5_Item_IonicSparkRadiant": {
+      "name": "Centelha Covalente",
+      "file": "TFT5_Item_IonicSparkRadiant.png"
+    },
+    "TFT5_Item_JeweledGauntletRadiant": {
+      "name": "Manopla Glamorosa",
+      "file": "TFT5_Item_JeweledGauntletRadiant.png"
+    },
+    "TFT5_Item_LastWhisperRadiant": {
+      "name": "Sussurro Eterno",
+      "file": "TFT5_Item_LastWhisperRadiant.png"
+    },
+    "TFT5_Item_LeviathanRadiant": {
+      "name": "Presente do Barão",
+      "file": "TFT5_Item_LeviathanRadiant.png"
+    },
+    "TFT5_Item_MorellonomiconRadiant": {
+      "name": "Iluminomicon",
+      "file": "TFT5_Item_MorellonomiconRadiant.png"
+    },
+    "TFT5_Item_NightHarvesterRadiant": {
+      "name": "Legado do Colosso",
+      "file": "TFT5_Item_NightHarvesterRadiant.png"
+    },
+    "TFT5_Item_QuicksilverRadiant": {
+      "name": "Mercúrio Supremo",
+      "file": "TFT5_Item_QuicksilverRadiant.png"
+    },
+    "TFT5_Item_RabadonsDeathcapRadiant": {
+      "name": "Capuz da Morte de Rabadon Ascendente",
+      "file": "TFT5_Item_RabadonsDeathcapRadiant.png"
+    },
+    "TFT5_Item_RapidFirecannonRadiant": {
+      "name": "Insígnia de Brasa",
+      "file": "TFT5_Item_RapidFirecannonRadiant.png"
+    },
+    "TFT5_Item_RedemptionRadiant": {
+      "name": "Absolvição",
+      "file": "TFT5_Item_RedemptionRadiant.png"
+    },
+    "TFT5_Item_RunaansHurricaneRadiant": {
+      "name": "Tempestade de Runaan",
+      "file": "TFT5_Item_RunaansHurricaneRadiant.png"
+    },
+    "TFT5_Item_SpearOfShojinRadiant": {
+      "name": "Lança de Hirana",
+      "file": "TFT5_Item_SpearOfShojinRadiant.png"
+    },
+    "TFT5_Item_SpectralGauntletRadiant": {
+      "name": "Equinócio",
+      "file": "TFT5_Item_SpectralGauntletRadiant.png"
+    },
+    "TFT5_Item_StatikkShivRadiant": {
+      "name": "Auxílio de Statikk",
+      "file": "TFT5_Item_StatikkShivRadiant.png"
+    },
+    "TFT5_Item_SteraksGageRadiant": {
+      "name": "Megaescudo de Sterak",
+      "file": "TFT5_Item_SteraksGageRadiant.png"
+    },
+    "TFT5_Item_SunfireCapeRadiant": {
+      "name": "Capa de Luz Solar",
+      "file": "TFT5_Item_SunfireCapeRadiant.png"
+    },
+    "TFT5_Item_ThiefsGlovesRadiant": {
+      "name": "Luvas do Canalha",
+      "file": "TFT5_Item_ThiefsGlovesRadiant.png"
+    },
+    "TFT5_Item_TitansResolveRadiant": {
+      "name": "Juramento do Titã",
+      "file": "TFT5_Item_TitansResolveRadiant.png"
+    },
+    "TFT5_Item_TrapClawRadiant": {
+      "name": "Quebra-determinação",
+      "file": "TFT5_Item_TrapClawRadiant.png"
+    },
+    "TFT5_Item_WarmogsArmorRadiant": {
+      "name": "Orgulho de Warmog",
+      "file": "TFT5_Item_WarmogsArmorRadiant.png"
+    },
+    "TFT5_Item_ZzRotPortalRadiant": {
+      "name": "Portal de Zz'Rot",
+      "file": "TFT5_Item_ZzRotPortalRadiant.png"
+    },
+    "TFT7_Item_ShimmerscaleDeterminedInvestor": {
+      "name": "Investidor Determinado",
+      "file": "TFT7_Item_ShimmerscaleDeterminedInvestor.png"
+    },
+    "TFT7_Item_ShimmerscaleDiamondHands": {
+      "name": "Mãos de Diamante",
+      "file": "TFT7_Item_ShimmerscaleDiamondHands.png"
+    },
+    "TFT7_Item_ShimmerscaleGamblersBlade": {
+      "name": "Lâmina do Apostador",
+      "file": "TFT7_Item_ShimmerscaleGamblersBlade.png"
+    },
+    "TFT7_Item_ShimmerscaleGamblersBlade_HR": {
+      "name": "Lâmina do Apostador",
+      "file": "TFT7_Item_ShimmerscaleGamblersBlade_HR.png"
+    },
+    "TFT7_Item_ShimmerscaleHeartOfGold": {
+      "name": "Gema Desnecessariamente Grande",
+      "file": "TFT7_Item_ShimmerscaleHeartOfGold.png"
+    },
+    "TFT7_Item_ShimmerscaleHeartOfGold_HR": {
+      "name": "Gema Desnecessariamente Grande",
+      "file": "TFT7_Item_ShimmerscaleHeartOfGold_HR.png"
+    },
+    "TFT7_Item_ShimmerscaleMogulsMail": {
+      "name": "Carapaça do Manda-Chuva",
+      "file": "TFT7_Item_ShimmerscaleMogulsMail.png"
+    },
+    "TFT9_Consumable_GoldenItemRemover": {
+      "name": "Removedor de Item Dourado",
+      "file": "TFT9_Consumable_GoldenItemRemover.png"
+    },
+    "TFT9_Item_OrnnDeathfireGrasp": {
+      "name": "Sufocamento Ígneo",
+      "file": "TFT9_Item_OrnnDeathfireGrasp.png"
+    },
+    "TFT9_Item_OrnnDuskbladeOfDraktharr": {
+      "name": "Garra do Espreitador do Choncc",
+      "file": "TFT9_Item_OrnnDuskbladeOfDraktharr.png"
+    },
+    "TFT9_Item_OrnnHorizonFocus": {
+      "name": "Concentração de Elite",
+      "file": "TFT9_Item_OrnnHorizonFocus.png"
+    },
+    "TFT9_Item_OrnnHullbreaker": {
+      "name": "Esmagacascos",
+      "file": "TFT9_Item_OrnnHullbreaker.png"
+    },
+    "TFT9_Item_OrnnPrototypeForge": {
+      "name": "Luvas do Ferreiro",
+      "file": "TFT9_Item_OrnnPrototypeForge.png"
+    },
+    "TFT9_Item_OrnnTrickstersGlass": {
+      "name": "Espelho do Trapaceiro",
+      "file": "TFT9_Item_OrnnTrickstersGlass.png"
+    },
+    "TFTTutorial_Item_GuinsoosRageblade": {
+      "name": "Lâmina da Fúria de Guinsoo",
+      "file": "TFTTutorial_Item_GuinsoosRageblade.png"
+    },
+    "TFTTutorial_Item_NeedlesslyLargeRod": {
+      "name": "Bastão Desnecessariamente Grande",
+      "file": "TFTTutorial_Item_NeedlesslyLargeRod.png"
+    },
+    "TFTTutorial_Item_RecurveBow": {
+      "name": "Arco Recurvo",
+      "file": "TFTTutorial_Item_RecurveBow.png"
+    },
+    "TFT_Assist_Gold_1": {
+      "name": "1 de ouro",
+      "file": "TFT_Assist_Gold_1.png"
+    },
+    "TFT_Assist_Gold_10": {
+      "name": "10 de ouro",
+      "file": "TFT_Assist_Gold_10.png"
+    },
+    "TFT_Assist_Gold_15": {
+      "name": "15 de ouro",
+      "file": "TFT_Assist_Gold_15.png"
+    },
+    "TFT_Assist_Gold_2": {
+      "name": "2 de ouro",
+      "file": "TFT_Assist_Gold_2.png"
+    },
+    "TFT_Assist_Gold_20": {
+      "name": "20 de ouro",
+      "file": "TFT_Assist_Gold_20.png"
+    },
+    "TFT_Assist_Gold_3": {
+      "name": "5 de ouro",
+      "file": "TFT_Assist_Gold_3.png"
+    },
+    "TFT_Assist_Gold_4": {
+      "name": "4 de ouro",
+      "file": "TFT_Assist_Gold_4.png"
+    },
+    "TFT_Assist_Gold_5": {
+      "name": "5 de ouro",
+      "file": "TFT_Assist_Gold_5.png"
+    },
+    "TFT_Assist_Gold_55": {
+      "name": "55 de ouro",
+      "file": "TFT_Assist_Gold_55.png"
+    },
+    "TFT_Assist_Gold_6": {
+      "name": "6 de ouro",
+      "file": "TFT_Assist_Gold_6.png"
+    },
+    "TFT_Assist_Gold_7": {
+      "name": "7 de ouro",
+      "file": "TFT_Assist_Gold_7.png"
+    },
+    "TFT_Assist_Gold_8": {
+      "name": "8 de ouro",
+      "file": "TFT_Assist_Gold_8.png"
+    },
+    "TFT_Consumable_ChampionDuplicator_I": {
+      "name": "Duplicador de Campeão Pequeno",
+      "file": "TFT_Consumable_ChampionDuplicator_I.png"
+    },
+    "TFT_Consumable_ChampionDuplicator_III": {
+      "name": "Duplicador de Campeão Inferior",
+      "file": "TFT_Consumable_ChampionDuplicator_III.png"
+    },
+    "TFT_Consumable_ItemRemover": {
+      "name": "Removedor Magnético",
+      "file": "TFT_Consumable_ItemRemover.png"
+    },
+    "TFT_Consumable_ItemRemover_UsesLeft10": {
+      "name": "Removedor Magnético <rules>(10 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemRemover_UsesLeft10.png"
+    },
+    "TFT_Consumable_ItemRemover_UsesLeft2": {
+      "name": "Removedor Magnético <rules>(2 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemRemover_UsesLeft2.png"
+    },
+    "TFT_Consumable_ItemRemover_UsesLeft3": {
+      "name": "Removedor Magnético <rules>(3 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemRemover_UsesLeft3.png"
+    },
+    "TFT_Consumable_ItemRemover_UsesLeft4": {
+      "name": "Removedor Magnético <rules>(4 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemRemover_UsesLeft4.png"
+    },
+    "TFT_Consumable_ItemRemover_UsesLeft5": {
+      "name": "Removedor Magnético <rules>(5 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemRemover_UsesLeft5.png"
+    },
+    "TFT_Consumable_ItemRemover_UsesLeft6": {
+      "name": "Removedor Magnético <rules>(6 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemRemover_UsesLeft6.png"
+    },
+    "TFT_Consumable_ItemRemover_UsesLeft7": {
+      "name": "Removedor Magnético <rules>(7 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemRemover_UsesLeft7.png"
+    },
+    "TFT_Consumable_ItemRemover_UsesLeft8": {
+      "name": "Removedor Magnético <rules>(8 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemRemover_UsesLeft8.png"
+    },
+    "TFT_Consumable_ItemRemover_UsesLeft9": {
+      "name": "Removedor Magnético <rules>(9 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemRemover_UsesLeft9.png"
+    },
+    "TFT_Consumable_ItemReroller": {
+      "name": "Reforjador",
+      "file": "TFT_Consumable_ItemReroller.png"
+    },
+    "TFT_Consumable_ItemReroller_UsesLeft10": {
+      "name": "Reforjador <rules>(10 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemReroller_UsesLeft10.png"
+    },
+    "TFT_Consumable_ItemReroller_UsesLeft2": {
+      "name": "Reforjador <rules>(2 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemReroller_UsesLeft2.png"
+    },
+    "TFT_Consumable_ItemReroller_UsesLeft3": {
+      "name": "Reforjador <rules>(3 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemReroller_UsesLeft3.png"
+    },
+    "TFT_Consumable_ItemReroller_UsesLeft4": {
+      "name": "Reforjador <rules>(4 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemReroller_UsesLeft4.png"
+    },
+    "TFT_Consumable_ItemReroller_UsesLeft5": {
+      "name": "Reforjador <rules>(5 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemReroller_UsesLeft5.png"
+    },
+    "TFT_Consumable_ItemReroller_UsesLeft6": {
+      "name": "Reforjador <rules>(6 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemReroller_UsesLeft6.png"
+    },
+    "TFT_Consumable_ItemReroller_UsesLeft7": {
+      "name": "Reforjador <rules>(7 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemReroller_UsesLeft7.png"
+    },
+    "TFT_Consumable_ItemReroller_UsesLeft8": {
+      "name": "Reforjador <rules>(8 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemReroller_UsesLeft8.png"
+    },
+    "TFT_Consumable_ItemReroller_UsesLeft9": {
+      "name": "Reforjador <rules>(9 usos restantes!)</rules>",
+      "file": "TFT_Consumable_ItemReroller_UsesLeft9.png"
+    },
+    "TFT_Consumable_MasterworkUpgrade": {
+      "name": "Melhoria do Mestre-Artesão",
+      "file": "TFT_Consumable_MasterworkUpgrade.png"
+    },
+    "TFT_Consumable_NeekosHelp": {
+      "name": "Duplicador de Campeão",
+      "file": "TFT_Consumable_NeekosHelp.png"
+    },
+    "TFT_Consumable_ShopReroller": {
+      "name": "Dados Viciados",
+      "file": "TFT_Consumable_ShopReroller.png"
+    },
+    "TFT_Consumable_TrainingDummy": {
+      "name": "Boneco-alvo",
+      "file": "TFT_Consumable_TrainingDummy.png"
+    },
+    "TFT_Consumable_TrashToTreasure_Reforger": {
+      "name": "Reforjador",
+      "file": "TFT_Consumable_TrashToTreasure_Reforger.png"
+    },
+    "TFT_Item_AdaptiveHelm": {
+      "name": "Elmo Adaptativo",
+      "file": "TFT_Item_AdaptiveHelm.png"
+    },
+    "TFT_Item_AegisOfTheLegion": {
+      "name": "Égide da Legião",
+      "file": "TFT_Item_AegisOfTheLegion.png"
+    },
+    "TFT_Item_ArchangelsStaff": {
+      "name": "Cajado do Arcanjo",
+      "file": "TFT_Item_ArchangelsStaff.png"
+    },
+    "TFT_Item_Artifact_BlightingJewel": {
+      "name": "Joia da Ruína",
+      "file": "TFT_Item_Artifact_BlightingJewel.png"
+    },
+    "TFT_Item_Artifact_CursedVampiricScepter": {
+      "name": "Cetro Vampírico Corrompido",
+      "file": "TFT_Item_Artifact_CursedVampiricScepter.png"
+    },
+    "TFT_Item_Artifact_Fishbones": {
+      "name": "Fishbones",
+      "file": "TFT_Item_Artifact_Fishbones.png"
+    },
+    "TFT_Item_Artifact_ForbiddenIdol": {
+      "name": "Ídolo Proibido",
+      "file": "TFT_Item_Artifact_ForbiddenIdol.png"
+    },
+    "TFT_Item_Artifact_HorizonFocus": {
+      "name": "Foco do Horizonte",
+      "file": "TFT_Item_Artifact_HorizonFocus.png"
+    },
+    "TFT_Item_Artifact_InnervatingLocket": {
+      "name": "Medalhão Enervante",
+      "file": "TFT_Item_Artifact_InnervatingLocket.png"
+    },
+    "TFT_Item_Artifact_LichBane": {
+      "name": "Perdição de Lich",
+      "file": "TFT_Item_Artifact_LichBane.png"
+    },
+    "TFT_Item_Artifact_LightshieldCrest": {
+      "name": "Insígnia do Lumescudo",
+      "file": "TFT_Item_Artifact_LightshieldCrest.png"
+    },
+    "TFT_Item_Artifact_LudensTempest": {
+      "name": "Tormenta de Luden",
+      "file": "TFT_Item_Artifact_LudensTempest.png"
+    },
+    "TFT_Item_Artifact_Mittens": {
+      "name": "Luvinhas",
+      "file": "TFT_Item_Artifact_Mittens.png"
+    },
+    "TFT_Item_Artifact_ProwlersClaw": {
+      "name": "Garra do Espreitador",
+      "file": "TFT_Item_Artifact_ProwlersClaw.png"
+    },
+    "TFT_Item_Artifact_RapidFirecannon": {
+      "name": "Canhão Fumegante",
+      "file": "TFT_Item_Artifact_RapidFirecannon.png"
+    },
+    "TFT_Item_Artifact_SeekersArmguard": {
+      "name": "Armaguarda da Caçadora",
+      "file": "TFT_Item_Artifact_SeekersArmguard.png"
+    },
+    "TFT_Item_Artifact_SilvermereDawn": {
+      "name": "Alvorada de Pratânia",
+      "file": "TFT_Item_Artifact_SilvermereDawn.png"
+    },
+    "TFT_Item_Artifact_SpectralCutlass": {
+      "name": "Alfanje Espectral",
+      "file": "TFT_Item_Artifact_SpectralCutlass.png"
+    },
+    "TFT_Item_Artifact_SuspiciousTrenchCoat": {
+      "name": "Sobretudo Suspeito",
+      "file": "TFT_Item_Artifact_SuspiciousTrenchCoat.png"
+    },
+    "TFT_Item_Artifact_TalismanOfAscension": {
+      "name": "Talismã da Ascensão",
+      "file": "TFT_Item_Artifact_TalismanOfAscension.png"
+    },
+    "TFT_Item_Artifact_UnendingDespair": {
+      "name": "Desespero Eterno",
+      "file": "TFT_Item_Artifact_UnendingDespair.png"
+    },
+    "TFT_Item_Artifact_WitsEnd": {
+      "name": "Limite da Razão",
+      "file": "TFT_Item_Artifact_WitsEnd.png"
+    },
+    "TFT_Item_BFSword": {
+      "name": "Espada G.p.C.",
+      "file": "TFT_Item_BFSword.png"
+    },
+    "TFT_Item_BansheesVeil": {
+      "name": "Véu da Banshee",
+      "file": "TFT_Item_BansheesVeil.png"
+    },
+    "TFT_Item_Bloodthirster": {
+      "name": "Sedenta por Sangue",
+      "file": "TFT_Item_Bloodthirster.png"
+    },
+    "TFT_Item_BlueBuff": {
+      "name": "Efeito Azul",
+      "file": "TFT_Item_BlueBuff.png"
+    },
+    "TFT_Item_BrambleVest": {
+      "name": "Colete Espinhoso",
+      "file": "TFT_Item_BrambleVest.png"
+    },
+    "TFT_Item_ChainVest": {
+      "name": "Cota de Malha",
+      "file": "TFT_Item_ChainVest.png"
+    },
+    "TFT_Item_Chalice": {
+      "name": "Cálice do Poder",
+      "file": "TFT_Item_Chalice.png"
+    },
+    "TFT_Item_Crownguard": {
+      "name": "Stemmaguarda",
+      "file": "TFT_Item_Crownguard.png"
+    },
+    "TFT_Item_Deathblade": {
+      "name": "Lâmina Mortal",
+      "file": "TFT_Item_Deathblade.png"
+    },
+    "TFT_Item_DebugBase": {
+      "name": "Número Desaparecido",
+      "file": "TFT_Item_DebugBase.png"
+    },
+    "TFT_Item_DebugCrit": {
+      "name": "Acerto Crítico!",
+      "file": "TFT_Item_DebugCrit.png"
+    },
+    "TFT_Item_DebugDamage": {
+      "name": "Dor Portátil",
+      "file": "TFT_Item_DebugDamage.png"
+    },
+    "TFT_Item_DebugDamageAmp": {
+      "name": "Amplificação de dano",
+      "file": "TFT_Item_DebugDamageAmp.png"
+    },
+    "TFT_Item_DebugFirstHit": {
+      "name": "Ás",
+      "file": "TFT_Item_DebugFirstHit.png"
+    },
+    "TFT_Item_DebugMana": {
+      "name": "Lágrimas dos Inimigos",
+      "file": "TFT_Item_DebugMana.png"
+    },
+    "TFT_Item_DebugShield": {
+      "name": "Proteção de Pingu",
+      "file": "TFT_Item_DebugShield.png"
+    },
+    "TFT_Item_DebugStun": {
+      "name": "Martelada na Cara",
+      "file": "TFT_Item_DebugStun.png"
+    },
+    "TFT_Item_DebugTaunt": {
+      "name": "Provocação",
+      "file": "TFT_Item_DebugTaunt.png"
+    },
+    "TFT_Item_DebugUnitID": {
+      "name": "Você sabe quem eu sou?!",
+      "file": "TFT_Item_DebugUnitID.png"
+    },
+    "TFT_Item_DragonsClaw": {
+      "name": "Garra do Dragão",
+      "file": "TFT_Item_DragonsClaw.png"
+    },
+    "TFT_Item_EternalFlame": {
+      "name": "A Chama Eterna",
+      "file": "TFT_Item_EternalFlame.png"
+    },
+    "TFT_Item_ForceOfNature": {
+      "name": "Coroa do Estrategista",
+      "file": "TFT_Item_ForceOfNature.png"
+    },
+    "TFT_Item_FrozenHeart": {
+      "name": "Juramento do Protetor",
+      "file": "TFT_Item_FrozenHeart.png"
+    },
+    "TFT_Item_FryingPan": {
+      "name": "Frigideira",
+      "file": "TFT_Item_FryingPan.png"
+    },
+    "TFT_Item_GargoyleStoneplate": {
+      "name": "Placa Gargolítica",
+      "file": "TFT_Item_GargoyleStoneplate.png"
+    },
+    "TFT_Item_GiantsBelt": {
+      "name": "Cinto do Gigante",
+      "file": "TFT_Item_GiantsBelt.png"
+    },
+    "TFT_Item_GuardianAngel": {
+      "name": "Limiar da Noite",
+      "file": "TFT_Item_GuardianAngel.png"
+    },
+    "TFT_Item_GuinsoosRageblade": {
+      "name": "Lâmina da Fúria de Guinsoo",
+      "file": "TFT_Item_GuinsoosRageblade.png"
+    },
+    "TFT_Item_HextechGunblade": {
+      "name": "Pistola Laminar Hextec",
+      "file": "TFT_Item_HextechGunblade.png"
+    },
+    "TFT_Item_InfinityEdge": {
+      "name": "Gume do Infinito",
+      "file": "TFT_Item_InfinityEdge.png"
+    },
+    "TFT_Item_IonicSpark": {
+      "name": "Centelha Iônica",
+      "file": "TFT_Item_IonicSpark.png"
+    },
+    "TFT_Item_JeweledGauntlet": {
+      "name": "Manopla Adornada",
+      "file": "TFT_Item_JeweledGauntlet.png"
+    },
+    "TFT_Item_LastWhisper": {
+      "name": "Último Sussurro",
+      "file": "TFT_Item_LastWhisper.png"
+    },
+    "TFT_Item_Leviathan": {
+      "name": "Dente de Na'Shor",
+      "file": "TFT_Item_Leviathan.png"
+    },
+    "TFT_Item_LocketOfTheIronSolari": {
+      "name": "Medalhão dos Solari de Ferro",
+      "file": "TFT_Item_LocketOfTheIronSolari.png"
+    },
+    "TFT_Item_MadredsBloodrazor": {
+      "name": "Mata-Gigantes",
+      "file": "TFT_Item_MadredsBloodrazor.png"
+    },
+    "TFT_Item_Moonstone": {
+      "name": "Regenerador de Pedra Lunar",
+      "file": "TFT_Item_Moonstone.png"
+    },
+    "TFT_Item_Morellonomicon": {
+      "name": "Morellonomicon",
+      "file": "TFT_Item_Morellonomicon.png"
+    },
+    "TFT_Item_NeedlesslyLargeRod": {
+      "name": "Bastão Desnecessariamente Grande",
+      "file": "TFT_Item_NeedlesslyLargeRod.png"
+    },
+    "TFT_Item_NegatronCloak": {
+      "name": "Capa Negatron",
+      "file": "TFT_Item_NegatronCloak.png"
+    },
+    "TFT_Item_NightHarvester": {
+      "name": "Coração Inabalável",
+      "file": "TFT_Item_NightHarvester.png"
+    },
+    "TFT_Item_PowerGauntlet": {
+      "name": "Quebra-guarda",
+      "file": "TFT_Item_PowerGauntlet.png"
+    },
+    "TFT_Item_Quicksilver": {
+      "name": "Mercúrio",
+      "file": "TFT_Item_Quicksilver.png"
+    },
+    "TFT_Item_RabadonsDeathcap": {
+      "name": "Capuz da Morte de Rabadon",
+      "file": "TFT_Item_RabadonsDeathcap.png"
+    },
+    "TFT_Item_RadiantVirtue": {
+      "name": "Virtude do Mártir",
+      "file": "TFT_Item_RadiantVirtue.png"
+    },
+    "TFT_Item_RapidFireCannon": {
+      "name": "Efeito Vermelho",
+      "file": "TFT_Item_RapidFireCannon.png"
+    },
+    "TFT_Item_RecurveBow": {
+      "name": "Arco Recurvo",
+      "file": "TFT_Item_RecurveBow.png"
+    },
+    "TFT_Item_RedBuff": {
+      "name": "Capa de Fogo Solar",
+      "file": "TFT_Item_RedBuff.png"
+    },
+    "TFT_Item_Redemption": {
+      "name": "Redenção",
+      "file": "TFT_Item_Redemption.png"
+    },
+    "TFT_Item_RunaansHurricane": {
+      "name": "Furacão de Runaan",
+      "file": "TFT_Item_RunaansHurricane.png"
+    },
+    "TFT_Item_SentinelSwarm": {
+      "name": "Enxame de Sentinela",
+      "file": "TFT_Item_SentinelSwarm.png"
+    },
+    "TFT_Item_Shroud": {
+      "name": "Manto da Imobilidade",
+      "file": "TFT_Item_Shroud.png"
+    },
+    "TFT_Item_SparringGloves": {
+      "name": "Luvas do Pugilista",
+      "file": "TFT_Item_SparringGloves.png"
+    },
+    "TFT_Item_Spatula": {
+      "name": "Espátula",
+      "file": "TFT_Item_Spatula.png"
+    },
+    "TFT_Item_SpearOfShojin": {
+      "name": "Lança de Shojin",
+      "file": "TFT_Item_SpearOfShojin.png"
+    },
+    "TFT_Item_SpectralGauntlet": {
+      "name": "Proteção Imutável",
+      "file": "TFT_Item_SpectralGauntlet.png"
+    },
+    "TFT_Item_Spite": {
+      "name": "Desprezo",
+      "file": "TFT_Item_Spite.png"
+    },
+    "TFT_Item_StatikkShiv": {
+      "name": "Faca de Statikk",
+      "file": "TFT_Item_StatikkShiv.png"
+    },
+    "TFT_Item_SteraksGage": {
+      "name": "Sinal de Sterak",
+      "file": "TFT_Item_SteraksGage.png"
+    },
+    "TFT_Item_SupportKnightsVow": {
+      "name": "Juramento do Cavaleiro",
+      "file": "TFT_Item_SupportKnightsVow.png"
+    },
+    "TFT_Item_TacticiansRing": {
+      "name": "Capa do Estrategista",
+      "file": "TFT_Item_TacticiansRing.png"
+    },
+    "TFT_Item_TacticiansScepter": {
+      "name": "Escudo do Estrategista",
+      "file": "TFT_Item_TacticiansScepter.png"
+    },
+    "TFT_Item_TearOfTheGoddess": {
+      "name": "Lágrima da Deusa",
+      "file": "TFT_Item_TearOfTheGoddess.png"
+    },
+    "TFT_Item_ThiefsGloves": {
+      "name": "Luvas do Ladrão",
+      "file": "TFT_Item_ThiefsGloves.png"
+    },
+    "TFT_Item_TitanicHydra": {
+      "name": "Portal de Zz'Rot",
+      "file": "TFT_Item_TitanicHydra.png"
+    },
+    "TFT_Item_TitansResolve": {
+      "name": "Determinação Titânica",
+      "file": "TFT_Item_TitansResolve.png"
+    },
+    "TFT_Item_UnstableConcoction": {
+      "name": "Mão da Justiça",
+      "file": "TFT_Item_UnstableConcoction.png"
+    },
+    "TFT_Item_UnstableTreasureChest": {
+      "name": "Baú do Tesouro Instável",
+      "file": "TFT_Item_UnstableTreasureChest.png"
+    },
+    "TFT_Item_UnusableSlot": {
+      "name": "Espaço desativado",
+      "file": "TFT_Item_UnusableSlot.png"
+    },
+    "TFT_Item_WarmogsArmor": {
+      "name": "Armadura de Warmog",
+      "file": "TFT_Item_WarmogsArmor.png"
+    },
+    "TFT_Item_ZekesHerald": {
+      "name": "Arauto de Zeke",
+      "file": "TFT_Item_ZekesHerald.png"
+    },
+    "TFT_Item_Zephyr": {
+      "name": "Zéfiro",
+      "file": "TFT_Item_Zephyr.png"
+    }
+  }
+}

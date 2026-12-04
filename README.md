@@ -6,7 +6,7 @@
 
 AloTactics turns Teamfight Tactics match history into a foundation for evidence-based post-game learning. It is both a portfolio project and a practical AI engineering learning environment.
 
-**Current milestone: feature-oriented modular monolith after reliability hardening.** The local app includes private Riot/demo data, structured diagnostics, tool-calling Coach, scoped RAG and internal observability APIs. Database integrity, atomic report publication, interruption recovery, input lineage, correlated rotating logs and backup/restore tooling are implemented. A separate credential-free read-only demo candidate is prepared. Nothing has been published; browser/hosted checks and owner/policy gates remain pending. See [module verification](docs/verification/feature-modules.md), the [code map](docs/architecture/code-organization.md) and [hardening verification](docs/verification/hardening.md).
+**Current milestone: official TFT portraits and icons in player views.** History, match detail and overview use reviewed versioned Data Dragon images and Portuguese labels, with readable fallbacks. The local app retains private Riot data, diagnostics, Coach, RAG and reliability controls; canonical observations and AI inputs are unchanged. A separate credential-free read-only public candidate is prepared. See [asset verification](docs/verification/game-assets.md), [code ownership](docs/architecture/code-organization.md) and [hardening](docs/verification/hardening.md). Nothing has been published; browser/hosted and owner/policy gates remain pending.
 
 UI: Brazilian Portuguese. Code and primary technical documentation: English. Practical learning materials: Brazilian Portuguese.
 
@@ -134,7 +134,7 @@ Run one API instance. Stop it with Ctrl+C in its original terminal before restar
 7. Open **Treinador IA**, choose filters and click **Nova conversa**, then submit a question. Existing conversations retain their filters; new turns query currently saved data within that scope. Reading saved conversations never calls the model.
 8. Development configuration, indexing and execution inspection belong to this README, the API and repository scripts. Inspect `GET /api/lab` locally for recorded executions/budgets/evaluations; use local OpenAPI for knowledge index/search operations. Indexing and uncached searches consume embedding quota. These actions are not linked from the player app.
 
-API game identifiers are formatted only for display: `DA_18_Vanguard` and `TFT18_DA_18_Vanguard` become `Vanguard`; camel-case names become readable words. This is prefix cleanup, not an official localization catalog. Stored identifiers, metrics, evidence, references and model output remain unchanged. See [UI refresh verification](docs/verification/player-ui.md).
+History, match detail and overview now display official Data Dragon portraits/icons and Portuguese labels from reviewed versioned catalogs. Final-board portraits retain actual stars; trait/item rows keep names and quantities. Missing assets fall back to readable text, and compact portraits expose names on hover/focus. Only presentation is enriched: stored IDs, metrics, evidence and model output remain canonical. See [asset verification](docs/verification/game-assets.md) and the [earlier UI refresh](docs/verification/player-ui.md).
 
 The sync endpoint requests recent IDs across queues. Filtering can therefore show fewer ranked games than the requested import count. Standard ranked (1100) and normal (1090) are analyzed separately; other modes are saved when valid but excluded from these comparisons. The default set is the most recently played set in the selected queue.
 
@@ -368,7 +368,7 @@ The tests verify schema, references, SDK behavior and failure handling. The impl
 
 - Final-board data cannot establish round-by-round spending, rerolls, positioning or causal explanations for a loss.
 - Composition groups are dominant traits, not complete archetypes. Small samples, different patches and unequal period sizes must be interpreted cautiously.
-- Unit/item/trait identifiers are preserved. Official artwork, localization/static-data enrichment and automatic knowledge of the current meta are not integrated.
+- Unit/item/trait identifiers are preserved. Official portraits/icons and Portuguese static labels cover reviewed releases of sets 13, 15, 16, 18 and 19, with readable fallbacks elsewhere. This catalog does not supply current-meta recommendations or infer unavailable item IDs.
 - Current ranking is an optional synchronization snapshot, not a reconstructed historical rank.
 - A valid JSON schema and genuine reference IDs do not prove every natural-language claim. Confidence is capped with a sample-size heuristic, not a calibrated probability. Review the actual evidence; no claim of complete hallucination prevention is made.
 - Browser visual/interaction QA, actual PostgreSQL/Docker execution and remote CI remain unverified.

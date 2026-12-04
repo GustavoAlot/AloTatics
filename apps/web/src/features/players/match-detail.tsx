@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { fetchDashboard } from "@/features/analytics/api";
 import { fetchMatch } from "@/features/players/api";
 import type { Match, Player } from "@/features/players/contracts";
-import { date, displayId, number } from "@/shared/format";
+import { date, number } from "@/shared/format";
 import { SiteFooter } from "@/shared/components/site-footer";
+import { GameAsset } from "@/features/game-assets/game-asset";
 export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: string }) {
   const [data, setData] = useState<{ match: Match; player: Player } | null>(null);
   const [error, setError] = useState("");
@@ -100,17 +101,35 @@ export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: 
             <div className="unit-grid">
               {data.match.units.map((unit, index) => (
                 <article className="unit-card" key={`${unit.character_id}-${index}`}>
-                  <span className="unit-monogram">
-                    {displayId(unit.character_id).slice(0, 2).toUpperCase()}
-                  </span>
-                  <h3>{displayId(unit.character_id)}</h3>
+                  <h3>
+                    <GameAsset
+                      kind="champion"
+                      id={unit.character_id}
+                      size={64}
+                      scope={{
+                        set_number: data.match.set_number,
+                        patch: data.match.patch,
+                        demo: data.player.source === "demo",
+                      }}
+                    />
+                  </h3>
                   <p>{unit.tier} estrelas</p>
-                  <ul>
+                  <ul className="unit-equipment">
                     {(unit.item_names.length
                       ? unit.item_names
                       : unit.item_ids.map(() => "Item sem nome disponível")
                     ).map((item, i) => (
-                      <li key={`${item}-${i}`}>{displayId(item)}</li>
+                      <li key={`${item}-${i}`}>
+                        <GameAsset
+                          kind="item"
+                          id={item}
+                          size={24}
+                          scope={{
+                            set_number: data.match.set_number,
+                            patch: data.match.patch,
+                          }}
+                        />
+                      </li>
                     ))}
                   </ul>
                   {unit.item_names.length === 0 && unit.item_ids.length === 0 && (
@@ -128,7 +147,16 @@ export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: 
               {data.match.traits.map((trait) => (
                 <li key={trait.name}>
                   <span>
-                    {displayId(trait.name)} · {trait.num_units} unidades
+                    <GameAsset
+                      kind="trait"
+                      id={trait.name}
+                      scope={{
+                        set_number: data.match.set_number,
+                        patch: data.match.patch,
+                        demo: data.player.source === "demo",
+                      }}
+                    />{" "}
+                    · {trait.num_units} unidades
                   </span>
                   <strong>
                     {trait.tier_current > 0 ? `Ativa · nível ${trait.tier_current}` : "Inativa"}

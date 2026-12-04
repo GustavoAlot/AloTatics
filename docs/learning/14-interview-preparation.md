@@ -143,6 +143,10 @@ Agrupamos router/service/repository/schemas/models e prompt/tools no módulo que
 
 A necessidade era localizar, entender e alterar responsabilidades com segurança. Mantivemos um processo de API por banco e transações locais. Distribuir os módulos acrescentaria coordenação, rede e persistência sem uma necessidade de carga/deploy independente demonstrada. Os limites de operação continuam explícitos.
 
+**Como adicionamos imagens sem contaminar os dados auditáveis?**
+
+Mantivemos IDs e snapshots canônicos. `features/game-assets` relaciona esses IDs a metadados oficiais Data Dragon por set/versão, com nomes em português, hashes e origem documentada. O pipeline Python valida catálogos públicos; a UI carrega o catálogo necessário e usa o otimizador Next com domínio/caminhos restritos. O componente conserva nomes e estrelas reais e cai para texto quando o asset falta. Nenhuma imagem, nome localizado ou custo do catálogo entra nas métricas ou no contexto do Gemini. Testes cobrem mudança de escopo, formatos antigos/novos, falha de imagem e as três telas; QA de navegador real permanece pendente.
+
 ## Perguntas para fases futuras
 
 Ainda sem respostas atribuídas ao código atual: como calibrar chunks/top-k/limiar em um corpus grande; como validar pgvector num servidor real e sob carga; quando LangGraph ou MCP se justificam; como avaliar fundamentação e prompt injection de forma ampla/calibrada.

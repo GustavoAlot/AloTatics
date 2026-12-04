@@ -184,6 +184,8 @@ The service pins exact recent and previous snapshot windows from the same filter
 
 ## References and evidence
 
+Official game images are a frontend presentation capability in `features/game-assets`, supplied by explicit versioned Data Dragon metadata snapshots. Catalogs are lazy-loaded and set-scoped; Next.js optimizes allowed official CDN images with fixed dimensions and safe failure fallback. Canonical observations and AI context are not enriched or rewritten. See [ADR 0009](../decisions/0009-official-game-assets.md) and [asset verification](../verification/game-assets.md). This is not an automatic current-meta feed.
+
 - [Official account contract](https://developer.riotgames.com/api-details/account-v1), [match contract](https://developer.riotgames.com/api-details/tft-match-v1), [league contract](https://developer.riotgames.com/api-details/tft-league-v1).
 - [Official queue constants](https://static.developer.riotgames.com/docs/lol/queues.json), [TFT policy/routing](https://developer.riotgames.com/docs/tft), [portal limits/errors](https://developer.riotgames.com/docs/portal).
 - [SQLAlchemy](https://docs.sqlalchemy.org/en/21/), [Alembic](https://alembic.sqlalchemy.org/en/latest/tutorial.html), [Next.js](https://nextjs.org/docs/app/getting-started).
