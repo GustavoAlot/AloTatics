@@ -1,11 +1,12 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MatchTable, PerformanceView } from "@/features/analytics/performance-view";
 import { MatchDetail } from "@/features/players/match-detail";
 import { usePlayer } from "@/features/players/player-provider";
 import { fetchDashboard } from "@/features/analytics/api";
 import { fetchMatch } from "@/features/players/api";
 import { dashboardSchema } from "@/features/analytics/contracts";
+import { FilterBar } from "@/features/analytics/filter-bar";
 
 vi.mock("@/features/players/player-provider", () => ({ usePlayer: vi.fn() }));
 vi.mock("@/features/analytics/api", () => ({ fetchDashboard: vi.fn() }));
@@ -117,4 +118,72 @@ test("overview adds category icons while retaining metrics and filtered history"
   expect(container.querySelectorAll(".champion-lineup img")).toHaveLength(6);
   expect(fetchDashboard).not.toHaveBeenCalled();
   expect(fetchMatch).not.toHaveBeenCalled();
+});
+
+const unavailable = "TFT Unreal Version ?.?.?.?";
+
+function unknownVersionDashboard() {
+  return {
+    ...dashboard,
+    matches: dashboard.matches.map((match) => ({
+      ...match,
+      patch: unavailable,
+      game_version: unavailable,
+    })),
+    available_patches: [unavailable],
+    patches: [{ ...metrics, key: unavailable, label: unavailable }],
+    compositions: dashboard.compositions.map((group) => ({
+      ...group,
+      key: `13:${unavailable}:1100:TFT13_Conqueror`,
+    })),
+  };
+}
+
+test("unknown patches do not leak into overview, filter labels or an empty patch comparison", () => {
+  const context = vi.mocked(usePlayer)();
+  const unknown = unknownVersionDashboard();
+  vi.mocked(usePlayer).mockReturnValue({ ...context, dashboard: unknown });
+  const { container } = render(<PerformanceView />);
+  expect(container.textContent).not.toContain(unavailable);
+  expect(screen.queryByText("Desempenho por patch")).toBeNull();
+  expect(screen.getAllByRole("combobox")).toHaveLength(3);
+  expect(unknown.matches[0].patch).toBe(unavailable);
+  expect(context.changeFilters).not.toHaveBeenCalled();
+});
+
+test("unknown match versions remain stored while history and detail show useful context", async () => {
+  const unknown = unknownVersionDashboard();
+  vi.mocked(fetchMatch).mockResolvedValue(unknown.matches[0]);
+  const { container } = render(
+    <>
+      <MatchTable matches={unknown.matches} playerId="demo-test" demo />
+      <MatchDetail playerId="demo-test" matchId="DEMO_1" />
+    </>,
+  );
+  await screen.findByRole("heading", { name: "Unidades e itens observados" });
+  expect(container.textContent).not.toContain(unavailable);
+  expect(screen.getByRole("heading", { name: "Detalhes da partida" })).toBeTruthy();
+  expect(screen.getByText("Partida simulada")).toBeTruthy();
+  expect(unknown.matches[0].game_version).toBe(unavailable);
+});
+
+test("known patch filtering sends the original canonical value", () => {
+  const context = vi.mocked(usePlayer)();
+  render(<FilterBar />);
+  fireEvent.change(screen.getByRole("combobox", { name: "Patch" }), { target: { value: "14.24" } });
+  expect(context.changeFilters).toHaveBeenCalledWith({ ...context.filters, patch: "14.24" });
+});
+
+test("an already selected unknown scope remains selectable with a readable label", () => {
+  const context = vi.mocked(usePlayer)();
+  vi.mocked(usePlayer).mockReturnValue({
+    ...context,
+    dashboard: unknownVersionDashboard(),
+    filters: { ...context.filters, patch: unavailable },
+  });
+  render(<FilterBar />);
+  const selector = screen.getByRole("combobox", { name: "Patch" }) as HTMLSelectElement;
+  expect(selector.value).toBe(unavailable);
+  expect(screen.getByRole("option", { name: "Versão não informada" })).toBeTruthy();
+  expect(selector.textContent).not.toContain(unavailable);
 });

@@ -10,7 +10,7 @@ import {
   fetchConversations,
   sendCoachMessage,
 } from "@/features/coach/api";
-import { displayAnalysisText } from "@/shared/presentation";
+import { displayAnalysisText, displayPatch } from "@/shared/presentation";
 import type { CoachTurn, Conversation, ConversationDetail } from "@/features/coach/contracts";
 import { usePlayer } from "@/features/players/player-provider";
 import { date } from "@/shared/format";
@@ -222,7 +222,9 @@ function CoachSession({ playerId }: { playerId: string }) {
         <aside className="panel coach-conversations" aria-label="Conversas salvas">
           <div className="panel-heading">
             <h2>Conversas</h2>
-            <span className="phase-label">{conversations.length}/50</span>
+            <span className="phase-label" aria-label={`${conversations.length} conversas`}>
+              {conversations.length}
+            </span>
           </div>
           <button
             className="button button-secondary"
@@ -231,7 +233,7 @@ function CoachSession({ playerId }: { playerId: string }) {
           >
             <Plus size={16} /> Nova conversa
           </button>
-          <p className="help-text">Os filtros acima definem o recorte de uma nova conversa.</p>
+          <p className="help-text">Uma nova conversa usa os filtros selecionados.</p>
           {loading && <p role="status">Carregando conversas…</p>}
           <div className="coach-conversation-list">
             {conversations.map((conversation) => (
@@ -269,9 +271,11 @@ function CoachSession({ playerId }: { playerId: string }) {
           {currentFilters && (
             <div className="coach-scope">
               Histórico desta conversa: até {currentFilters.limit} partidas · Set{" "}
-              {currentFilters.set_number ?? "sem dados"} ·{" "}
-              {currentFilters.patch || "todos os patches"} ·{" "}
-              {currentFilters.queue_id === 1100 ? "Ranqueada" : "Normal"}.
+              {currentFilters.set_number ?? "sem dados"}
+              {currentFilters.patch
+                ? ` · ${displayPatch(currentFilters.patch) ? `Patch ${displayPatch(currentFilters.patch)}` : "versão não informada"}`
+                : ""}{" "}
+              · {currentFilters.queue_id === 1100 ? "Ranqueada" : "Normal"}.
             </div>
           )}
           <div className="coach-transcript" role="log" aria-live="polite" aria-relevant="additions">
@@ -322,10 +326,7 @@ function CoachSession({ playerId }: { playerId: string }) {
               placeholder="O que eu deveria revisar nesta amostra?"
             />
             <div>
-              <span className="help-text">
-                {draft.length}/1500 · {detail?.turns.length ?? 0}/
-                {configuration?.coach.max_turns ?? 30} envios
-              </span>
+              <span className="help-text">{draft.length}/1500 caracteres</span>
               <button
                 className="button button-primary"
                 type="submit"
@@ -347,9 +348,8 @@ export function CoachView() {
     <main className="workspace-content" id="main-content">
       <div className="page-heading">
         <div>
-          <span className="eyebrow">ALOTACTICS COACH</span>
-          <h1>Uma pergunta, um próximo passo.</h1>
-          <p>Tire dúvidas sobre suas partidas e encontre o próximo foco para melhorar.</p>
+          <h1>Treinador IA</h1>
+          <p>Converse sobre suas partidas e encontre seu próximo foco.</p>
         </div>
       </div>
       {configuration?.mode === "public_demo" ? (

@@ -18,10 +18,10 @@ origin = args.origin or args.web_url
 
 for route, marker in [
     ("/", "O próximo nível"),
-    ("/overview", "Seu jogo, em perspectiva."),
-    ("/history", "Cada partida, em detalhes."),
-    ("/insights", "Descubra onde você pode melhorar."),
-    ("/coach", "Uma pergunta, um próximo passo."),
+    ("/overview", "Visão geral"),
+    ("/history", "Histórico de partidas"),
+    ("/insights", "Insights"),
+    ("/coach", "Treinador IA"),
     ("/knowledge", "Referências"),
     ("/privacy", "Dados e privacidade."),
 ]:
@@ -112,7 +112,7 @@ with urlopen(
     detail = json.load(response)
 assert detail["id"] == match_id
 with urlopen(f"{args.web_url}/matches/{player_id}/{match_id}", timeout=10) as response:
-    assert "O tabuleiro final." in response.read().decode("utf-8")
+    assert "Detalhes da partida" in response.read().decode("utf-8")
 print(
     "PASS demo sync, persisted dashboard, deterministic metrics and match detail routes"
 )

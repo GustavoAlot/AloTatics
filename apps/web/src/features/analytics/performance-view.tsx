@@ -8,6 +8,7 @@ import { SiteFooter } from "@/shared/components/site-footer";
 import type { Dashboard } from "@/features/analytics/contracts";
 import type { Match } from "@/features/players/contracts";
 import { GameAsset } from "@/features/game-assets/game-asset";
+import { displayPatch } from "@/shared/presentation";
 function Metrics({ data }: { data: Dashboard }) {
   const cards = [
     {
@@ -95,7 +96,8 @@ export function MatchTable({
                 <td>
                   <strong>{date(match.played_at)}</strong>
                   <small>
-                    Set {match.set_number} · {match.patch}
+                    Set {match.set_number}
+                    {displayPatch(match.patch) ? ` · Patch ${displayPatch(match.patch)}` : ""}
                   </small>
                 </td>
                 <td>
@@ -219,7 +221,6 @@ function Comparison({ data }: { data: Dashboard }) {
     <section className="panel">
       <div className="panel-heading">
         <h2>Comparação entre períodos</h2>
-        <span className="phase-label">Janelas consecutivas</span>
       </div>
       <div className="period-comparison">
         <div>
@@ -236,24 +237,25 @@ function Comparison({ data }: { data: Dashboard }) {
           {c.average_placement_delta === null
             ? "Histórico insuficiente para uma janela anterior."
             : `Variação da média: ${number(c.average_placement_delta)}. Um valor negativo indica uma colocação média menor.`}{" "}
-          Amostras podem ter tamanhos e patches diferentes.
+          As amostras e versões podem diferir.
         </p>
       </div>
     </section>
   );
 }
 function GroupTables({ data }: { data: Dashboard }) {
+  const hasKnownPatches = data.patches.some((group) => displayPatch(group.label));
   return (
-    <div className="chart-grid">
+    <div className={`chart-grid${hasKnownPatches ? "" : " single-panel"}`}>
       <section className="panel">
         <div className="panel-heading">
-          <h2>Desempenho por sinergia principal</h2>
+          <h2>Suas sinergias principais</h2>
         </div>
         <div className="table-scroll">
           <table className="group-table">
             <thead>
               <tr>
-                <th>Sinergia / patch</th>
+                <th>Sinergia</th>
                 <th>Jogos</th>
                 <th>Média</th>
                 <th>Top 4</th>
@@ -272,9 +274,9 @@ function GroupTables({ data }: { data: Dashboard }) {
                         demo: data.player.source === "demo",
                       }}
                     />
-                    <small>
-                      Set {group.key.split(":")[0]} · {group.key.split(":")[1]}
-                    </small>
+                    {displayPatch(group.key.split(":")[1]) && (
+                      <small>Patch {displayPatch(group.key.split(":")[1])}</small>
+                    )}
                   </td>
                   <td>{group.match_count}</td>
                   <td>{number(group.average_placement)}</td>
@@ -285,37 +287,38 @@ function GroupTables({ data }: { data: Dashboard }) {
           </table>
         </div>
         <p className="chart-caption">
-          Sinergia ativa com mais unidades. Resultados separados por set, patch e fila.
+          Agrupadas pela sinergia ativa com mais unidades no tabuleiro final.
         </p>
       </section>
-      <section className="panel">
-        <div className="panel-heading">
-          <h2>Desempenho por patch</h2>
-          <span className="phase-label">Amostra selecionada</span>
-        </div>
-        <div className="table-scroll">
-          <table className="group-table">
-            <thead>
-              <tr>
-                <th>Patch</th>
-                <th>Jogos</th>
-                <th>Média</th>
-                <th>Vitórias</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.patches.map((group) => (
-                <tr key={group.key}>
-                  <td>{group.label}</td>
-                  <td>{group.match_count}</td>
-                  <td>{number(group.average_placement)}</td>
-                  <td>{number(group.win_rate, "%")}</td>
+      {hasKnownPatches && (
+        <section className="panel">
+          <div className="panel-heading">
+            <h2>Desempenho por patch</h2>
+          </div>
+          <div className="table-scroll">
+            <table className="group-table">
+              <thead>
+                <tr>
+                  <th>Patch</th>
+                  <th>Jogos</th>
+                  <th>Média</th>
+                  <th>Vitórias</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody>
+                {data.patches.map((group) => (
+                  <tr key={group.key}>
+                    <td>{displayPatch(group.label) || "Não informado"}</td>
+                    <td>{group.match_count}</td>
+                    <td>{number(group.average_placement)}</td>
+                    <td>{number(group.win_rate, "%")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
@@ -375,19 +378,16 @@ function Frequencies({ data }: { data: Dashboard }) {
   );
 }
 export function PerformanceView({ historyOnly = false }: { historyOnly?: boolean }) {
-  const { dashboard, busy, filters } = usePlayer();
+  const { dashboard, busy } = usePlayer();
   return (
     <main className="workspace-content" id="main-content">
       <div className="page-heading">
         <div>
-          <span className="eyebrow">
-            {historyOnly ? "ALOTACTICS MATCH HISTORY" : "ALOTACTICS OVERVIEW"}
-          </span>
-          <h1>{historyOnly ? "Cada partida, em detalhes." : "Seu jogo, em perspectiva."}</h1>
+          <h1>{historyOnly ? "Histórico de partidas" : "Visão geral"}</h1>
           <p>
             {historyOnly
-              ? "Confira os resultados e o tabuleiro de cada partida."
-              : "Acompanhe seus resultados e descubra seus melhores desempenhos."}
+              ? "Resultados, campeões e sinergias das suas partidas."
+              : "Seu desempenho recente e os pontos para continuar evoluindo."}
           </p>
         </div>
       </div>
@@ -415,9 +415,7 @@ export function PerformanceView({ historyOnly = false }: { historyOnly?: boolean
               <h2>
                 <History size={18} /> Histórico de partidas
               </h2>
-              <span className="phase-label">
-                {dashboard.matches.length} de até {filters.limit} selecionadas
-              </span>
+              <span className="phase-label">{dashboard.matches.length} partidas</span>
             </div>
             <MatchTable
               matches={dashboard.matches}
@@ -425,10 +423,7 @@ export function PerformanceView({ historyOnly = false }: { historyOnly?: boolean
               demo={dashboard.player.source === "demo"}
             />
           </section>
-          <p className="history-note">
-            Atualizado em {date(dashboard.synced_at)} · {dashboard.excluded_matches} partidas fora
-            dos filtros.
-          </p>
+          <p className="history-note">Atualizado em {date(dashboard.synced_at)}</p>
         </>
       )}
       <SiteFooter />

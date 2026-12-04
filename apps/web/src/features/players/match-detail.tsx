@@ -7,6 +7,7 @@ import type { Match, Player } from "@/features/players/contracts";
 import { date, number } from "@/shared/format";
 import { SiteFooter } from "@/shared/components/site-footer";
 import { GameAsset } from "@/features/game-assets/game-asset";
+import { displayPatch } from "@/shared/presentation";
 export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: string }) {
   const [data, setData] = useState<{ match: Match; player: Player } | null>(null);
   const [error, setError] = useState("");
@@ -38,8 +39,7 @@ export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: 
       </Link>
       <div className="page-heading match-detail-heading">
         <div>
-          <span className="eyebrow">PARTIDA CONCLUÍDA</span>
-          <h1>O tabuleiro final.</h1>
+          <h1>Detalhes da partida</h1>
           <p>{data ? date(data.match.played_at) : "Detalhes da partida"}</p>
         </div>
       </div>
@@ -53,17 +53,13 @@ export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: 
       )}
       {data && (
         <>
-          <div className={`notice ${data.player.source === "demo" ? "simulated" : "connected"}`}>
-            <p>
-              <strong>
-                {data.player.source === "demo"
-                  ? "Partida simulada · cenário histórico fictício"
-                  : "Histórico Riot"}
-              </strong>
-              <br />
-              {data.player.game_name}#{data.player.tag_line} · {date(data.match.played_at)} · Set{" "}
-              {data.match.set_number} · Patch {data.match.patch}
-            </p>
+          <div className="match-context">
+            <strong>
+              {data.player.game_name}#{data.player.tag_line}
+            </strong>
+            <span>Set {data.match.set_number}</span>
+            {displayPatch(data.match.patch) && <span>Patch {displayPatch(data.match.patch)}</span>}
+            {data.player.source === "demo" && <span className="demo-pill">Partida simulada</span>}
           </div>
           <div className="metrics-grid">
             {[

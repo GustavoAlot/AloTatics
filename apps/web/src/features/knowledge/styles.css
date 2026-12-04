@@ -23,7 +23,7 @@
   justify-content: center;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .knowledge-index-status span {
   color: var(--muted);
@@ -73,7 +73,7 @@
 .knowledge-hit small {
   display: block;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   margin-top: 8px;
 }
 .knowledge-catalog {
@@ -90,7 +90,7 @@
 }
 .knowledge-catalog summary span {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   font-weight: 400;
   color: var(--muted);
   margin-top: 6px;
@@ -107,7 +107,7 @@
 .knowledge-metadata {
   padding: 20px;
   margin-top: 24px;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .knowledge-metadata summary {
   cursor: pointer;
@@ -128,7 +128,7 @@
 }
 .coach-sources details {
   padding: 10px 0;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .coach-sources summary {
   cursor: pointer;

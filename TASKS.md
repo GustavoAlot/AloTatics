@@ -173,6 +173,15 @@ See `docs/verification/feature-modules.md`. Real browser rendering/E2E, live Pos
 
 See `docs/verification/game-assets.md`. The reviewed catalog requires explicit updates; it is not universal historical/current-meta coverage.
 
+## Player readability and unavailable versions — 2026-12-04
+
+- [x] Inspect saved version fields read-only: unavailable patch values preserve the raw client version. Do not guess/backfill a patch from asset metadata, dates or current release.
+- [x] Add shared presentation-only numeric patch handling; clean history, details, overview and Coach/prose. Hide useless patch controls/comparisons while preserving opaque selected filter values and underlying evidence/grouping.
+- [x] Increase shared typography scale, use native system fonts/tabular numbers, improve graphite contrast and card/filter hierarchy, and simplify repeated headings/notices/counts. Preserve demo, privacy, sample/filter context and comparison caveats.
+- [x] Verify 37 frontend cases, lint/types/format/build and updated local HTTP smoke; Python lint/format passed, no backend application/migration change or real provider call.
+- [x] Record cause, implemented behavior and limitations in `docs/verification/readability.md`; update README and interview notes. No publication or remote push.
+- [ ] Real-browser visual/mobile review remains pending: browser selection unavailable, discovery empty. Source/DOM/HTTP checks are documented separately.
+
 ## Phase 6 — Later
 
 ### Operational follow-up — 2026-12-04

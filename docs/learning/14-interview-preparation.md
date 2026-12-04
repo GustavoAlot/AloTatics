@@ -147,6 +147,10 @@ A necessidade era localizar, entender e alterar responsabilidades com segurança
 
 Mantivemos IDs e snapshots canônicos. `features/game-assets` relaciona esses IDs a metadados oficiais Data Dragon por set/versão, com nomes em português, hashes e origem documentada. O pipeline Python valida catálogos públicos; a UI carrega o catálogo necessário e usa o otimizador Next com domínio/caminhos restritos. O componente conserva nomes e estrelas reais e cai para texto quando o asset falta. Nenhuma imagem, nome localizado ou custo do catálogo entra nas métricas ou no contexto do Gemini. Testes cobrem mudança de escopo, formatos antigos/novos, falha de imagem e as três telas; QA de navegador real permanece pendente.
 
+**Como corrigimos uma informação técnica inválida sem adulterar os dados?**
+
+Algumas partidas guardavam `TFT Unreal Version ?.?.?.?` como fallback de patch porque o cliente não informou um número. `displayPatch`, na apresentação compartilhada, omite esse rótulo da interface; não deduz versão por data/asset nem reescreve os snapshots. Testes verificam as três telas, valores canônicos enviados nos filtros e uma seleção desconhecida já existente. A tipografia e a hierarquia visual foram revistas separadamente das regras e cálculos; o [registro de verificação](../verification/readability.md) mantém explícita a falta de QA visual em navegador real.
+
 ## Perguntas para fases futuras
 
 Ainda sem respostas atribuídas ao código atual: como calibrar chunks/top-k/limiar em um corpus grande; como validar pgvector num servidor real e sob carga; quando LangGraph ou MCP se justificam; como avaliar fundamentação e prompt injection de forma ampla/calibrada.

@@ -1,9 +1,12 @@
 "use client";
 import { usePlayer } from "@/features/players/player-provider";
+import { displayPatch } from "@/shared/presentation";
 export function FilterBar() {
   const { dashboard, filters, busy, profileLocked, changeFilters } = usePlayer();
+  const knownPatches = dashboard?.available_patches.filter((patch) => displayPatch(patch)) ?? [];
+  const selectedUnknownPatch = Boolean(filters.patch && !displayPatch(filters.patch));
   return (
-    <div className="data-filters">
+    <div className="data-filters" aria-label="Filtros de partidas">
       <label>
         Partidas
         <select
@@ -45,7 +48,11 @@ export function FilterBar() {
           value={filters.set}
           onChange={(e) => changeFilters({ ...filters, set: e.target.value, patch: "" })}
         >
-          <option value="">Mais recente no histórico</option>
+          <option value="">
+            {!filters.set && dashboard?.matches[0]
+              ? `Set ${dashboard.matches[0].set_number} (mais recente)`
+              : "Mais recente"}
+          </option>
           {dashboard?.available_sets.map((set) => (
             <option value={set} key={set}>
               Set {set}
@@ -53,28 +60,24 @@ export function FilterBar() {
           ))}
         </select>
       </label>
-      <label>
-        Patch
-        <select
-          disabled={busy || profileLocked}
-          value={filters.patch}
-          onChange={(e) => changeFilters({ ...filters, patch: e.target.value })}
-        >
-          <option value="">Todos os patches deste set</option>
-          {dashboard?.available_patches.map((patch) => (
-            <option value={patch} key={patch}>
-              {patch}
-            </option>
-          ))}
-        </select>
-      </label>
-      <p>
-        {dashboard
-          ? `${dashboard.metrics.match_count} exibidas · ${dashboard.stored_matches} salvas`
-          : busy
-            ? "Carregando dados…"
-            : "Sem histórico carregado"}
-      </p>
+      {(knownPatches.length > 0 || selectedUnknownPatch) && (
+        <label>
+          Patch
+          <select
+            disabled={busy || profileLocked}
+            value={filters.patch}
+            onChange={(e) => changeFilters({ ...filters, patch: e.target.value })}
+          >
+            <option value="">Todas as versões</option>
+            {selectedUnknownPatch && <option value={filters.patch}>Versão não informada</option>}
+            {knownPatches.map((patch) => (
+              <option value={patch} key={patch}>
+                {displayPatch(patch)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
     </div>
   );
 }

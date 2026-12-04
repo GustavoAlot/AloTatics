@@ -80,7 +80,7 @@
 .profile-dropdown-heading {
   margin: 4px 10px 8px;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .profile-dropdown ul {
   list-style: none;
@@ -115,16 +115,16 @@
 .profile-dropdown small {
   display: block;
   color: #b0a4bf;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .profile-dropdown .subtle-badge {
   flex-shrink: 0;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
 }
 .profile-search-empty {
   margin: 12px 10px;
   color: #bfb4ca;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .active-profile {
   display: flex;
@@ -150,7 +150,7 @@
 .active-profile small {
   display: block;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
 }
 .profile-feedback {
   display: flex;
@@ -159,7 +159,7 @@
   align-items: center;
   margin-top: 8px;
   color: #c0b1d4;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .profile-feedback.has-error {
   color: #f1b4b5;
@@ -172,7 +172,7 @@
 }
 .sidebar-bottom p,
 .sidebar-bottom small {
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .coach-privacy {
   display: block;
@@ -182,6 +182,31 @@
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.match-context {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 0 0 24px;
+  margin: 0 0 24px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--text-label);
+}
+.match-context strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid #645174;
+  border-radius: 999px;
+  background: #30263f;
+  color: #ddc7f8;
+  font-size: var(--text-small);
 }
 .reference-note {
   padding: 24px;

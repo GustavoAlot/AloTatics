@@ -162,8 +162,8 @@ export function DiagnosisView() {
       <main className="workspace-content" id="main-content">
         <div className="page-heading">
           <div>
-            <span className="eyebrow">INSIGHTS · DEMONSTRAÇÃO</span>
-            <h1>Descubra onde você pode melhorar.</h1>
+            <span className="subtle-badge">Demonstração</span>
+            <h1>Insights</h1>
             <p>Veja um exemplo de orientação para partidas fictícias.</p>
           </div>
         </div>
@@ -175,9 +175,8 @@ export function DiagnosisView() {
     <main className="workspace-content" id="main-content">
       <div className="page-heading">
         <div>
-          <span className="eyebrow">ALOTACTICS INSIGHTS</span>
-          <h1>Descubra onde você pode melhorar.</h1>
-          <p>Pontos fortes, pontos de atenção e recomendações para suas próximas partidas.</p>
+          <h1>Insights</h1>
+          <p>Pontos fortes e próximos passos a partir das suas partidas.</p>
         </div>
       </div>
       <fieldset className="diagnosis-controls" disabled={generating}>
@@ -185,7 +184,7 @@ export function DiagnosisView() {
       </fieldset>
       <section className="panel diagnosis-actions">
         <div className="diagnosis-action-copy">
-          <h2>Uma nova leitura das suas partidas.</h2>
+          <h2>Análise de desempenho</h2>
           <p>
             {dashboard
               ? `${dashboard.metrics.match_count} partidas selecionadas.`
@@ -218,7 +217,7 @@ export function DiagnosisView() {
               ? "Gerando diagnóstico…"
               : current?.report
                 ? "Analisar partidas atuais"
-                : "Gerar diagnóstico"}
+                : "Gerar análise"}
           </button>
           {current?.report && (
             <button
@@ -258,7 +257,7 @@ export function DiagnosisView() {
       {current?.report ? (
         <>
           <div className="report-provenance">
-            <span className="tag">{current.cached ? "DIAGNÓSTICO SALVO" : "NOVA GERAÇÃO"}</span>
+            <span className="tag">{current.cached ? "ANÁLISE SALVA" : "NOVA ANÁLISE"}</span>
             <span>
               {current.report.source === "demo"
                 ? "Análise de dados simulados"

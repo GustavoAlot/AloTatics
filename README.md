@@ -6,7 +6,7 @@
 
 AloTactics turns Teamfight Tactics match history into a foundation for evidence-based post-game learning. It is both a portfolio project and a practical AI engineering learning environment.
 
-**Current milestone: official TFT portraits and icons in player views.** History, match detail and overview use reviewed versioned Data Dragon images and Portuguese labels, with readable fallbacks. The local app retains private Riot data, diagnostics, Coach, RAG and reliability controls; canonical observations and AI inputs are unchanged. A separate credential-free read-only public candidate is prepared. See [asset verification](docs/verification/game-assets.md), [code ownership](docs/architecture/code-organization.md) and [hardening](docs/verification/hardening.md). Nothing has been published; browser/hosted and owner/policy gates remain pending.
+**Current milestone: clearer player views, readable typography and official TFT portraits.** History, match detail and overview use reviewed versioned Data Dragon images and Portuguese labels, with readable fallbacks. The local app retains private Riot data, diagnostics, Coach, RAG and reliability controls; canonical observations and AI inputs are unchanged. A separate credential-free read-only public candidate is prepared. See [asset verification](docs/verification/game-assets.md), [code ownership](docs/architecture/code-organization.md) and [hardening](docs/verification/hardening.md). Nothing has been published; browser/hosted and owner/policy gates remain pending.
 
 UI: Brazilian Portuguese. Code and primary technical documentation: English. Practical learning materials: Brazilian Portuguese.
 
@@ -336,11 +336,13 @@ python scripts/smoke.py
 
 The smoke check loads a demo profile, so it writes fictional records but never calls Riot or Gemini. It verifies pages/assets, CORS, persistence, metrics, detail routes and saved diagnostic/chat state. It does not execute browser JavaScript or replace responsive/keyboard/visual testing.
 
-Latest module-refactor result (2026-12-04): **174 API tests passed, 2 PostgreSQL skips**, **18 frontend tests passed**, and **30/30 offline evaluation cases** passed. Strict mypy, Ruff, ESLint, TypeScript, Prettier and production build passed. The refactor preserved existing data without a schema migration; local private/public HTTP checks passed. The earlier SQLite restore drill remains documented in the hardening record. See [verification](docs/verification/feature-modules.md). Core tests/evals need no real credentials or external calls. These results establish the named cases, not general model accuracy, load behavior or jailbreak immunity.
+Latest recorded results (2026-12-04): **182 API tests passed, 2 PostgreSQL skips** in the asset milestone, **37 frontend tests passed** in the readability refinement, and **30/30 offline evaluation cases** passed. Strict mypy, Ruff, ESLint, TypeScript, Prettier and production build passed. The refactor preserved existing data without a schema migration; local private/public HTTP checks passed. The earlier SQLite restore drill remains documented in the hardening record. See [verification](docs/verification/feature-modules.md). Core tests/evals need no real credentials or external calls. These results establish the named cases, not general model accuracy, load behavior or jailbreak immunity.
 
 GitHub Actions defines web checks and API jobs on Python 3.12/3.14 with PostgreSQL. No push or remote workflow execution has been performed. `package-lock.json` and the pip-compatible `requirements.lock` pin resolved dependencies; the Python file is a snapshot without hashes, not a universal multi-platform lock.
 
 ## Code ownership
+
+Player views use a larger shared type scale, clearer card/filter hierarchy and concise Portuguese titles. Missing numeric patch information is omitted from presentation rather than displaying raw client-version placeholders; raw observations and query scope remain unchanged. See [readability verification](docs/verification/readability.md).
 
 Features own their routes, services, schemas and persistence; only implemented layers exist. Provider contracts isolate orchestration from adapters. Shared generation accounting is independent of diagnostic reports; table ownership does not change the existing atomic report/execution transaction. The frontend groups feature API calls, Zod schemas, views and styles, with thin App Router composition and a common HTTP transport.
 

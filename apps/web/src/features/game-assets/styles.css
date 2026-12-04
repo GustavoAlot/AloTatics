@@ -31,7 +31,7 @@
 }
 .game-asset-fallback {
   color: #d3c3e8;
-  font-size: 0.7rem;
+  font-size: var(--text-caption);
   font-weight: 600;
 }
 .game-asset-name {
@@ -40,7 +40,7 @@
 .game-asset-fallback-label {
   max-width: 64px;
   color: #d3c3e8;
-  font-size: 0.65rem;
+  font-size: var(--text-caption);
   line-height: 1.25;
   text-align: center;
   overflow-wrap: anywhere;
@@ -55,7 +55,7 @@
 .game-asset-stars {
   display: block;
   color: #d4c28b;
-  font-size: 0.65rem;
+  font-size: var(--text-caption);
   line-height: 1;
   letter-spacing: 1px;
 }
@@ -71,7 +71,7 @@
   border: 1px solid #665278;
   border-radius: 6px;
   color: #f3edf9;
-  font-size: 0.75rem;
+  font-size: var(--text-small);
   line-height: 1.4;
   box-shadow: 0 6px 16px #0006;
   transform: translateX(-50%);
@@ -108,7 +108,7 @@
   gap: 8px;
 }
 .unit-equipment .game-asset-name {
-  font-size: 0.75rem;
+  font-size: var(--text-small);
 }
 .unit-equipment:empty {
   display: none;

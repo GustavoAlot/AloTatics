@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .lab-toolbar select {
   background: var(--bg);
@@ -42,14 +42,14 @@
 }
 .lab-budget small {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   color: var(--muted);
   font-weight: 400;
 }
 .lab-budget p {
   margin-top: 14px;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .lab-executions {
   margin: 26px 0;
@@ -57,7 +57,7 @@
 .lab-executions td small {
   display: block;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   margin-top: 6px;
   overflow-wrap: anywhere;
 }
@@ -72,7 +72,7 @@
 .internal-nav-label {
   margin: 24px 12px 6px;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--text-small);
   letter-spacing: 0.1em;
 }
 .public-demo-banner {
@@ -81,7 +81,7 @@
   border: 1px solid #514064;
   border-radius: 8px;
   color: #d2c4ed;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .recorded-example {
   padding: 26px;

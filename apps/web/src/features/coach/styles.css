@@ -4,7 +4,7 @@
   gap: 10px;
   color: var(--muted);
   margin: 20px 0;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   max-width: 1000px;
 }
 .coach-privacy svg {
@@ -45,7 +45,7 @@
   background: transparent;
   color: var(--muted);
   padding: 12px 9px;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   line-height: 1.5;
 }
 .coach-conversation-list button svg {
@@ -58,7 +58,7 @@
 }
 .coach-conversation-list small {
   display: block;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   margin-top: 5px;
   color: var(--muted);
 }
@@ -70,7 +70,7 @@
   background: #16161d;
   border-bottom: 1px solid var(--border);
   padding: 12px 22px;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   color: var(--muted);
 }
 .coach-transcript {
@@ -109,7 +109,7 @@
   border-radius: 8px;
   background: var(--surface-raised);
   color: var(--text);
-  font-size: 0.875rem;
+  font-size: var(--text-body);
 }
 .coach-suggestions button:hover:enabled {
   border-color: var(--accent);
@@ -122,7 +122,7 @@
   border-radius: 12px 12px 3px 12px;
 }
 .coach-question > span {
-  font-size: 0.75rem;
+  font-size: var(--text-small);
   color: #cbb2ff;
   letter-spacing: 0.1em;
 }
@@ -145,7 +145,7 @@
 .coach-grounding {
   display: block;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   margin-bottom: 12px;
 }
 .coach-exercise {
@@ -155,13 +155,13 @@
   margin: 20px 0;
 }
 .coach-exercise strong {
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   display: block;
   margin-bottom: 5px;
 }
 .coach-limitations {
   padding-left: 20px;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   color: var(--muted);
 }
 .coach-tools {
@@ -171,7 +171,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   margin-bottom: 9px;
 }
 .coach-tools details {
@@ -179,7 +179,7 @@
   padding: 10px 12px;
   border-radius: 7px;
   margin-bottom: 8px;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   scroll-margin-top: 20px;
 }
 .coach-tools summary {
@@ -194,7 +194,7 @@
 .coach-tools summary span {
   color: var(--muted);
   margin-left: 10px;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
 }
 .coach-tools details:target {
   border-color: var(--accent);
@@ -205,7 +205,7 @@
 .coach-tools pre {
   max-height: 300px;
   overflow: auto;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 12px;
@@ -213,7 +213,7 @@
   border-radius: 6px;
 }
 .coach-execution {
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   color: var(--muted);
   margin-top: 16px;
 }
@@ -252,7 +252,7 @@
 }
 .coach-composer label {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   margin-bottom: 8px;
 }
 .coach-composer textarea {
