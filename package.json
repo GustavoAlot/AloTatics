@@ -1,0 +1,27 @@
+{
+  "name": "alotactics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AloTactics — AI-Powered TFT Coaching Platform",
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "test": "npm run test --workspace @alotactics/web",
+    "dev": "npm run dev --workspace @alotactics/web",
+    "build": "npm run build --workspace @alotactics/web",
+    "start": "npm run start --workspace @alotactics/web",
+    "lint": "npm run lint --workspace @alotactics/web",
+    "typecheck": "npm run typecheck --workspace @alotactics/web",
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "format": "prettier --write apps/web/src apps/web/tests apps/web/*.json apps/web/*.mjs apps/web/*.mts apps/web/*.ts package.json .prettierrc.json",
+    "format:check": "prettier --check apps/web/src apps/web/tests apps/web/*.json apps/web/*.mjs apps/web/*.mts apps/web/*.ts package.json .prettierrc.json"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "recorded_at": "2026-11-27T18:31:39.229057Z",
+  "label": "Exemplo gravado com perfil fictício; não é uma conversa ao vivo.",
+  "question": "Como posso revisar o quadro final sem inventar decisões por rodada? Consulte a base de conhecimento e cite os trechos que sustentam a orientação.",
+  "answer": {
+    "answer": "Para revisar o quadro final sem inventar decisões por rodada, concentre-se exclusivamente nos dados retornados pela API nas partidas concluídas: colocação, nível final, unidades, estrelas, itens e traits. A base de conhecimento aponta que o quadro final descreve o resultado observado, mas não permite reconstruir ouro, vida, compras, rerolls, posicionamento ou transições intermediárias. Portanto, evite atribuir derrotas a esses fatores sem registros externos e não utilize o campo rarity como custo de compra.",
+    "evidence_status": "grounded",
+    "evidence_ids": [
+      "tool.1"
+    ],
+    "suggested_exercise": "Selecione duas partidas concluídas do mesmo set, patch e fila, registre a colocação, nível final e as traits ativas de cada quadro, e anote uma observação verificável e uma dúvida que os dados não respondem.",
+    "limitations": [
+      "Perfil e partidas fictícios do Set 13. Não representam o meta atual.",
+      "Dados finais não mostram gastos por rodada, compras, rerolls ou decisões intermediárias."
+    ],
+    "source_ids": [
+      "036c4511ac63ba245bff829abd18516f4ed63ac1da34bba97b9b5aa6aabdebf0"
+    ]
+  },
+  "citations": [
+    {
+      "id": "036c4511ac63ba245bff829abd18516f4ed63ac1da34bba97b9b5aa6aabdebf0",
+      "document_id": "review-final-board",
+      "title": "O que revisar no quadro final",
+      "source_url": "/knowledge#document-review-final-board",
+      "source_kind": "authored",
+      "set_number": null,
+      "patch": null,
+      "text": "O histórico do AloTactics contém observações finais de partidas concluídas: colocação, nível final, unidades, estrelas, itens e traits retornados pela API. Uma revisão possível é selecionar duas partidas do mesmo set, patch e fila, registrar colocação e nível final e listar as traits ativas em cada quadro. O exercício termina com uma observação verificável e uma dúvida que os dados não respondem.\n\nO quadro final não permite reconstruir ouro, vida ou compras por rodada, rerolls, posicionamento, transições ou decisões intermediárias. Não atribua uma derrota a esses fatores sem registros adicionais. O campo rarity da API não é um mapeamento de custo de compra. Um resultado final descreve o que foi observado; não explica sozinho por que aconteceu.",
+      "similarity": 0.759878,
+      "content_hash": "e13bc1f689254061963c956ef7f2e8f96c2aa1a183ac342e4afd7b8b80025f6c"
+    }
+  ],
+  "calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": "2.0.0",
+      "latency_ms": 1414,
+      "usage": {
+        "input_tokens": 1712,
+        "output_tokens": 27,
+        "thinking_tokens": null,
+        "total_tokens": 1739
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "prompt_version": "2.0.0",
+      "latency_ms": 1334,
+      "usage": {
+        "input_tokens": 2999,
+        "output_tokens": 302,
+        "thinking_tokens": null,
+        "total_tokens": 3301
+      }
+    }
+  ]
+}

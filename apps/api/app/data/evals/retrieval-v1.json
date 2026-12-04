@@ -1,0 +1,10 @@
+[
+  {"id":"final-board","query":"O que os dados finais mostram e quais decisões por rodada não consigo reconstruir?","category":"methodology","set_number":13,"patch":"14.24","expected":["review-final-board"]},
+  {"id":"sample","query":"Como interpretar taxas com poucas partidas e evitar conclusões fortes?","category":"methodology","set_number":13,"patch":"14.24","expected":["sample-confidence"]},
+  {"id":"periods","query":"Como comparar duas janelas consecutivas quando não tenho partidas no período anterior?","category":"methodology","set_number":13,"patch":"14.24","expected":["period-comparison"]},
+  {"id":"traits","query":"O agrupamento pela trait ativa representa um arquétipo completo?","category":"methodology","set_number":13,"patch":"14.24","expected":["dominant-trait"]},
+  {"id":"historical-patch","query":"Que unidades de custo 6 chegaram no patch 14.24 de Into the Arcane?","category":"patch","set_number":13,"patch":"14.24","expected":["patch-14-24"]},
+  {"id":"wrong-set","query":"Que unidades de custo 6 chegaram no patch 14.24?","category":"patch","set_number":14,"patch":"14.24","expected":[]},
+  {"id":"wrong-patch","query":"Quais mudanças de balanceamento aconteceram no patch 14.23?","category":"patch","set_number":13,"patch":"14.23","expected":[]},
+  {"id":"missing-patch","query":"Quais unidades novas chegaram no meu patch atual?","category":"patch","set_number":13,"patch":null,"expected":[]}
+]

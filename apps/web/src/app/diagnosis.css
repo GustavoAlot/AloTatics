@@ -1,0 +1,348 @@
+.diagnosis-controls {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.diagnosis-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 28px;
+  align-items: center;
+  padding: 26px;
+  margin-bottom: 15px;
+}
+.diagnosis-action-copy {
+  max-width: 750px;
+}
+.diagnosis-action-copy h2 {
+  font-size: 1.35rem;
+  margin: 10px 0 12px;
+}
+.diagnosis-action-copy > p {
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: #b9adc7;
+}
+.diagnosis-action-copy > .ai-unavailable {
+  margin-top: 15px;
+  color: #d2b9ec;
+}
+.ai-unavailable a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.diagnosis-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  min-width: 190px;
+}
+.diagnosis-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.text-button {
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  color: #c0a4dc;
+  border: 0;
+  padding: 8px 0;
+  font-size: 0.8125rem;
+}
+.text-button:hover:enabled {
+  color: #e3c9fc;
+}
+.generation-note {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+  line-height: 1.8;
+}
+.diagnosis-empty {
+  padding: 55px 28px;
+  text-align: center;
+  margin: 25px 0 35px;
+}
+.diagnosis-empty > svg {
+  display: block;
+  margin: auto auto 24px;
+  color: #b193d4;
+}
+.diagnosis-empty h2 {
+  font-size: 1.25rem;
+  margin-bottom: 13px;
+}
+.diagnosis-empty p {
+  color: var(--muted);
+  font-size: 0.875rem;
+  max-width: 480px;
+  margin: auto;
+  line-height: 1.8;
+}
+.report-provenance {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 26px 0 15px;
+  font-size: 0.8125rem;
+  color: #bca3d2;
+}
+.diagnosis-summary {
+  margin-bottom: 22px;
+}
+.diagnosis-summary-body {
+  padding: 24px;
+}
+.diagnosis-summary-body > p {
+  line-height: 1.85;
+  font-size: 1rem;
+  color: #e1d6ec;
+  white-space: pre-line;
+}
+.diagnosis-summary-body > span {
+  display: block;
+  margin-top: 18px;
+  font-size: 0.8125rem;
+  color: #b8a7ca;
+}
+.diagnosis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.finding-list {
+  padding: 0 23px;
+}
+.finding-list > .help-text {
+  padding: 24px 0;
+}
+.finding-list article {
+  padding: 23px 0;
+}
+.finding-list article + article {
+  border-top: 1px solid #342a3e;
+}
+.finding-list h3,
+.training-grid h3 {
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+.finding-list article > p {
+  color: #c0b1cf;
+  font-size: 0.9375rem;
+  margin-top: 12px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+.finding-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.confidence {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  border: 1px solid #594165;
+  color: #ccb2df;
+}
+.confidence-moderate {
+  color: #bbd0ed;
+  border-color: #3e526e;
+}
+.confidence-strong {
+  color: #a4d8b8;
+  border-color: #3a6550;
+}
+.confidence-note {
+  font-size: 0.8125rem;
+  color: #ac9cbb;
+  line-height: 1.8;
+  margin: 16px 0 24px;
+}
+.evidence-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 0.75rem;
+  color: #b29ac6;
+}
+.evidence-links a {
+  padding: 2px 6px;
+  color: #cbb2e7;
+  border-bottom: 1px solid #6b4c83;
+  overflow-wrap: anywhere;
+}
+.evidence-links a:hover {
+  background: #32233e;
+}
+.recommendations-panel,
+.training-panel,
+.evidence-panel,
+.execution-panel {
+  margin-bottom: 24px;
+}
+.training-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 23px;
+}
+.training-grid article {
+  padding: 22px;
+  border: 1px solid #46324f;
+  border-radius: 7px;
+  background: #211b29;
+  min-width: 0;
+}
+.training-grid h3 {
+  margin: 13px 0;
+}
+.training-grid article > p {
+  color: #c6b2d7;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+.success-criterion {
+  border-top: 1px solid #44314f;
+  padding-top: 14px;
+  margin-top: 18px;
+}
+.success-criterion strong {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #d2b5e7;
+}
+.success-criterion p {
+  margin-top: 7px;
+  color: #bca8ca;
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+.evidence-catalog {
+  padding: 0 22px 22px;
+}
+.evidence-catalog details {
+  padding: 15px;
+  border: 1px solid #3a2d44;
+  border-radius: 6px;
+  margin-top: 11px;
+  scroll-margin-top: 25px;
+}
+.evidence-catalog details:target {
+  border-color: #b091d4;
+}
+.evidence-catalog summary {
+  cursor: pointer;
+  color: #c9b1df;
+  font-size: 0.8125rem;
+}
+.evidence-catalog summary code {
+  font-size: 0.8125rem;
+  margin-right: 12px;
+}
+.evidence-catalog summary small {
+  margin-left: 12px;
+  color: #a99ab7;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.evidence-catalog pre {
+  overflow-x: auto;
+  padding: 18px;
+  background: #131116;
+  border-radius: 5px;
+  font-size: 0.8125rem;
+  color: #b7adca;
+  margin: 16px 0 0;
+  line-height: 1.7;
+}
+.execution-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 24px;
+  margin: 0;
+}
+.execution-grid dt {
+  font-size: 0.8125rem;
+  color: #b9a6c9;
+  margin-bottom: 8px;
+}
+.execution-grid dd {
+  margin: 0;
+  color: #dfcdef;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1100px) {
+  .diagnosis-actions {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .diagnosis-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .diagnosis-grid {
+    grid-template-columns: 1fr;
+  }
+  .execution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .diagnosis-actions,
+  .diagnosis-summary-body {
+    padding: 21px;
+  }
+  .diagnosis-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .diagnosis-action-copy h2 {
+    font-size: 1.2rem;
+  }
+  .diagnosis-summary .panel-heading {
+    flex-wrap: wrap;
+  }
+  .report-provenance {
+    flex-wrap: wrap;
+  }
+  .finding-title {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .training-grid {
+    padding: 17px;
+    grid-template-columns: 1fr;
+  }
+  .evidence-catalog {
+    padding: 0 15px 18px;
+  }
+  .evidence-catalog summary > span {
+    display: block;
+    margin-top: 7px;
+  }
+  .evidence-catalog summary > small {
+    margin: 7px 0 0;
+    display: block;
+  }
+  .execution-grid {
+    padding: 20px;
+    gap: 20px 15px;
+  }
+  .execution-panel .panel-heading {
+    flex-wrap: wrap;
+  }
+}

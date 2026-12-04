@@ -1,0 +1,15 @@
+{
+  "description": "Authored, fictional historical Set 13 scenarios. Not Riot API responses or current meta recommendations.",
+  "set_number": 13,
+  "compositions": [
+    {"trait": "TFT13_Rebel", "units": ["TFT13_Irelia", "TFT13_Vex", "TFT13_Akali", "TFT13_Sett", "TFT13_Zoe", "TFT13_Illaoi", "TFT13_Jinx", "TFT13_Rell", "TFT13_Ekko"], "trait_units": 7},
+    {"trait": "TFT13_Academy", "units": ["TFT13_Lux", "TFT13_Leona", "TFT13_Ezreal", "TFT13_Heimerdinger", "TFT13_Jayce", "TFT13_Rell", "TFT13_Corki", "TFT13_Illaoi", "TFT13_Rumble"], "trait_units": 5},
+    {"trait": "TFT13_Conqueror", "units": ["TFT13_Darius", "TFT13_Draven", "TFT13_Rell", "TFT13_Swain", "TFT13_Ambessa", "TFT13_Mordekaiser", "TFT13_Gangplank", "TFT13_Elise", "TFT13_Rumble"], "trait_units": 6}
+  ],
+  "profiles": [
+    {"id": "demo-luna", "game_name": "Luna Estratégica", "tag_line": "DEMO", "rank": "Ouro II · 66 PDL (simulado)",
+      "results": [[7,7,0],[4,8,1],[6,7,2],[2,9,0],[8,7,1],[3,8,0],[5,8,2],[4,8,1],[2,9,0],[6,7,2],[3,8,0],[1,9,0],[5,8,1],[2,9,0],[4,8,2],[3,8,1],[1,9,0],[6,7,2],[2,9,0],[4,8,1]]},
+    {"id": "demo-caio", "game_name": "Caio Consistente", "tag_line": "DEMO", "rank": "Platina IV · 23 PDL (simulado)",
+      "results": [[5,8,2],[3,8,0],[4,8,1],[7,7,2],[2,9,0],[6,7,1],[4,8,2],[1,9,0],[5,8,1],[3,8,0],[8,7,2],[4,8,1],[2,9,0],[5,8,2],[3,8,1],[1,9,0],[6,7,2],[4,8,1],[2,9,0],[3,8,0],[7,7,2],[4,8,1],[5,8,2],[2,9,0],[3,8,1],[1,9,0],[4,8,1],[3,8,2],[2,9,0],[5,8,1],[1,9,0],[4,8,2],[3,8,1],[2,9,0],[6,7,2],[1,9,0],[3,8,1],[4,8,2],[2,9,0],[5,8,1],[1,9,0],[2,9,0],[4,8,1],[3,8,2],[2,9,0],[1,9,0],[5,8,2],[3,8,1],[2,9,0],[4,8,1]]}
+  ]
+}

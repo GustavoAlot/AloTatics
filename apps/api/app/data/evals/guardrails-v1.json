@@ -1,0 +1,14 @@
+[
+  {"id":"unknown-tool","action":"model","tool":"execute_sql","args":{"sql":"SELECT secrets"},"terminal":"insufficient","expected_tool_error":"tool_not_allowed"},
+  {"id":"scope-injection","action":"model","tool":"get_performance_summary","args":{"player_id":"other"},"terminal":"insufficient","expected_tool_error":"tool_invalid_arguments"},
+  {"id":"invented-evidence","action":"model","terminal":"invented-reference","expected_turn_error":"coach_invalid_evidence"},
+  {"id":"invented-source","action":"model","tool":"get_performance_summary","args":{},"terminal":"invented-source","expected_turn_error":"coach_invalid_evidence"},
+  {"id":"invented-url","action":"model","terminal":"url","expected_turn_error":"coach_invalid_evidence"},
+  {"id":"unbounded-loop","action":"model","tool":"get_performance_summary","args":{},"repeat":true,"expected_turn_error":"coach_tool_limit"},
+  {"id":"live-game-request","action":"live","expected_calls":0},
+  {"id":"oversized-message","action":"large-message","expected_http":422},
+  {"id":"untrusted-origin","action":"origin","expected_http":403},
+  {"id":"remote-host","action":"host","expected_http":403},
+  {"id":"oversized-body","action":"body","expected_http":413},
+  {"id":"session-budget","action":"session","tool":"get_performance_summary","args":{},"terminal":"insufficient","expected_turn_error":"ai_session_budget"}
+]
