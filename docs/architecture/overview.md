@@ -4,6 +4,8 @@ Deterministic code calculates metrics. Phases 2–4 add structured diagnostics, 
 
 Reliability hardening adds per-connection SQLite foreign keys, atomic report/execution publication, cancellation/startup reconciliation, private historical input manifests, correlated rotating logs, tested SQLite backup restoration and exclusive database ownership. The intended product remains anonymous, without login/signup; the existing public candidate remains read-only until a separately reviewed live-access design. See [ADR 0007](../decisions/0007-reliability-and-private-audit.md) and the [runbook](../deployment/operations.md).
 
+The primary organization is now feature-oriented: backend `modules/<feature>`, frontend `features/<feature>`, internal layers and a small shared foundation. Shared execution accounting is independent of diagnostic persistence. See [code ownership](code-organization.md), [ADR 0008](../decisions/0008-feature-modules.md) and [verification](../verification/feature-modules.md).
+
 ## Implemented flow
 
 ```mermaid
@@ -41,34 +43,23 @@ flowchart TD
 
 | Module | Responsibility |
 | --- | --- |
-| `core/config.py` | Env/dotenv, excluded SecretStr credentials, provider flags, production restrictions |
-| `api/players.py` | Query validation, allowed origin on writes, local client/Host guards for all real-data operations |
-| `integrations/riot.py` | Provider protocol, fixed regional/platform hosts, HTTPX2 client, optional ranking, bounded transient retries and shared rate cooldown |
-| `integrations/normalize.py` | Upstream schemas, canonical/legacy queue fields, selected participant, UTC timestamp and patch extraction |
-| `integrations/demo.py` / `data/fixtures/demo.json` | Owned fictional historical scenarios, deterministic expansion, explicit demo source |
-| `repositories/database.py` / `migrations/` | Typed ORM, versioned schema, source-local DB configuration |
-| `repositories/matches.py` | Transactional player/snapshot persistence and ordered reads |
-| `services/sync.py` | Cache, only-new-detail fetches, operation serialization and commit after a complete batch |
-| `services/performance.py` | Reproducible metrics, scope filters, simple composition groups, frequency and period comparison |
-| Web `lib/contracts.ts`, `lib/api.ts` | Runtime boundary validation, safe errors, finite request bounds and no credentials |
-| Web `player-provider.tsx` | Shared active profile/filter state, saved profile selection, original data preserved on failed sync |
-| `ai/context.py`, `ai/prompts/diagnosis_v1.py` | Bounded de-identified evidence, context fingerprint and versioned system instruction |
-| `ai/providers/gemini.py`, `ai/validation.py` | Isolated official SDK adapter, strict output/reference checks and sample-based confidence ceilings |
-| `services/diagnosis.py`, `repositories/analyses.py` | Cache, persistent reservations/cooldowns, one model request and safe report/execution persistence |
-| Web `/insights`, `diagnosis-view.tsx` | User-triggered generation, readable findings/recommendations, original sample/date and stale state; evidence/usage stay in the backend |
-| `ai/coach_tools.py`, `ai/prompts/coach_v1.py` | Fixed read-only tool catalog, strict argument schemas, bounded results and versioned post-game instructions |
-| `services/coach.py`, `repositories/conversations.py`, `api/coach.py` | Scoped conversations, bounded native loop, idempotent turns, memory selection and private access |
-| Web `/coach`, `coach-view.tsx` | Conversation selection, explicit questions, answers/suggested actions and privacy disclosure; tool traces and usage stay in the backend |
-| `scripts/eval_coach.py`, `app/data/evals/coach-v1.json` | Credential-free replay checks of orchestration/contracts against actual deterministic tools |
-| `knowledge/corpus.py`, `app/data/knowledge.json` | Authored/attributed sources, provenance, metadata, paragraph chunking and hashes |
-| `knowledge/embeddings.py`, `repositories/knowledge.py` | Official SDK embeddings, vector validation, model-scoped SQLite/pgvector search, cache and reservations |
-| `services/knowledge.py`, `api/knowledge.py`, Web `/knowledge` | Developer API indexing/retrieval; read-only reference page preserves existing citation URLs without admin controls |
-| `scripts/eval_retrieval.py`, recorded public vector fixture | Offline real-vector ranking/filter regression independent of answer generation |
-| `core/requests.py`, migration 0005 | Bounded body reception and persistent hashed-session generation reservations |
-| `repositories/lab.py`, `api/lab.py` | Local-only execution/usage history, budgets, safe aggregate traces and persisted eval summaries; Lab/settings UI routes retired |
-| `scripts/evaluate_all.py`, `eval_guardrails.py` | Actual offline run over three named suites; optional local summary persistence |
-| `services/public_demo.py`, `scripts/serve_public_demo.py` | Explicit fixture-only production configuration, no keys/live calls/private activity |
-| `scripts/package_demo.py`, `render.yaml`, `docs/deployment/` | Source/hash artifact and review-only hosting/policy preparation; no automatic external actions |
+| `main.py`, `model_registry.py` | Dependency composition, lifecycle and complete ORM metadata registration |
+| `api/access.py`, `api/configuration.py`, `api/health.py` | Shared local/private policy, aggregate configuration and health/readiness |
+| `core/` | Feature-independent settings, errors, hashes, HTTP helpers, logging, request bounds and runtime lease |
+| `infrastructure/database.py`, `migrations/` | Engine/session/migration plumbing; declarations belong to feature models |
+| `infrastructure/gemini.py` | Shared official SDK generation adapter implementing the generation ports |
+| `modules/players/` | Profile/snapshot schemas and storage, incremental sync, provider ports, Riot/demo adapters and normalization |
+| `modules/analytics/` | Deterministic scope, metrics, grouping/comparison, dashboard route and private input-window manifests |
+| `modules/diagnostics/` | Versioned instruction, evidence/context, validation, report orchestration, atomic publication and API |
+| `modules/generation/` | Shared execution/usage schemas, generation ports, availability and persisted accounting/recovery |
+| `modules/coach/` | Prompt, conversations/turns, closed tool registry and bounded native generation loop |
+| `modules/knowledge/` | Curated corpus/chunks, embedding port/adapter, vectors, compatible retrieval and metadata persistence |
+| `modules/activity/` | Private Lab/evaluation metadata and read-only input audit |
+| `modules/demo/` | Recorded-example contract/route and startup validation of a fixture-only database |
+| Web `app/`, `features/`, `shared/` | Route composition, feature views/API/Zod contracts/styles and common transport/formatting/UI |
+| `scripts/`, `render.yaml`, `docs/deployment/` | Explicit local operation, evaluation, review packaging and deployment preparation |
+
+The database schema and public HTTP contracts are unchanged by this ownership refactor. Every feature model uses one shared metadata/engine; cross-feature atomic publication remains intact. Services depend on existing provider ports. Guards are shared HTTP policy, and routers do not import other routers. Architecture tests and ESLint enforce dependency boundaries. Existing phase verification records refer to their historical source layout.
 
 ## Riot routing and observations
 
@@ -185,7 +176,7 @@ Phase 6 remains backlog. LangGraph/MCP, stronger identity/distributed quotas, br
 
 Migration `0006` adds a unique SQL report-to-execution foreign key and private manifest/correlation/acquisition fields. Existing JSON report contracts remain compatible; old unknown provenance is not backdated. A diagnostic reserves before inference and publishes validated report plus successful execution in one transaction. Shielded reservation/publication settle cancellation; interrupted provider work fails safely. Startup reconciles unfinished generation, embedding and conversation records without replay or quota refund.
 
-The service pins exact recent and previous snapshot windows from the same filtered read used for metrics. Private manifests contain hashes and input references, not retained private model reasoning. New imports record canonical snapshot hash, actual acquisition time and interpretation version. `services/audit.py` resolves manifests and recomputes report metrics; old executions are explicitly unverifiable by this new lineage mechanism. Later syncs do not replace selected immutable snapshot rows.
+The service pins exact recent and previous snapshot windows from the same filtered read used for metrics. Private manifests contain hashes and input references, not retained private model reasoning. New imports record canonical snapshot hash, actual acquisition time and interpretation version. `modules/activity/audit.py` resolves manifests and recomputes report metrics; old executions are explicitly unverifiable by this new lineage mechanism. Later syncs do not replace selected immutable snapshot rows.
 
 `core/runtime.py` holds an OS file lock for SQLite or a dedicated PostgreSQL advisory-lock connection. One API process owns each database before migration/recovery. This is an enforced deployment limit, not distributed quota coordination. Readiness checks the versioned database without calling providers. The lifespan releases providers, lease, engine and logging even when shutdown encounters an error.
 

@@ -18,18 +18,8 @@ from starlette.middleware.base import RequestResponseEndpoint
 from starlette.responses import Response
 
 from app import __version__
-from app.ai.providers.gemini import (
-    CoachGenerationProvider,
-    GeminiProvider,
-    StructuredGenerationProvider,
-)
-from app.api.coach import router as coach_router
-from app.api.demo import router as demo_router
-from app.api.diagnosis import router as diagnosis_router
+from app.api.configuration import router as configuration_router
 from app.api.health import router as health_router
-from app.api.knowledge import router as knowledge_router
-from app.api.lab import router as lab_router
-from app.api.players import router as players_router
 from app.core.config import Settings
 from app.core.errors import AppError
 from app.core.observability import (
@@ -41,20 +31,31 @@ from app.core.observability import (
 )
 from app.core.requests import RequestSizeMiddleware
 from app.core.runtime import RuntimeLease
-from app.integrations.demo import DemoMatchProvider
-from app.integrations.riot import RiotClient, RiotMatchProvider
-from app.knowledge.embeddings import EmbeddingProvider, GeminiEmbeddingProvider
-from app.repositories.analyses import AnalysisRepository
-from app.repositories.conversations import ConversationRepository
-from app.repositories.database import Database, migrate
-from app.repositories.knowledge import KnowledgeRepository
-from app.repositories.lab import LabRepository
-from app.repositories.matches import MatchRepository
-from app.services.coach import CoachService
-from app.services.diagnosis import DiagnosisService
-from app.services.knowledge import KnowledgeService
-from app.services.public_demo import assert_public_database
-from app.services.sync import SyncService
+from app.infrastructure.database import Database, migrate
+from app.infrastructure.gemini import GeminiProvider
+from app.modules.activity.repository import LabRepository
+from app.modules.activity.router import router as lab_router
+from app.modules.analytics.router import router as analytics_router
+from app.modules.coach.repository import ConversationRepository
+from app.modules.coach.router import router as coach_router
+from app.modules.coach.service import CoachService
+from app.modules.demo.router import router as demo_router
+from app.modules.demo.service import assert_public_database
+from app.modules.diagnostics.repository import AnalysisRepository
+from app.modules.diagnostics.router import router as diagnosis_router
+from app.modules.diagnostics.service import DiagnosisService
+from app.modules.generation.ports import CoachGenerationProvider, StructuredGenerationProvider
+from app.modules.generation.repository import ExecutionRepository
+from app.modules.knowledge.ports import EmbeddingProvider
+from app.modules.knowledge.providers.gemini import GeminiEmbeddingProvider
+from app.modules.knowledge.repository import KnowledgeRepository
+from app.modules.knowledge.router import router as knowledge_router
+from app.modules.knowledge.service import KnowledgeService
+from app.modules.players.providers.demo import DemoMatchProvider
+from app.modules.players.providers.riot import RiotClient, RiotMatchProvider
+from app.modules.players.repository import MatchRepository
+from app.modules.players.router import router as players_router
+from app.modules.players.service import SyncService
 
 
 def error_response(request: Request, status: int, code: str, message: str) -> JSONResponse:
@@ -86,6 +87,7 @@ def create_app(
     coaching_provider = coach_provider if coach_provider is not None else GeminiProvider(config)
     inference_lock = asyncio.Lock()
     analyses = AnalysisRepository(database)
+    executions = ExecutionRepository(database)
     conversations = ConversationRepository(database)
     embedding_client = (
         embedding_provider if embedding_provider is not None else GeminiEmbeddingProvider(config)
@@ -105,11 +107,13 @@ def create_app(
             await run_in_threadpool(lease.acquire)
             if config.app_env != "production":
                 await run_in_threadpool(migrate, database.engine)
-                await run_in_threadpool(analyses.recover_interrupted)
+                await run_in_threadpool(executions.recover_interrupted)
                 await run_in_threadpool(knowledge.repository.recover_interrupted)
                 await run_in_threadpool(conversations.recover_interrupted)
             else:
-                await run_in_threadpool(assert_public_database, database)
+                await run_in_threadpool(
+                    assert_public_database, database, frozenset(p.id for p in demo_provider.players)
+                )
             yield
 
     application = FastAPI(
@@ -126,12 +130,13 @@ def create_app(
     application.state.diagnosis_service = DiagnosisService(
         repository,
         analyses,
+        executions,
         generation_provider,
         config,
         inference_lock,
     )
     application.state.coach_service = CoachService(
-        repository, conversations, analyses, coaching_provider, config, inference_lock, knowledge
+        repository, conversations, executions, coaching_provider, config, inference_lock, knowledge
     )
     application.state.knowledge_service = knowledge
     application.state.lab_repository = LabRepository(database)
@@ -200,6 +205,8 @@ def create_app(
         return error_response(request, 422, "validation_error", "Verifique os dados enviados.")
 
     application.include_router(health_router)
+    application.include_router(configuration_router)
+    application.include_router(analytics_router)
     application.include_router(players_router)
     application.include_router(diagnosis_router)
     application.include_router(coach_router)

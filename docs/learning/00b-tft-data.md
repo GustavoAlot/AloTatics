@@ -16,7 +16,7 @@ O problema concreto é evitar conclusões falsas causadas por dados misturados, 
 6. Python filtra fila, set, patch e amostra; calcula as métricas exatamente.
 7. Zod valida o retorno antes de o frontend utilizá-lo.
 
-O contrato compartilhado é um `Protocol` Python, em `apps/api/app/integrations/riot.py`:
+O contrato compartilhado é um `Protocol` Python, em `apps/api/app/modules/players/ports.py`:
 
 ```python
 class MatchDataProvider(Protocol):
@@ -31,13 +31,13 @@ O serviço não precisa conhecer a autenticação da Riot ou o formato do arquiv
 
 | Responsabilidade | Arquivos |
 | --- | --- |
-| Contratos e observações normalizadas | `schemas/tft.py`, `integrations/normalize.py` |
-| Dados oficiais e resiliência | `integrations/riot.py` |
-| Cenários fictícios estáveis | `integrations/demo.py`, `data/fixtures/demo.json` |
-| Cache e sincronização incremental | `services/sync.py` |
-| ORM, transações e migração | `repositories/`, `apps/api/migrations/` |
-| Estatística reproduzível | `services/performance.py` |
-| Fronteira TypeScript em execução | `apps/web/src/lib/contracts.ts`, `lib/api.ts` |
+| Contratos e observações normalizadas | `modules/players/schemas.py`, `modules/players/providers/normalize.py` |
+| Dados oficiais e resiliência | `modules/players/providers/riot.py` |
+| Cenários fictícios estáveis | `modules/players/providers/demo.py`, `data/fixtures/demo.json` |
+| Cache e sincronização incremental | `modules/players/service.py` |
+| ORM, transações e migração | `modules/*/repository.py`, `modules/*/models.py`, `infrastructure/database.py`, `apps/api/migrations/` |
+| Estatística reproduzível | `modules/analytics/service.py` |
+| Fronteira TypeScript em execução | `apps/web/src/features/players/contracts.ts`, `features/players/api.ts` |
 
 Os caminhos Python acima são relativos a `apps/api/app`.
 

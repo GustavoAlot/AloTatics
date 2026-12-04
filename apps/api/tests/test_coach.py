@@ -12,10 +12,10 @@ from google.genai import types
 from pydantic import SecretStr
 from test_diagnosis import seed, settings
 
-from app.ai.providers.gemini import CoachGeneration
 from app.core.errors import AppError
 from app.main import create_app
-from app.schemas.diagnosis import TokenUsage
+from app.modules.generation.ports import CoachGeneration
+from app.modules.generation.schemas import TokenUsage
 
 
 def function(name: str, arguments: dict[str, Any] | None = None) -> types.Part:
@@ -302,7 +302,7 @@ def test_restart_recovery_and_saved_reads_without_key(coach_client: Any) -> None
 def test_tool_failure_does_not_expose_exception(
     coach_client: Any, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from app.ai import coach_tools
+    from app.modules.coach import tools as coach_tools
 
     client, provider, _, path = coach_client
 
@@ -345,7 +345,7 @@ def test_timeouts_are_persisted_without_retry(coach_client: Any) -> None:
 def test_tool_timeout_is_visible(coach_client: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     import time
 
-    from app.ai import coach_tools
+    from app.modules.coach import tools as coach_tools
 
     client, provider, _, path = coach_client
     client.app.state.settings.coach_tool_timeout_seconds = 0.01

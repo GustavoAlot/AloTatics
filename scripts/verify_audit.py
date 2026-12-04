@@ -4,8 +4,8 @@ import argparse
 import json
 
 from app.core.config import Settings
-from app.repositories.database import Database
-from app.services.audit import verify_execution
+from app.infrastructure.database import Database
+from app.modules.activity.audit import verify_execution
 from sqlalchemy.exc import SQLAlchemyError
 
 

@@ -18,6 +18,7 @@ The original detailed requirements are preserved in `docs/product-brief.pt-BR.md
 
 - Monorepo: `apps/web` (Next.js App Router, TypeScript, React, Tailwind) and `apps/api` (Python, FastAPI, Pydantic). Independent processes with a typed HTTP boundary.
 - Keep deterministic calculations in Python/SQL. LLMs interpret metrics; they do not calculate statistics.
+- Organize backend code in `app/modules/<feature>` and frontend code in `src/features/<feature>`, with layers inside each feature. Shared foundations must stay independent of features; services depend on provider contracts, and routers share HTTP policy without importing other routers. Keep ORM models with their owning feature and register them centrally for the existing database. Run architecture boundary tests; add no empty layers or forwarding copies of retired global folders.
 - Add modules, tables and abstractions only when exercised by an implemented feature. Avoid empty scaffolds, unnecessary microservices and dogmatic architecture.
 - Persistence uses SQLAlchemy/Alembic: SQLite by default for local development and PostgreSQL via psycopg for the target hosted stack. Versioned migrations run automatically in development/test; use `scripts/migrate_db.py` explicitly elsewhere. Phase 4 uses exact local cosine on SQLite and native pgvector on PostgreSQL; do not claim live PostgreSQL verification without running its tests.
 - Validate external input/output, centralize errors, enforce explicit CORS, use environment configuration and keep strong typing.

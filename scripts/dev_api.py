@@ -2,21 +2,26 @@
 
 import os
 import socket
+from errno import EADDRINUSE
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
 
-def port_in_use() -> bool:
+def port_in_use(port: int = 8000) -> bool:
+    # Binding checks local ownership without depending on firewall/connect timeouts.
     try:
-        with socket.create_connection(("127.0.0.1", 8000), timeout=1):
-            return True
-    except ConnectionRefusedError:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+            if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+                probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            probe.bind(("127.0.0.1", port))
         return False
-    except OSError:
+    except OSError as error:
+        if error.errno == EADDRINUSE:
+            return True
         raise RuntimeError(
-            "Could not check the local API port; use an unrestricted terminal"
+            "Could not reserve the local API port. Check local processes and permissions."
         ) from None
 
 

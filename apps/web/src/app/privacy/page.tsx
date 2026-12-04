@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Brand } from "@/components/brand";
-import { SiteFooter } from "@/components/site-footer";
+import { Brand } from "@/shared/components/brand";
+import { SiteFooter } from "@/shared/components/site-footer";
 export const metadata: Metadata = { title: "Dados e privacidade" };
 export default function PrivacyPage() {
   return (

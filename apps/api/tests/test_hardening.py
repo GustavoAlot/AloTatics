@@ -17,13 +17,16 @@ from test_diagnosis import FakeProvider, seed, settings
 
 from app.core.observability import configure_logging, emit_event, release_logging
 from app.core.runtime import RuntimeLease
-from app.integrations.demo import DemoMatchProvider
+from app.infrastructure.database import Database, migrate
 from app.main import create_app
-from app.repositories.database import AIExecutionRow, Database, MatchRow, migrate
-from app.repositories.matches import MatchRepository
-from app.schemas.diagnosis import AIExecution, DiagnosisQuery, TokenUsage
-from app.schemas.tft import ResolvedPlayer
-from app.services.audit import verify_execution
+from app.modules.activity.audit import verify_execution
+from app.modules.diagnostics.schemas import DiagnosisQuery
+from app.modules.generation.models import AIExecutionRow
+from app.modules.generation.schemas import AIExecution, TokenUsage
+from app.modules.players.models import MatchRow
+from app.modules.players.providers.demo import DemoMatchProvider
+from app.modules.players.repository import MatchRepository
+from app.modules.players.schemas import ResolvedPlayer
 
 
 def execution() -> AIExecution:
@@ -183,7 +186,7 @@ def test_startup_reconciles_abandoned_diagnostic_without_a_model_call(tmp_path: 
     )
     with TestClient(app, base_url="http://localhost", client=("127.0.0.1", 123)) as client:
         player = seed(client)
-        app.state.diagnosis_service.analyses.reserve(player, execution(), app.state.settings)
+        app.state.diagnosis_service.executions.reserve(player, execution(), app.state.settings)
     provider = FakeProvider()
     restarted = create_app(
         settings().model_copy(update={"database_url": SecretStr(url)}), ai_provider=provider
@@ -281,7 +284,7 @@ def test_runtime_lease_blocks_other_processes_and_releases(tmp_path: Path) -> No
     lease.acquire()
     code = """import sys
 from app.core.runtime import RuntimeLease
-from app.repositories.database import Database
+from app.infrastructure.database import Database
 db=Database(sys.argv[1]);lease=RuntimeLease(db.engine)
 try:
     lease.acquire();print('acquired')

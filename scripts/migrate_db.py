@@ -5,7 +5,7 @@ import sys
 from alembic.util.exc import CommandError
 from app.core.config import Settings
 from app.core.runtime import RuntimeLease
-from app.repositories.database import Database, migrate
+from app.infrastructure.database import Database, migrate
 from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 

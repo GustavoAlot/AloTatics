@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { displayAnalysisText, displayGameName } from "@/lib/presentation";
-import { parseRiotId } from "@/lib/player-search";
+import { displayAnalysisText, displayGameName } from "@/shared/presentation";
+import { parseRiotId } from "@/features/players/search";
 
 test.each([
   ["DA_18_Vanguard", "Vanguard"],

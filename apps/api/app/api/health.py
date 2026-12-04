@@ -8,7 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app import __version__
 from app.core.config import Settings
 from app.core.errors import AppError
-from app.repositories.database import Database
+from app.infrastructure.database import Database
 
 router = APIRouter(tags=["health"])
 

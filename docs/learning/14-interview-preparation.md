@@ -22,7 +22,7 @@ Cada requisição identifica `demo` ou `riot`, e o perfil persistido mantém ess
 
 **Por que validar uma resposta HTTP no navegador se usamos TypeScript?**
 
-Porque tipos são removidos em execução. `apps/web/src/lib/api.ts` recebe `unknown` e utiliza os schemas Zod de `contracts.ts` para validar saúde, perfis, partidas e métricas. Dados reais salvos e fixtures passaram por esses contratos. A mesma disciplina será necessária em saídas de modelos, mas formato válido não comprova fundamentação.
+Porque tipos são removidos em execução. `apps/web/src/features/activity/api.ts` recebe `unknown` e utiliza os schemas Zod de `contracts.ts` para validar saúde, perfis, partidas e métricas. Dados reais salvos e fixtures passaram por esses contratos. A mesma disciplina será necessária em saídas de modelos, mas formato válido não comprova fundamentação.
 
 **O que significa “testado”?**
 
@@ -30,7 +30,7 @@ Significa que comandos foram executados e observações registradas. Os resultad
 
 **Por que as estatísticas não usam um LLM?**
 
-`services/performance.py` calcula as fórmulas exatas, com denominadores e filtros explícitos. `[1, 4, 5, 8]` resulta em média 4,5, Top 4 50% e vitória 25%; `test_performance.py` verifica isso. Um modelo poderá interpretar os resultados depois, sem substituir a aritmética.
+`modules/analytics/service.py` calcula as fórmulas exatas, com denominadores e filtros explícitos. `[1, 4, 5, 8]` resulta em média 4,5, Top 4 50% e vitória 25%; `test_performance.py` verifica isso. Um modelo poderá interpretar os resultados depois, sem substituir a aritmética.
 
 **Como evitar conclusões misturando modos e patches?**
 
@@ -38,23 +38,23 @@ O dashboard usa uma fila padrão de TFT e um set por vez. O agrupamento de trait
 
 **Como a sincronização é incremental e segura?**
 
-`services/sync.py` verifica IDs já persistidos e busca somente detalhes novos. O lote completo é validado antes da transação. A chave `(player_id, match_id)` evita duplicação, e uma falha parcial preserva o estado anterior. Um teste provoca falha no segundo detalhe e verifica que o primeiro não foi publicado como lote completo.
+`modules/players/service.py` verifica IDs já persistidos e busca somente detalhes novos. O lote completo é validado antes da transação. A chave `(player_id, match_id)` evita duplicação, e uma falha parcial preserva o estado anterior. Um teste provoca falha no segundo detalhe e verifica que o primeiro não foi publicado como lote completo.
 
 **Como validamos o diagnóstico do modelo?**
 
-`ai/providers/gemini.py` envia o schema de `Diagnosis` ao SDK. Depois, `ai/validation.py` valida o texto com Pydantic, rejeita URLs e referências inexistentes e reduz confiança acima do teto da amostra. Zod valida novamente a fronteira HTTP. Isso resolve formato e certas referências inválidas, mas não garante toda a semântica; o usuário vê as evidências.
+`infrastructure/gemini.py` envia o schema de `Diagnosis` ao SDK. Depois, `modules/diagnostics/validation.py` valida o texto com Pydantic, rejeita URLs e referências inexistentes e reduz confiança acima do teto da amostra. Zod valida novamente a fronteira HTTP. Isso resolve formato e certas referências inválidas, mas não garante toda a semântica; o usuário vê as evidências.
 
 **Como limitamos contexto e consumo?**
 
-`ai/context.py` envia métricas/grupos limitados e no máximo três observações finais, sem identificação direta. O serviço faz uma chamada por solicitação, com timeout e saída limitada. `AnalysisRepository` persiste reservas nas últimas 24 horas e cooldown; o cache inclui prompt/schema/modelo/contexto. Erros também consomem uma reserva conservadora; não há retries invisíveis.
+`modules/diagnostics/context.py` envia métricas/grupos limitados e no máximo três observações finais, sem identificação direta. O serviço faz uma chamada por solicitação, com timeout e saída limitada. `ExecutionRepository` persiste reservas nas últimas 24 horas e cooldown; o cache inclui prompt/schema/modelo/contexto. Erros também consomem uma reserva conservadora; não há retries invisíveis.
 
 **O diagnóstico é um agente?**
 
-O diagnóstico não: seu fluxo é fixo, com uma inferência. O Coach da Fase 3 demonstra um agente pequeno: o modelo escolhe consultas, recebe resultados e decide quando responder. `services/coach.py` limita esse ciclo a três chamadas ao modelo e quatro consultas por padrão. Não há autonomia em segundo plano, controle de jogo ou vários agentes.
+O diagnóstico não: seu fluxo é fixo, com uma inferência. O Coach da Fase 3 demonstra um agente pequeno: o modelo escolhe consultas, recebe resultados e decide quando responder. `modules/coach/service.py` limita esse ciclo a três chamadas ao modelo e quatro consultas por padrão. Não há autonomia em segundo plano, controle de jogo ou vários agentes.
 
 **Como o modelo usa ferramentas sem ganhar acesso arbitrário ao backend?**
 
-`ai/coach_tools.py` declara um registro fechado; os argumentos não contêm perfil, SQL, função Python ou URL. O backend injeta um dashboard autorizado e valida os argumentos. Os testes pedem SQL e outro jogador e recebem erros seguros. `finish_coaching` é um contrato terminal: as referências precisam vir de consultas bem-sucedidas do turno atual.
+`modules/coach/tools.py` declara um registro fechado; os argumentos não contêm perfil, SQL, função Python ou URL. O backend injeta um dashboard autorizado e valida os argumentos. Os testes pedem SQL e outro jogador e recebem erros seguros. `finish_coaching` é um contrato terminal: as referências precisam vir de consultas bem-sucedidas do turno atual.
 
 **Como gerenciamos memória e envios repetidos?**
 
@@ -70,7 +70,7 @@ Modelo solicitado/retornado, prompt ID/versão, status, código de erro seguro, 
 
 **Como implementamos RAG sem mandar toda a base ao modelo?**
 
-`services/knowledge.py` aplica filtros de categoria/set/patch, gera o vetor da consulta e recupera até três trechos compatíveis. `search_knowledge` devolve esses trechos ao Coach. A resposta usa IDs, e o backend anexa apenas fontes realmente recuperadas. O modelo não escolhe uma URL arbitrária para parecer fundamentado.
+`modules/knowledge/service.py` aplica filtros de categoria/set/patch, gera o vetor da consulta e recupera até três trechos compatíveis. `search_knowledge` devolve esses trechos ao Coach. A resposta usa IDs, e o backend anexa apenas fontes realmente recuperadas. O modelo não escolhe uma URL arbitrária para parecer fundamentado.
 
 **Como evitamos usar uma nota do patch errado ou vetores incompatíveis?**
 
@@ -88,7 +88,7 @@ Não alteramos pesos. Curamos conteúdo, geramos representações e selecionamos
 
 **Como o Lab evita inventar observabilidade?**
 
-`repositories/lab.py` lê execuções reais já persistidas e agrega traces sem texto privado. Tokens ausentes continuam ausentes. Consultas de cache não criam outra chamada. `evaluate_all.py --save` grava o resultado real de cada caso; o teste inclui uma suíte intencionalmente falha e verifica que não vira aprovação automática.
+`modules/activity/repository.py` lê execuções reais já persistidas e agrega traces sem texto privado. Tokens ausentes continuam ausentes. Consultas de cache não criam outra chamada. `evaluate_all.py --save` grava o resultado real de cada caso; o teste inclui uma suíte intencionalmente falha e verifica que não vira aprovação automática.
 
 **Por que quota de sessão não libera IA pública com segurança?**
 
@@ -134,6 +134,14 @@ Dez replays de ferramentas, oito casos de recuperação com vetores reais gravad
 | Busca de perfis não tinha regressão de comportamento | 17 casos Vitest/jsdom cobrem seleção, deduplicação, teclado, bloqueio, busca explícita e rótulos; CI inclui `npm test` | Diferenciar teste de componente de navegador real, visual e E2E |
 
 Para aprofundar transações, cancelamento, origem e operação com exemplos implementados, leia [integridade e auditoria](12-reliability-and-audit.md). O produto segue sem login/signup; o candidato público é read-only, e uma futura inferência pública anônima exige outro escopo de controle de acesso/abuso e políticas.
+
+**Como evoluímos a organização para manutenção por funcionalidade?**
+
+Agrupamos router/service/repository/schemas/models e prompt/tools no módulo que é dono do comportamento. O frontend reúne view/API/contrato/estilo por funcionalidade. `generation` passou a cuidar da cota compartilhada, sem acoplar o Coach à persistência de diagnóstico. Política HTTP ficou fora dos routers específicos; modelos permanecem no mesmo metadata/banco para preservar transações. Os testes de arquitetura e o lint verificam direção/ciclos, e o OpenAPI antes/depois ficou idêntico. Leia [monólito modular](13-modular-monolith.md) e [mapa de código](../architecture/code-organization.md).
+
+**Por que essa mudança não virou microsserviços?**
+
+A necessidade era localizar, entender e alterar responsabilidades com segurança. Mantivemos um processo de API por banco e transações locais. Distribuir os módulos acrescentaria coordenação, rede e persistência sem uma necessidade de carga/deploy independente demonstrada. Os limites de operação continuam explícitos.
 
 ## Perguntas para fases futuras
 

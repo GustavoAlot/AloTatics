@@ -27,6 +27,8 @@ After Phase 5, the player-facing UI was simplified without starting Phase 6: one
 
 ## Deferred until needed
 
+After reliability hardening, an explicit owner-requested maintenance milestone reorganized the existing implementation by feature: a modular-monolith API and feature-oriented frontend, with shared provider/execution/HTTP boundaries and executable dependency rules. No Phase 6 functionality, migration or publication was introduced. See [code organization](docs/architecture/code-organization.md), [ADR 0008](docs/decisions/0008-feature-modules.md) and [verification](docs/verification/feature-modules.md).
+
 No payments, subscriptions, production microservices, advanced composition classifier, multi-agent orchestration or broad authentication system in the initial foundation. Free-tier provider conditions and model availability will be rechecked at the relevant phase, rather than promised now.
 
 ## Reliability hardening — 2026-12-04

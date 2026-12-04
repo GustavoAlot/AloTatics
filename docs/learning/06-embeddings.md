@@ -8,7 +8,7 @@ Não é uma resposta textual nem uma prova de verdade. O vetor não substitui o 
 
 ## Implementação real
 
-`knowledge/embeddings.py` usa o SDK Google Gen AI com `GEMINI_EMBEDDING_MODEL` e `EMBEDDING_DIMENSIONS`. O exemplo verificado é `gemini-embedding-001` com 768 dimensões. Documentos usam `RETRIEVAL_DOCUMENT`; perguntas usam `RETRIEVAL_QUERY`. Esses nomes orientam o modelo para tarefas complementares de recuperação.
+`modules/knowledge/providers/gemini.py` usa o SDK Google Gen AI com `GEMINI_EMBEDDING_MODEL` e `EMBEDDING_DIMENSIONS`. O exemplo verificado é `gemini-embedding-001` com 768 dimensões. Documentos usam `RETRIEVAL_DOCUMENT`; perguntas usam `RETRIEVAL_QUERY`. Esses nomes orientam o modelo para tarefas complementares de recuperação.
 
 ```python
 contents = [
@@ -19,7 +19,7 @@ contents = [
 
 Esse detalhe foi importante: no SDK instalado, passar apenas uma lista de strings agrupava os textos em um único conteúdo. Um teste de transporte flagrou a divergência antes de indexar dados reais. Agora verificamos um vetor por trecho.
 
-O adapter valida quantidade, dimensão, valores finitos e norma não nula. A aplicação normaliza cada vetor para comprimento 1. `services/knowledge.py` valida novamente antes de persistir; um lote inválido não publica um índice parcial.
+O adapter valida quantidade, dimensão, valores finitos e norma não nula. A aplicação normaliza cada vetor para comprimento 1. `modules/knowledge/service.py` valida novamente antes de persistir; um lote inválido não publica um índice parcial.
 
 ## Contexto, custo e privacidade
 

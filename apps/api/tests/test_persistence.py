@@ -10,11 +10,12 @@ from sqlalchemy.schema import CreateTable
 
 from app.core.config import Settings
 from app.core.errors import AppError
-from app.integrations.demo import DemoMatchProvider
-from app.repositories.database import Base, Database, MatchRow, PlayerRow, migrate
-from app.repositories.matches import MatchRepository
-from app.schemas.tft import Match, ResolvedPlayer, SyncRequest
-from app.services.sync import SyncService
+from app.infrastructure.database import Base, Database, migrate
+from app.modules.players.models import MatchRow, PlayerRow
+from app.modules.players.providers.demo import DemoMatchProvider
+from app.modules.players.repository import MatchRepository
+from app.modules.players.schemas import Match, ResolvedPlayer, SyncRequest
+from app.modules.players.service import SyncService
 
 
 def test_versioned_migration_is_repeatable_and_file_data_survives_restart(tmp_path: Path) -> None:

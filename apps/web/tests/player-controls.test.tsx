@@ -1,14 +1,14 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { PlayerControls } from "@/components/player-controls";
-import { usePlayer } from "@/components/player-provider";
+import { PlayerControls } from "@/features/players/player-controls";
+import { usePlayer } from "@/features/players/player-provider";
 
 const navigation = vi.hoisted(() => ({ push: vi.fn() }));
 vi.mock("next/navigation", () => ({
   usePathname: () => "/overview",
   useRouter: () => navigation,
 }));
-vi.mock("@/components/player-provider", () => ({ usePlayer: vi.fn() }));
+vi.mock("@/features/players/player-provider", () => ({ usePlayer: vi.fn() }));
 
 const demo = {
   id: "demo-luna",

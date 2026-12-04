@@ -5,9 +5,9 @@ import json
 from urllib.parse import urlsplit
 
 import httpx2 as httpx
-from app.integrations.demo import DemoMatchProvider
-from app.schemas.diagnosis import DiagnosisState
-from app.schemas.tft import SyncResult
+from app.modules.diagnostics.schemas import DiagnosisState
+from app.modules.players.providers.demo import DemoMatchProvider
+from app.modules.players.schemas import SyncResult
 from pydantic import ValidationError
 
 

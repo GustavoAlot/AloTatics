@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ChartNoAxesCombined, Crosshair, History, MessageSquare } from "lucide-react";
-import { Brand } from "@/components/brand";
-import { SiteFooter } from "@/components/site-footer";
-import { TacticalBoard } from "@/components/tactical-board";
+import { Brand } from "@/shared/components/brand";
+import { SiteFooter } from "@/shared/components/site-footer";
+import { TacticalBoard } from "@/features/players/tactical-board";
 
 const features = [
   {

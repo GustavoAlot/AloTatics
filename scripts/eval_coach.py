@@ -7,12 +7,12 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from app.ai.providers.gemini import CoachGeneration
 from app.core.config import Settings
 from app.main import create_app
-from app.schemas.coach import CoachMessage, ConversationCreate
-from app.schemas.diagnosis import TokenUsage
-from app.schemas.tft import SyncRequest
+from app.modules.coach.schemas import CoachMessage, ConversationCreate
+from app.modules.generation.ports import CoachGeneration
+from app.modules.generation.schemas import TokenUsage
+from app.modules.players.schemas import SyncRequest
 from google.genai import types
 
 

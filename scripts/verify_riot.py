@@ -7,7 +7,7 @@ import logging
 
 from app.core.errors import AppError
 from app.main import create_app
-from app.schemas.tft import SyncRequest
+from app.modules.players.schemas import SyncRequest
 
 
 async def main() -> int:

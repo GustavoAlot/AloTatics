@@ -6,11 +6,11 @@ Retrieval-Augmented Generation combina recuperação de conteúdo e geração de
 
 ## Os dois fluxos implementados
 
-Na preparação: `app/data/knowledge.json` → validação de procedência → `knowledge/corpus.py` divide parágrafos → embeddings → `knowledge_chunks`. Indexação é explícita, incremental e atômica, sem buscar URLs durante a execução.
+Na preparação: `app/data/knowledge.json` → validação de procedência → `modules/knowledge/corpus.py` divide parágrafos → embeddings → `knowledge_chunks`. Indexação é explícita, incremental e atômica, sem buscar URLs durante a execução.
 
 Na pergunta: `search_knowledge(query, category)` → filtros de set/patch pertencentes à conversa → vetor da consulta → busca → trechos com IDs → Gemini → `finish_coaching(source_ids, evidence_ids, ...)` → validação → fontes anexadas pelo backend.
 
-O terminal não aceita URLs do modelo. `validate_answer` em `services/coach.py` verifica que cada source ID apareceu em uma busca bem-sucedida deste turno e que a consulta é referenciada. `CoachTurn.citations` recebe os registros reais, incluindo título, URL, texto e hash. Respostas antigas preservam suas fontes mesmo quando a base muda depois.
+O terminal não aceita URLs do modelo. `validate_answer` em `modules/coach/service.py` verifica que cada source ID apareceu em uma busca bem-sucedida deste turno e que a consulta é referenciada. `CoachTurn.citations` recebe os registros reais, incluindo título, URL, texto e hash. Respostas antigas preservam suas fontes mesmo quando a base muda depois.
 
 ## Curadoria e chunking
 

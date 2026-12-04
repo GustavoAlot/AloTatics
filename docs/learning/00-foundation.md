@@ -22,8 +22,8 @@ O objetivo é evitar que uma falha de configuração ou rede seja confundida com
 | Configuração validada e origens permitidas | `apps/api/app/core/config.py` |
 | Contrato de saúde | `apps/api/app/api/health.py` |
 | Fábrica de aplicação, erros e logs | `apps/api/app/main.py` |
-| Validação da resposta HTTP | `apps/web/src/lib/api.ts` |
-| Timeout, carregamento, falha e nova tentativa | `apps/web/src/components/api-status.tsx` |
+| Validação da resposta HTTP | `apps/web/src/features/activity/api.ts` |
+| Timeout, carregamento, falha e nova tentativa | `apps/web/src/shared/components/api-status.tsx` |
 | Testes sem serviços externos | `apps/api/tests/` |
 | Verificação HTTP de processos reais | `scripts/smoke.py` |
 

@@ -8,7 +8,7 @@ Memória, aqui, significa selecionar parte da conversa salva para a próxima inf
 
 ## Como o projeto controla contexto e execução
 
-`services/coach.py` seleciona até quatro turnos anteriores bem-sucedidos e envia suas perguntas/respostas como memória não confiável. Falhas ficam no histórico visível, mas são excluídas do contexto. Se o limite de caracteres apertar, os turnos mais antigos saem primeiro. A pergunta atual nunca é truncada silenciosamente; cada resposta registra quantos turnos entraram e saíram.
+`modules/coach/service.py` seleciona até quatro turnos anteriores bem-sucedidos e envia suas perguntas/respostas como memória não confiável. Falhas ficam no histórico visível, mas são excluídas do contexto. Se o limite de caracteres apertar, os turnos mais antigos saem primeiro. A pergunta atual nunca é truncada silenciosamente; cada resposta registra quantos turnos entraram e saíram.
 
 Cada turno usa um dashboard consistente. As ferramentas recebem esse objeto, sem decidir perfil ou filtros. Os filtros são fixados na conversa; o set efetivo fica registrado quando há dados. Sincronizar partidas pode alterar consultas futuras, mas não reescreve resultados de turnos antigos. O prompt manda consultar ferramentas novamente para números pessoais, em vez de confiar em números antigos da memória.
 
@@ -20,7 +20,7 @@ Por padrão, cada envio admite três inferências e quatro consultas, com 2.048 
 
 Todas as inferências reservam uma chamada no mesmo orçamento persistido de Insights. Continuações do mesmo turno pulam apenas o intervalo entre interações; não pulam orçamento nem cooldown do provedor. Um erro também conta conservadoramente. Não há retry invisível ou promessa de custo financeiro igual a zero: o app não consegue verificar o plano da chave.
 
-`repositories/conversations.py` salva os turnos em SQLite/PostgreSQL. Um UUID identifica um envio: repetir o mesmo UUID/texto recupera o resultado; trocar o texto com o mesmo UUID gera conflito. Se a conexão falha, o frontend mantém esse identificador para verificar o envio. Reiniciar o servidor transforma turnos interrompidos em falhas registradas, sem inferir novamente. Esse é um fluxo local de um worker, sem coordenação distribuída.
+`modules/coach/repository.py` salva os turnos em SQLite/PostgreSQL. Um UUID identifica um envio: repetir o mesmo UUID/texto recupera o resultado; trocar o texto com o mesmo UUID gera conflito. Se a conexão falha, o frontend mantém esse identificador para verificar o envio. Reiniciar o servidor transforma turnos interrompidos em falhas registradas, sem inferir novamente. Esse é um fluxo local de um worker, sem coordenação distribuída.
 
 ## Privacidade
 

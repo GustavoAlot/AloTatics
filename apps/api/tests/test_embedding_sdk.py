@@ -7,7 +7,7 @@ import pytest
 from test_gemini_sdk import sdk_provider
 
 from app.core.errors import AppError
-from app.knowledge.embeddings import GeminiEmbeddingProvider
+from app.modules.knowledge.providers.gemini import GeminiEmbeddingProvider
 
 
 def test_embedding_sdk_batch_wire_contract(monkeypatch: pytest.MonkeyPatch) -> None:

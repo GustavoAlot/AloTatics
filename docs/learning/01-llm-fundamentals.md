@@ -25,11 +25,11 @@ Isso é um workflow de geração com uma chamada explícita. Não é um agente: 
 
 | Arquivo | Papel |
 | --- | --- |
-| `apps/api/app/ai/providers/gemini.py` | Integração direta com o SDK; modelo vem de configuração |
-| `apps/api/app/ai/context.py` | Seleção de dados e identidade do contexto |
-| `apps/api/app/services/diagnosis.py` | Cache, uma chamada, validação e preservação do último relatório |
-| `apps/api/app/schemas/diagnosis.py` | Contratos de saída e de consumo |
-| `apps/web/src/components/diagnosis-view.tsx` | Exibição do diagnóstico, referências e execução |
+| `apps/api/app/infrastructure/gemini.py` | Integração direta com o SDK; modelo vem de configuração |
+| `apps/api/app/modules/diagnostics/context.py` | Seleção de dados e identidade do contexto |
+| `apps/api/app/modules/diagnostics/service.py` | Cache, uma chamada, validação e preservação do último relatório |
+| `apps/api/app/modules/diagnostics/schemas.py` | Contratos de saída e de consumo |
+| `apps/web/src/features/diagnostics/diagnosis-view.tsx` | Exibição do diagnóstico, referências e execução |
 
 Trecho real do adapter:
 

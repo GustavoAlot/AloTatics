@@ -1,1 +1,0 @@
-"""Authorized external data sources."""

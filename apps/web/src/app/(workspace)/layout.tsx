@@ -1,5 +1,5 @@
-import { WorkspaceShell } from "@/components/workspace-shell";
-import { PlayerProvider } from "@/components/player-provider";
+import { WorkspaceShell } from "@/app/(workspace)/workspace-shell";
+import { PlayerProvider } from "@/features/players/player-provider";
 
 export default function WorkspaceLayout({ children }: { children: React.ReactNode }) {
   return (

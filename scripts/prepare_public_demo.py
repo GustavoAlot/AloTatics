@@ -4,11 +4,11 @@ import argparse
 from pathlib import Path
 
 from app.core.config import Settings
-from app.integrations.demo import DemoMatchProvider
-from app.repositories.database import Database, migrate
-from app.repositories.matches import MatchRepository
-from app.schemas.tft import ResolvedPlayer
-from app.services.public_demo import assert_public_database
+from app.infrastructure.database import Database, migrate
+from app.modules.demo.service import assert_public_database
+from app.modules.players.providers.demo import DemoMatchProvider
+from app.modules.players.repository import MatchRepository
+from app.modules.players.schemas import ResolvedPlayer
 
 
 def prepare(path: Path) -> None:
@@ -27,7 +27,7 @@ def prepare(path: Path) -> None:
                 provider.matches[player.id],
                 50,
             )
-        assert_public_database(db)
+        assert_public_database(db, frozenset(p.id for p in provider.players))
     finally:
         db.close()
 

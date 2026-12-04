@@ -5,8 +5,6 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from app.schemas.tft import Match
-
 NORMALIZATION_VERSION = "selected-participant-v1"
 
 
@@ -33,27 +31,3 @@ def source_digest() -> str:
             digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
             digest.update(b"\0")
     return digest.hexdigest()
-
-
-def input_manifest(
-    matches: list[Match],
-    limit: int,
-    *,
-    context: object,
-    instruction: str,
-    schema: object,
-) -> dict[str, object]:
-    references = [
-        {"match_id": match.id, "sha256": content_hash(match.model_dump(mode="json"))}
-        for match in matches[: limit * 2]
-    ]
-    return {
-        "version": 1,
-        "interpretation_version": NORMALIZATION_VERSION,
-        "source_digest": source_digest(),
-        "context_hash": content_hash(context),
-        "instruction_hash": content_hash(instruction),
-        "schema_hash": content_hash(schema),
-        "recent": references[:limit],
-        "previous": references[limit:],
-    }

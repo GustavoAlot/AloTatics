@@ -9,15 +9,16 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
-from app.ai.context import build_context
-from app.ai.providers.gemini import Generation
-from app.ai.validation import validate_diagnosis
 from app.core.config import Settings
 from app.core.errors import AppError
-from app.integrations.demo import DemoMatchProvider
 from app.main import create_app
-from app.schemas.diagnosis import DiagnosisQuery, TokenUsage
-from app.services.performance import build_dashboard
+from app.modules.analytics.service import build_dashboard
+from app.modules.diagnostics.context import build_context
+from app.modules.diagnostics.schemas import DiagnosisQuery
+from app.modules.diagnostics.validation import validate_diagnosis
+from app.modules.generation.ports import Generation
+from app.modules.generation.schemas import TokenUsage
+from app.modules.players.providers.demo import DemoMatchProvider
 
 
 def valid_payload() -> dict[str, Any]:

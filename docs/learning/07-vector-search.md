@@ -2,13 +2,13 @@
 
 ## Problema resolvido
 
-Depois de gerar vetores, precisamos selecionar trechos próximos de uma consulta. `repositories/knowledge.py` oferece a mesma regra de escopo para duas implementações: cosseno exato local em SQLite e ordenação nativa com pgvector em PostgreSQL.
+Depois de gerar vetores, precisamos selecionar trechos próximos de uma consulta. `modules/knowledge/repository.py` oferece a mesma regra de escopo para duas implementações: cosseno exato local em SQLite e ordenação nativa com pgvector em PostgreSQL.
 
 Para vetores normalizados, o produto escalar mede similaridade de cosseno. Valores maiores indicam maior proximidade nessa representação. Isso não equivale à probabilidade de o documento responder corretamente à pergunta.
 
 ## Como o AloTactics busca
 
-1. `services/knowledge.py` seleciona os documentos compatíveis com categoria, set e patch.
+1. `modules/knowledge/service.py` seleciona os documentos compatíveis com categoria, set e patch.
 2. O repositório restringe modelo, dimensão, versão de chunking e hash do documento.
 3. A consulta é vetorizada ou recuperada do cache.
 4. Os candidatos são ordenados por proximidade; retornamos até três por padrão, sujeitos ao limiar configurado.

@@ -10,7 +10,7 @@ Uma resposta em Markdown pode omitir campos ou misturar observações, hipótese
 
 ## 3. O contrato implementado
 
-`apps/api/app/schemas/diagnosis.py` define `Diagnosis`, `Finding`, `Hypothesis`, `Recommendation` e `TrainingTask`. Campos extras são proibidos, textos/listas têm limites e todas as recomendações precisam referenciar evidências.
+`apps/api/app/modules/diagnostics/schemas.py` define `Diagnosis`, `Finding`, `Hypothesis`, `Recommendation` e `TrainingTask`. Campos extras são proibidos, textos/listas têm limites e todas as recomendações precisam referenciar evidências.
 
 Trecho do contrato real:
 
@@ -31,7 +31,7 @@ Hipóteses restringem confiança a `limited`. Exercícios têm duração sugerid
 3. `validate_diagnosis` chama `Diagnosis.model_validate_json`.
 4. Regras de negócio verificam IDs de evidência, URLs e força permitida da amostra.
 5. O serviço persiste apenas um diagnóstico validado.
-6. `apps/web/src/lib/contracts.ts` valida novamente o contrato HTTP com Zod.
+6. `apps/web/src/features/diagnostics/contracts.ts` valida novamente o contrato HTTP com Zod.
 
 Pedir um schema ao provedor não dispensa validar na fronteira da aplicação.
 

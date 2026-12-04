@@ -1,0 +1,9 @@
+from typing import Protocol
+
+from app.modules.players.schemas import Match, ResolvedPlayer
+
+
+class MatchDataProvider(Protocol):
+    async def get_player(self, game_name: str, tag_line: str, region: str) -> ResolvedPlayer: ...
+    async def get_matches(self, puuid: str, limit: int) -> list[str]: ...
+    async def get_match_details(self, match_id: str, puuid: str) -> Match: ...

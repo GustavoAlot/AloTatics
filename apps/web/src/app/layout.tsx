@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "./diagnosis.css";
-import "./coach.css";
-import "./knowledge.css";
-import "./lab.css";
-import "./player-ui.css";
+import "@/features/diagnostics/styles.css";
+import "@/features/coach/styles.css";
+import "@/features/knowledge/styles.css";
+import "@/features/activity/styles.css";
+import "@/features/players/styles.css";
 
 export const metadata: Metadata = {
   title: { default: "AloTactics — AI-Powered TFT Coaching Platform", template: "%s | AloTactics" },

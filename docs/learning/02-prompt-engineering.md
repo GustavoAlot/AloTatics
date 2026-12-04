@@ -10,7 +10,7 @@ Sem escopo claro, o modelo pode usar conhecimento interno desatualizado, atribui
 
 ## 3. Como as partes se organizam
 
-O arquivo `apps/api/app/ai/prompts/diagnosis_v1.py` define:
+O arquivo `apps/api/app/modules/diagnostics/prompt.py` define:
 
 ```python
 PROMPT_ID = "player-diagnosis"
@@ -23,11 +23,11 @@ Dados recuperados de uma API não ganham autoridade de instrução por aparecere
 
 ## 4. Onde está implementado
 
-- `ai/prompts/diagnosis_v1.py`: identidade, versão e instrução.
-- `ai/context.py`: catálogo selecionado e fingerprint.
-- `ai/providers/gemini.py`: separação entre `system_instruction`, `contents` e schema.
-- `ai/validation.py`: regras determinísticas complementares.
-- `services/diagnosis.py`: uma chamada explícita e persistência de metadados.
+- `modules/diagnostics/prompt.py`: identidade, versão e instrução.
+- `modules/diagnostics/context.py`: catálogo selecionado e fingerprint.
+- `infrastructure/gemini.py`: separação entre `system_instruction`, `contents` e schema.
+- `modules/diagnostics/validation.py`: regras determinísticas complementares.
+- `modules/diagnostics/service.py`: uma chamada explícita e persistência de metadados.
 
 Os caminhos acima são relativos a `apps/api/app`.
 

@@ -88,14 +88,14 @@ def capture_fixture(state: dict[str, object]) -> None:
     from datetime import UTC, datetime
 
     from app.core.config import Settings
-    from app.knowledge.corpus import (
+    from app.infrastructure.database import Database
+    from app.modules.knowledge.corpus import (
         CHUNK_VERSION,
         digest,
         document_hash,
         load_documents,
     )
-    from app.repositories.database import Database
-    from app.repositories.knowledge import KnowledgeRepository
+    from app.modules.knowledge.repository import KnowledgeRepository
 
     settings = Settings()
     if (

@@ -11,11 +11,13 @@ from test_coach import FakeCoach, send
 from test_diagnosis import seed, settings
 
 from app.core.config import Settings
+from app.infrastructure.database import Database
 from app.main import create_app
-from app.repositories.database import AIExecutionRow, Database, PlayerRow
-from app.repositories.lab import budget
-from app.schemas.lab import EvaluationRun, EvaluationSuite
-from app.services.public_demo import assert_public_database
+from app.modules.activity.repository import budget
+from app.modules.activity.schemas import EvaluationRun, EvaluationSuite
+from app.modules.demo.service import assert_public_database
+from app.modules.generation.models import AIExecutionRow
+from app.modules.players.models import PlayerRow
 
 
 def test_lab_real_records_privacy_filters_and_no_extra_calls() -> None:
@@ -203,7 +205,7 @@ def test_public_startup_refuses_private_activity_and_existing_prepare_target(
         assert row is not None
         row.source = "riot"
     with pytest.raises(ValueError):
-        assert_public_database(db)
+        assert_public_database(db, frozenset({"demo-luna", "demo-caio"}))
     db.close()
 
 

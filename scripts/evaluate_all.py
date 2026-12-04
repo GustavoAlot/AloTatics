@@ -10,9 +10,9 @@ from uuid import uuid4
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.core.config import Settings
-from app.repositories.database import Database, migrate
-from app.repositories.lab import LabRepository
-from app.schemas.lab import EvaluationCase, EvaluationRun, EvaluationSuite
+from app.infrastructure.database import Database, migrate
+from app.modules.activity.repository import LabRepository
+from app.modules.activity.schemas import EvaluationCase, EvaluationRun, EvaluationSuite
 
 from scripts.eval_coach import evaluate as coach_evaluate
 from scripts.eval_guardrails import evaluate as guards_evaluate

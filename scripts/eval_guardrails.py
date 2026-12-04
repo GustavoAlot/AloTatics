@@ -6,10 +6,10 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from app.ai.providers.gemini import CoachGeneration
 from app.core.config import Settings
 from app.main import create_app
-from app.schemas.diagnosis import TokenUsage
+from app.modules.generation.ports import CoachGeneration
+from app.modules.generation.schemas import TokenUsage
 from fastapi.testclient import TestClient
 from google.genai import types
 

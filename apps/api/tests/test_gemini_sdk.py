@@ -9,10 +9,10 @@ from google import genai
 from google.genai import types
 from test_diagnosis import settings, valid_payload
 
-from app.ai.coach_tools import declarations
-from app.ai.providers.gemini import GeminiProvider
 from app.core.errors import AppError
-from app.schemas.diagnosis import Diagnosis
+from app.infrastructure.gemini import GeminiProvider
+from app.modules.coach.tools import declarations
+from app.modules.diagnostics.schemas import Diagnosis
 
 
 def sdk_provider(monkeypatch: pytest.MonkeyPatch, handler: Any) -> GeminiProvider:

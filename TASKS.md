@@ -145,6 +145,20 @@ See `docs/verification/player-ui.md`. Final ESLint, Prettier, TypeScript, produc
 
 See `docs/verification/hardening.md` and `docs/deployment/operations.md`. Real browser rendering/E2E remains unavailable in the supported runtime; live PostgreSQL, hosted operation and remote CI are unverified.
 
+## Feature-oriented modular monolith — 2026-12-04
+
+- [x] Map Centrocone's feature organization read-only and refactor the existing AloTactics backend/frontend around implemented feature ownership with internal layers; preserve the monorepo and the no-login player UI.
+- [x] Separate shared generation accounting/ports/contracts from diagnostic reports; share HTTP policy without router-to-router imports and move common helpers out of provider/feature files.
+- [x] Move ORM declarations into owning features and register all ten tables centrally, preserving one engine/database and the atomic report/execution transaction. No schema migration or compatibility forwarding copies.
+- [x] Colocate frontend views, feature APIs, Zod contracts and CSS; extract shared transport/formatting and independent scope controls; keep routing composition in App Router.
+- [x] Add backend layer/cycle/model-registration regressions, frontend import-cycle regression and ESLint dependency restrictions. Fix the observed Windows startup-port timeout with a bind probe and a real occupied/free port test.
+- [x] Verify 174 API passes with 2 optional PostgreSQL skips, 18 frontend passes and 30 offline evaluations; Ruff/format/mypy, ESLint/types/Prettier and production build passed.
+- [x] Compare OpenAPI exactly: same 16 paths and 49 schemas. Compare every existing DB row before smoke: preserved. ORM metadata has zero schema drift, revision remains `0006`.
+- [x] Restart the normal local API and pass private app smoke plus isolated public-fixture HTTP checks, without live Riot/Gemini calls. Preserve normal frontend and no-login/private/public boundaries.
+- [x] Update ADR 0008, architecture/code map, actual verification, learning guides and interview preparation. No publication, remote push, paid service or external submission.
+
+See `docs/verification/feature-modules.md`. Real browser rendering/E2E, live PostgreSQL, hosted operation, remote CI and anonymous public live inference remain separate gates.
+
 ## Phase 6 — Later
 
 ### Operational follow-up — 2026-12-04

@@ -7,10 +7,10 @@ Function calling é uma saída em que o modelo escolhe uma função declarada e 
 ## Fluxo implementado
 
 1. `/coach` envia uma pergunta com UUID para a conversa do perfil selecionado.
-2. `services/coach.py` carrega uma fotografia do dashboard e monta o contexto limitado.
+2. `modules/coach/service.py` carrega uma fotografia do dashboard e monta o contexto limitado.
 3. `GeminiProvider.step` envia declarações de funções e desativa execução automática.
 4. O modelo retorna, por exemplo, `get_match_snapshot({"recent_index": 1})`.
-5. `ai/coach_tools.py` valida o nome e os argumentos, executa a consulta e registra `tool.1`.
+5. `modules/coach/tools.py` valida o nome e os argumentos, executa a consulta e registra `tool.1`.
 6. O resultado volta ao Gemini. O modelo finaliza com `finish_coaching`, cujo contrato é `CoachAnswer`.
 7. O backend valida as referências e salva a resposta junto às consultas reais. A tela permite abrir os argumentos e o JSON retornado.
 
@@ -20,7 +20,7 @@ class MatchArguments(StrictModel):
     recent_index: int = Field(ge=1, le=50, strict=True)
 ```
 
-Arquivos principais: `apps/api/app/ai/coach_tools.py`, `ai/providers/gemini.py`, `schemas/coach.py`, `services/coach.py`, `api/coach.py` e `apps/web/src/components/coach-view.tsx`.
+Arquivos principais: `apps/api/app/modules/coach/tools.py`, `infrastructure/gemini.py`, `modules/coach/schemas.py`, `modules/coach/service.py`, `modules/coach/router.py` e `apps/web/src/features/coach/coach-view.tsx`.
 
 ## Contratos e segurança
 

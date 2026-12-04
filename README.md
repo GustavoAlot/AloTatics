@@ -6,7 +6,7 @@
 
 AloTactics turns Teamfight Tactics match history into a foundation for evidence-based post-game learning. It is both a portfolio project and a practical AI engineering learning environment.
 
-**Current milestone: reliability hardening after Phase 5.** The local app includes private Riot/demo data, structured diagnostics, tool-calling Coach, scoped RAG and internal observability APIs. Database integrity, atomic report publication, interruption recovery, input lineage, correlated rotating logs and backup/restore tooling are implemented. A separate credential-free read-only demo candidate is prepared. Nothing has been published; browser/hosted checks and owner/policy gates remain pending. See the [hardening verification](docs/verification/hardening.md).
+**Current milestone: feature-oriented modular monolith after reliability hardening.** The local app includes private Riot/demo data, structured diagnostics, tool-calling Coach, scoped RAG and internal observability APIs. Database integrity, atomic report publication, interruption recovery, input lineage, correlated rotating logs and backup/restore tooling are implemented. A separate credential-free read-only demo candidate is prepared. Nothing has been published; browser/hosted checks and owner/policy gates remain pending. See [module verification](docs/verification/feature-modules.md), the [code map](docs/architecture/code-organization.md) and [hardening verification](docs/verification/hardening.md).
 
 UI: Brazilian Portuguese. Code and primary technical documentation: English. Practical learning materials: Brazilian Portuguese.
 
@@ -72,16 +72,17 @@ flowchart LR
 The apps remain independent processes in one monorepo. SQLite is the local default; PostgreSQL/pgvector is the target hosted storage with versioned migrations. Model/embedding SDK calls are isolated in adapters. No agent framework is needed for these bounded workflows.
 
 ```text
-apps/web/src/          App Router pages, shared player state, typed client, charts/tables
+apps/web/src/
+  app/                 Routing and layout composition
+  features/            Player, analytics, diagnostics, Coach, knowledge and demo UI/API/contracts
+  shared/              Validated HTTP transport, common contracts, formatting and shared UI
 apps/api/app/
-  api/                 HTTP contracts and private-mode guards
-  core/                Validated settings and safe application errors
-  integrations/        Riot/demo providers and upstream normalization
-  repositories/        SQLAlchemy models, sessions and snapshot persistence
-  schemas/             Pydantic contracts
-  services/            Sync, deterministic metrics, diagnostic and bounded coach workflows
-  ai/                  Versioned prompts, context, tool registry, validation and Gemini adapter
-  knowledge/           Curated corpus, versioned paragraph chunking and embedding adapter
+  main.py              Explicit composition and resource lifecycle
+  model_registry.py    All feature ORM metadata, same database
+  api/                 Health, aggregate configuration and shared HTTP policy
+  core/                Feature-independent configuration/errors/logging/runtime primitives
+  infrastructure/      Engine/sessions/migrations and shared Gemini adapter
+  modules/             Players, analytics, diagnostics, Coach, knowledge, generation, activity, demo
 apps/api/migrations/   Alembic schema versions
 apps/api/tests/        Credential-free unit/integration tests
 data/fixtures/         Authored fictional scenarios
@@ -335,9 +336,15 @@ python scripts/smoke.py
 
 The smoke check loads a demo profile, so it writes fictional records but never calls Riot or Gemini. It verifies pages/assets, CORS, persistence, metrics, detail routes and saved diagnostic/chat state. It does not execute browser JavaScript or replace responsive/keyboard/visual testing.
 
-Latest hardening result (2026-12-04): **164 API tests passed, 2 PostgreSQL skips**, **17 frontend tests passed**, and **30/30 offline evaluation cases** passed. Strict mypy, Ruff, ESLint, TypeScript, Prettier and production build passed. The migration preserved existing data; SQLite backup restoration and local public-candidate HTTP checks passed. See [verification](docs/verification/hardening.md). Core tests/evals need no real credentials or external calls. These results establish the named cases, not general model accuracy, load behavior or jailbreak immunity.
+Latest module-refactor result (2026-12-04): **174 API tests passed, 2 PostgreSQL skips**, **18 frontend tests passed**, and **30/30 offline evaluation cases** passed. Strict mypy, Ruff, ESLint, TypeScript, Prettier and production build passed. The refactor preserved existing data without a schema migration; local private/public HTTP checks passed. The earlier SQLite restore drill remains documented in the hardening record. See [verification](docs/verification/feature-modules.md). Core tests/evals need no real credentials or external calls. These results establish the named cases, not general model accuracy, load behavior or jailbreak immunity.
 
 GitHub Actions defines web checks and API jobs on Python 3.12/3.14 with PostgreSQL. No push or remote workflow execution has been performed. `package-lock.json` and the pip-compatible `requirements.lock` pin resolved dependencies; the Python file is a snapshot without hashes, not a universal multi-platform lock.
+
+## Code ownership
+
+Features own their routes, services, schemas and persistence; only implemented layers exist. Provider contracts isolate orchestration from adapters. Shared generation accounting is independent of diagnostic reports; table ownership does not change the existing atomic report/execution transaction. The frontend groups feature API calls, Zod schemas, views and styles, with thin App Router composition and a common HTTP transport.
+
+Architecture tests enforce dependency direction, backend feature cycles, frontend runtime cycles, route independence and complete table registration; ESLint keeps shared code independent. See [ADR 0008](docs/decisions/0008-feature-modules.md) and the [change guide](docs/architecture/code-organization.md). The HTTP contract remains identical to the prior version.
 
 ## Reliability and operation
 

@@ -2,9 +2,9 @@ from datetime import UTC, datetime
 
 import pytest
 
-from app.integrations.demo import DemoMatchProvider
-from app.schemas.tft import Match
-from app.services.performance import build_dashboard, calculate_metrics, grouped
+from app.modules.analytics.service import build_dashboard, calculate_metrics, grouped
+from app.modules.players.providers.demo import DemoMatchProvider
+from app.modules.players.schemas import Match
 
 
 def sample(placement: int, **changes: object) -> Match:

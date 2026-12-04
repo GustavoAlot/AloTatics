@@ -9,9 +9,9 @@ Esses conceitos apareceram na revisão real de 04/12/2026: o banco estava consis
 ## Fluxo implementado
 
 1. Uma única API assume o banco com `core/runtime.py` antes de migrar ou recuperar trabalho interrompido. Outra API usando o mesmo banco é recusada.
-2. `repositories/database.py` habilita `PRAGMA foreign_keys=ON` em cada conexão SQLite. A migração `0006` acrescenta a ligação única entre relatório e execução, além dos campos privados de proveniência.
-3. `services/diagnosis.py` reserva uma tentativa antes de chamar o provedor. Essa reserva precisa sobreviver mesmo se a geração falhar; perder a reserva esconderia consumo possível.
-4. Após validação, `repositories/analyses.py` salva relatório e sucesso da execução na mesma transação. Se a publicação falhar, o relatório anterior continua válido, a tentativa permanece contada e a geração não é repetida.
+2. `infrastructure/database.py` habilita `PRAGMA foreign_keys=ON` em cada conexão SQLite. A migração `0006` acrescenta a ligação única entre relatório e execução, além dos campos privados de proveniência.
+3. `modules/diagnostics/service.py` reserva uma tentativa antes de chamar o provedor. Essa reserva precisa sobreviver mesmo se a geração falhar; perder a reserva esconderia consumo possível.
+4. Após validação, `modules/diagnostics/repository.py` salva relatório e sucesso da execução na mesma transação. Se a publicação falhar, o relatório anterior continua válido, a tentativa permanece contada e a geração não é repetida.
 5. Cancelamentos durante reserva/publicação deixam essas operações terminarem com estado consistente. Uma interrupção durante o provedor vira falha segura. No próximo startup, reservas abandonadas são reconciliadas sem reenviar conteúdo ou devolver quota automaticamente.
 
 Uma transação SQL não inclui a requisição ao Gemini. Não existe rollback da chamada externa: ela pode ter consumido quota mesmo que o processo caia antes de receber a resposta. Por isso usamos estados persistidos e contagem conservadora, em vez de prometer execução exatamente uma vez no provedor.
@@ -20,7 +20,7 @@ Uma transação SQL não inclui a requisição ao Gemini. Não existe rollback d
 
 `core/provenance.py` calcula hashes canônicos e um identificador do código/locks. O manifesto privado registra as partidas exatas das janelas atual/anterior e hashes do contexto, instrução e schema. O mesmo conjunto filtrado alimenta as métricas e a linhagem. O Coach usa um único snapshot por turno.
 
-`services/audit.py` resolve essas referências, confere hashes e recalcula métricas do relatório. Novas partidas importadas não mudam a entrada histórica registrada. `scripts/verify_audit.py --execution-id UUID` faz essa conferência sem IA e sem imprimir identidade. Dados antigos sem manifesto retornam `legacy_without_manifest`: inventar a origem anterior seria pior do que admitir a lacuna.
+`modules/activity/audit.py` resolve essas referências, confere hashes e recalcula métricas do relatório. Novas partidas importadas não mudam a entrada histórica registrada. `scripts/verify_audit.py --execution-id UUID` faz essa conferência sem IA e sem imprimir identidade. Dados antigos sem manifesto retornam `legacy_without_manifest`: inventar a origem anterior seria pior do que admitir a lacuna.
 
 Um hash detecta diferença em relação ao valor guardado. Não prova autenticidade se alguém pode editar banco e hash juntos. Também não prova que uma recomendação em português é verdadeira. Mantemos separados contrato, integridade, origem e qualidade semântica.
 

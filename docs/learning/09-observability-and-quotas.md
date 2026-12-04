@@ -4,7 +4,7 @@
 
 Uma resposta de chat pode exigir mais de uma chamada ao modelo e uma consulta de embeddings. Para entender consumo e falhas, precisamos registrar operações reais. A Fase 5 acrescenta o AI Lab, uma área **interna de desenvolvimento**. Ele ajuda quem mantém o software; o jogador continua usando histórico, métricas e Coach.
 
-`repositories/lab.py` lê os registros já produzidos pelas fases anteriores. A tela `/lab` mostra modelo solicitado/retornado, versão do prompt, estado, falha segura, latência medida e tokens informados. Um resumo de turno registra quantas ferramentas/trechos/fontes participaram, sem enviar perguntas privadas para esse endpoint agregado. Abrir o Lab não faz inferência.
+`modules/activity/repository.py` lê os registros já produzidos pelas fases anteriores. A tela `/lab` mostra modelo solicitado/retornado, versão do prompt, estado, falha segura, latência medida e tokens informados. Um resumo de turno registra quantas ferramentas/trechos/fontes participaram, sem enviar perguntas privadas para esse endpoint agregado. Abrir o Lab não faz inferência.
 
 ## Valores observados e ausentes
 
@@ -28,7 +28,7 @@ O Lab calcula quando reservas antigas sairão da janela móvel, considerando tam
 
 ## Arquivos e testes
 
-`schemas/lab.py`, `repositories/lab.py`, `api/lab.py`, migração 0005 e `components/lab-view.tsx` implementam a leitura. `core/requests.py` gera o hash da sessão e limita corpos de requisição. `test_phase5.py` verifica filtros, privacidade, dados ausentes, cotas/reinício e horários de liberação. Nenhuma chave é exigida.
+`modules/activity/schemas.py`, `modules/activity/repository.py`, `modules/activity/router.py`, migração 0005 e `features/activity/lab-view.tsx` implementam a leitura. `core/requests.py` gera o hash da sessão e limita corpos de requisição. `test_phase5.py` verifica filtros, privacidade, dados ausentes, cotas/reinício e horários de liberação. Nenhuma chave é exigida.
 
 Experimente consultar o Lab antes/depois de ler um relatório salvo; repetir o mesmo UUID de envio; provocar falha com o provedor simulado; usar uma sessão diferente e verificar que o contador global continua. Não apague reservas para fazer uma demonstração parecer mais barata.
 

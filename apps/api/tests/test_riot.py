@@ -9,9 +9,10 @@ from pydantic import SecretStr
 
 from app.core.config import Settings
 from app.core.errors import AppError
-from app.integrations.normalize import normalize_match
-from app.integrations.riot import RiotClient, retry_seconds
+from app.core.http import retry_seconds
 from app.main import create_app
+from app.modules.players.providers.normalize import normalize_match
+from app.modules.players.providers.riot import RiotClient
 
 
 def raw_match(

@@ -7,12 +7,12 @@ from pathlib import Path
 from typing import Literal
 
 from app.core.config import Settings
-from app.knowledge.corpus import CHUNK_VERSION, document_hash, load_documents
-from app.knowledge.embeddings import EmbeddedBatch
-from app.repositories.database import Database, migrate
-from app.repositories.knowledge import KnowledgeRepository
-from app.schemas.knowledge import KnowledgeSearch
-from app.services.knowledge import KnowledgeService
+from app.infrastructure.database import Database, migrate
+from app.modules.knowledge.corpus import CHUNK_VERSION, document_hash, load_documents
+from app.modules.knowledge.ports import EmbeddedBatch
+from app.modules.knowledge.repository import KnowledgeRepository
+from app.modules.knowledge.schemas import KnowledgeSearch
+from app.modules.knowledge.service import KnowledgeService
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "apps/api/app/data/evals"

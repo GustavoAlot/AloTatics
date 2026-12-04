@@ -10,13 +10,15 @@ from test_coach import FakeCoach, final, function, send
 from test_diagnosis import seed, settings
 
 from app.core.errors import AppError
-from app.knowledge.corpus import chunks, document_hash
-from app.knowledge.embeddings import EmbeddedBatch, normalize
+from app.infrastructure.database import Database
 from app.main import create_app
-from app.repositories.database import Database, EmbeddingExecutionRow
-from app.repositories.knowledge import KnowledgeRepository
-from app.schemas.knowledge import KnowledgeSearch
-from app.services.knowledge import KnowledgeService
+from app.modules.knowledge.corpus import chunks, document_hash
+from app.modules.knowledge.models import EmbeddingExecutionRow
+from app.modules.knowledge.ports import EmbeddedBatch
+from app.modules.knowledge.repository import KnowledgeRepository
+from app.modules.knowledge.schemas import KnowledgeSearch
+from app.modules.knowledge.service import KnowledgeService
+from app.modules.knowledge.vectors import normalize
 
 
 class FakeEmbeddings:
@@ -267,7 +269,8 @@ def test_retrieved_instructions_do_not_expand_tool_authority() -> None:
 def test_live_pgvector_retrieval_parity() -> None:
     from sqlalchemy import delete
 
-    from app.repositories.database import KnowledgeChunkRow, migrate
+    from app.infrastructure.database import migrate
+    from app.modules.knowledge.models import KnowledgeChunkRow
 
     db = Database(os.environ["TEST_DATABASE_URL"])
     config = embedding_settings()
