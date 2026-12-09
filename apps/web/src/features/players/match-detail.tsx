@@ -33,7 +33,7 @@ export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: 
     };
   }, [playerId, matchId]);
   return (
-    <main className="workspace-content" id="main-content">
+    <main className="workspace-content match-detail" id="main-content">
       <Link className="text-link" href="/history">
         Voltar ao histórico
       </Link>
@@ -52,7 +52,7 @@ export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: 
         <div className="skeleton skeleton-panel" aria-label="Carregando partida" />
       )}
       {data && (
-        <>
+        <div className="match-detail-content">
           <div className="match-context">
             <strong>
               {data.player.game_name}#{data.player.tag_line}
@@ -83,6 +83,37 @@ export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: 
               </article>
             ))}
           </div>
+          {data.match.final_stats && (
+            <section className="panel final-stats">
+              <div className="panel-heading">
+                <h2>Registros ao fim da partida</h2>
+              </div>
+              <div className="final-stats-body">
+                <dl>
+                  {[
+                    { label: "Ouro restante", value: data.match.final_stats.gold_left },
+                    { label: "Última rodada (índice)", value: data.match.final_stats.last_round },
+                    {
+                      label: "Jogadores eliminados",
+                      value: data.match.final_stats.players_eliminated,
+                    },
+                    {
+                      label: "Dano causado aos jogadores",
+                      value: data.match.final_stats.damage_to_players,
+                    },
+                  ].map(({ label, value }) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value === null ? "Não informado" : number(value)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="chart-caption">
+                  Valores finais; não mostram gastos por rodada, rerolls ou dano dos campeões.
+                </p>
+              </div>
+            </section>
+          )}
           <section className="panel">
             <div className="panel-heading">
               <h2>Unidades e itens observados</h2>
@@ -109,7 +140,7 @@ export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: 
                       }}
                     />
                   </h3>
-                  <p>{unit.tier} estrelas</p>
+                  <p className="unit-stars">{unit.tier} estrelas</p>
                   <ul className="unit-equipment">
                     {(unit.item_names.length
                       ? unit.item_names
@@ -142,7 +173,7 @@ export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: 
             <ul className="frequency-list">
               {data.match.traits.map((trait) => (
                 <li key={trait.name}>
-                  <span>
+                  <div className="trait-description">
                     <GameAsset
                       kind="trait"
                       id={trait.name}
@@ -151,17 +182,17 @@ export function MatchDetail({ playerId, matchId }: { playerId: string; matchId: 
                         patch: data.match.patch,
                         demo: data.player.source === "demo",
                       }}
-                    />{" "}
-                    · {trait.num_units} unidades
-                  </span>
-                  <strong>
+                    />
+                    <small>{trait.num_units} unidades</small>
+                  </div>
+                  <strong className="trait-status">
                     {trait.tier_current > 0 ? `Ativa · nível ${trait.tier_current}` : "Inativa"}
                   </strong>
                 </li>
               ))}
             </ul>
           </section>
-        </>
+        </div>
       )}
       <SiteFooter />
     </main>

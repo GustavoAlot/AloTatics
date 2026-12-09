@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { LoaderCircle, MessageSquare, Plus, Send } from "lucide-react";
+import { LoaderCircle, MessageSquare, Plus, Send, UserRound } from "lucide-react";
 import { ApiError } from "@/shared/http";
 import {
   createConversation,
@@ -13,10 +13,13 @@ import {
 import { displayAnalysisText, displayPatch } from "@/shared/presentation";
 import type { CoachTurn, Conversation, ConversationDetail } from "@/features/coach/contracts";
 import { usePlayer } from "@/features/players/player-provider";
-import { date } from "@/shared/format";
+import type { Player } from "@/features/players/contracts";
+import { date, number } from "@/shared/format";
 import { FilterBar } from "@/features/analytics/filter-bar";
 import { SiteFooter } from "@/shared/components/site-footer";
 import { RecordedCoachExample } from "@/features/demo/recorded-example";
+import { ReferenceNotice } from "@/features/meta/reference-notice";
+import { PortfolioCoach } from "@/features/demo/portfolio-coach";
 
 const suggestions = [
   "Como está meu desempenho nesta amostra?",
@@ -37,10 +40,44 @@ function Turn({ turn }: { turn: CoachTurn }) {
         </span>
         {turn.answer ? (
           <>
-            {turn.answer.evidence_status !== "grounded" && (
-              <p className="help-text">Há poucos dados para uma conclusão sobre esta pergunta.</p>
-            )}
             <p className="coach-answer-text">{displayAnalysisText(turn.answer.answer)}</p>
+            <ReferenceNotice reference={turn.answer.meta_reference} />
+            {turn.answer.match_window && (
+              <div className="coach-exercise" aria-label="Recorte da análise">
+                <strong>
+                  {turn.answer.match_window.analyzed_count} de{" "}
+                  {turn.answer.match_window.requested_count} partidas solicitadas
+                </strong>
+                <p>
+                  Colocação média: {number(turn.answer.match_window.metrics.average_placement)} ·
+                  Top 4: {number(turn.answer.match_window.metrics.top_four_rate, "%")} · Vitórias:{" "}
+                  {number(turn.answer.match_window.metrics.win_rate, "%")}
+                </p>
+                {turn.answer.match_window.placements.length > 0 && (
+                  <p>
+                    Da mais recente à mais antiga:{" "}
+                    {turn.answer.match_window.placements.map((p) => `${p}º`).join(" → ")}.
+                  </p>
+                )}
+                {!turn.answer.match_window.complete && (
+                  <p>
+                    Recorte parcial: o histórico selecionado ou o limite de 10 partidas por pergunta
+                    restringiu esta análise.
+                  </p>
+                )}
+                <ul>
+                  {(turn.answer.match_observations ?? []).map((observation) => (
+                    <li key={observation.recent_index}>
+                      <strong>Partida {observation.recent_index}</strong>
+                      <p>{displayAnalysisText(observation.observation)}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {turn.answer.evidence_status !== "grounded" && (
+              <p className="help-text">Conclusão limitada pelas informações disponíveis.</p>
+            )}
             {turn.answer.suggested_exercise && (
               <div className="coach-exercise">
                 <strong>Próximo passo</strong>
@@ -59,7 +96,8 @@ function Turn({ turn }: { turn: CoachTurn }) {
   );
 }
 
-function CoachSession({ playerId }: { playerId: string }) {
+function CoachSession({ player }: { player: Player }) {
+  const playerId = player.id;
   const { filters, configuration, setProfileLocked } = usePlayer();
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [detail, setDetail] = useState<ConversationDetail | null>(null);
@@ -70,6 +108,22 @@ function CoachSession({ playerId }: { playerId: string }) {
   const [error, setError] = useState<ApiError | null>(null);
   const [revision, setRevision] = useState(0);
   const [pending, setPending] = useState<{ request_id: string; message: string } | null>(null);
+  const [retryUntil, setRetryUntil] = useState(0);
+  const [clock, setClock] = useState(Date.now);
+  const retryAt = Math.max(
+    retryUntil,
+    ...(detail?.turns.map((turn) => (turn.retry_at ? Date.parse(turn.retry_at) : 0)) ?? []),
+  );
+  const waitSeconds = Math.max(0, Math.ceil((retryAt - clock) / 1000));
+  useEffect(() => {
+    if (!retryAt) return;
+    const timer = window.setInterval(() => {
+      const now = Date.now();
+      setClock(now);
+      if (now >= retryAt) window.clearInterval(timer);
+    }, 250);
+    return () => window.clearInterval(timer);
+  }, [retryAt]);
   useEffect(() => {
     setProfileLocked(working);
     return () => setProfileLocked(false);
@@ -111,6 +165,7 @@ function CoachSession({ playerId }: { playerId: string }) {
       .then((result) => {
         if (active) {
           setDetail(result);
+          setClock(Date.now());
           setError(null);
         }
       })
@@ -159,24 +214,34 @@ function CoachSession({ playerId }: { playerId: string }) {
           },
       );
       setPending(null);
-      setDraft("");
+      setDraft(turn.status === "success" ? "" : message.message);
+      setClock(Date.now());
     } catch (caught) {
-      if (mounted.current) setError(caught as ApiError);
+      if (mounted.current) {
+        const failure = caught as ApiError;
+        setError(failure);
+        if (failure.retryAfter) {
+          const now = Date.now();
+          setClock(now);
+          setRetryUntil(now + failure.retryAfter * 1000);
+        }
+      }
     } finally {
       if (mounted.current) setWorking(false);
     }
   }
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (draft.trim() && !working && !pending)
+    if (draft.trim() && canSend)
       void send({ request_id: crypto.randomUUID(), message: draft.trim() });
   }
-  const canSend =
+  const canCompose =
     !!configuration?.ai.enabled &&
     !!detail &&
     !working &&
     !pending &&
     detail.turns.length < (configuration?.coach.max_turns ?? 30);
+  const canSend = canCompose && waitSeconds === 0;
   const currentFilters = detail?.conversation.filters;
   return (
     <>
@@ -196,12 +261,13 @@ function CoachSession({ playerId }: { playerId: string }) {
       )}
       {error && (
         <div className="data-error" role="alert">
-          <p>
-            {error.message}
-            {error.retryAfter ? ` Aguarde ${error.retryAfter} segundos.` : ""}
-          </p>
+          <p>{error.message}</p>
           {pending ? (
-            <button className="text-button" disabled={working} onClick={() => void send(pending)}>
+            <button
+              className="text-button"
+              disabled={working || waitSeconds > 0}
+              onClick={() => void send(pending)}
+            >
               Verificar envio
             </button>
           ) : (
@@ -233,7 +299,9 @@ function CoachSession({ playerId }: { playerId: string }) {
           >
             <Plus size={16} /> Nova conversa
           </button>
-          <p className="help-text">Uma nova conversa usa os filtros selecionados.</p>
+          <p className="help-text">
+            As conversas são separadas por jogador. Uma nova conversa usa os filtros selecionados.
+          </p>
           {loading && <p role="status">Carregando conversas…</p>}
           <div className="coach-conversation-list">
             {conversations.map((conversation) => (
@@ -264,9 +332,17 @@ function CoachSession({ playerId }: { playerId: string }) {
             <h2>
               <MessageSquare size={18} /> Revisão com seu treinador
             </h2>
-            <span className="tag">
-              {detail?.conversation.source === "riot" ? "HISTÓRICO RIOT" : "DEMO"}
-            </span>
+            <span className="tag">{player.source === "riot" ? "HISTÓRICO RIOT" : "DEMO"}</span>
+          </div>
+          <div className="coach-player-context" role="group" aria-label="Jogador desta conversa">
+            <UserRound size={20} aria-hidden="true" />
+            <div>
+              <span>Jogador desta conversa · {player.region}</span>
+              <strong>
+                {player.game_name}#{player.tag_line}
+              </strong>
+              <p>Ao trocar de perfil, você abre as conversas daquele jogador.</p>
+            </div>
           </div>
           {currentFilters && (
             <div className="coach-scope">
@@ -294,7 +370,7 @@ function CoachSession({ playerId }: { playerId: string }) {
                   {suggestions.map((suggestion) => (
                     <button
                       key={suggestion}
-                      disabled={!canSend}
+                      disabled={!canCompose}
                       onClick={() => setDraft(suggestion)}
                     >
                       {suggestion}
@@ -322,9 +398,15 @@ function CoachSession({ playerId }: { playerId: string }) {
               onChange={(event) => setDraft(event.target.value)}
               maxLength={1500}
               rows={3}
-              disabled={!canSend}
+              disabled={!canCompose}
               placeholder="O que eu deveria revisar nesta amostra?"
             />
+            {waitSeconds > 0 && (
+              <p className="help-text" role="status">
+                Aguarde {waitSeconds} {waitSeconds === 1 ? "segundo" : "segundos"} para enviar outra
+                pergunta.
+              </p>
+            )}
             <div>
               <span className="help-text">{draft.length}/1500 caracteres</span>
               <button
@@ -349,13 +431,19 @@ export function CoachView() {
       <div className="page-heading">
         <div>
           <h1>Treinador IA</h1>
-          <p>Converse sobre suas partidas e encontre seu próximo foco.</p>
+          <p>
+            {configuration?.portfolio
+              ? "Veja exemplos do Coach interpretando partidas e estatísticas."
+              : "Converse sobre suas partidas e encontre seu próximo foco."}
+          </p>
         </div>
       </div>
-      {configuration?.mode === "public_demo" ? (
+      {configuration?.portfolio ? (
+        <PortfolioCoach />
+      ) : configuration?.mode === "public_demo" ? (
         <RecordedCoachExample />
       ) : selected ? (
-        <CoachSession key={selected.id} playerId={selected.id} />
+        <CoachSession key={selected.id} player={selected} />
       ) : (
         <>{busy && <p role="status">Preparando seu perfil…</p>}</>
       )}

@@ -9,8 +9,10 @@ export const knowledgeHitSchema = z.object({
   set_number: z.number().nullable(),
   patch: z.string().nullable(),
   text: z.string(),
-  similarity: z.number(),
+  similarity: z.number().nullable(),
   content_hash: z.string(),
+  retrieval_method: z.enum(["semantic", "lexical"]).default("semantic"),
+  lexical_score: z.number().nullable().optional(),
 });
 export const knowledgeStateSchema = z.object({
   enabled: z.boolean(),
@@ -27,11 +29,11 @@ export const knowledgeStateSchema = z.object({
       source_url: z.string(),
       attribution: z.string(),
       authorization: z.string(),
-      category: z.enum(["methodology", "patch"]),
+      category: z.enum(["methodology", "fundamentals", "strategy", "patch"]),
       language: z.literal("pt-BR"),
       set_number: z.number().nullable(),
       patch: z.string().nullable(),
-      source_kind: z.enum(["authored", "official_summary"]),
+      source_kind: z.enum(["authored", "official_summary", "provided_summary"]),
       reviewed_at: z.string(),
       body: z.string(),
     }),
@@ -56,6 +58,8 @@ export const knowledgeSearchSchema = z.object({
   model: z.string().nullable(),
   dimensions: z.number(),
   query_cached: z.boolean(),
+  method: z.enum(["semantic", "lexical", "hybrid", "none"]).default("semantic"),
+  fallback_reason: z.string().nullable().optional(),
   limitation: z.string(),
 });
 export type KnowledgeHit = z.infer<typeof knowledgeHitSchema>;

@@ -9,15 +9,18 @@
   grid-template-columns: 1fr auto;
   gap: 28px;
   align-items: center;
-  padding: 26px;
-  margin-bottom: 15px;
+  padding: var(--panel-padding);
+  margin-bottom: 24px;
 }
 .diagnosis-action-copy {
   max-width: 750px;
 }
 .diagnosis-action-copy h2 {
   font-size: 1.35rem;
-  margin: 10px 0 12px;
+  margin: 0 0 10px;
+}
+.diagnosis-action-copy > p + p {
+  margin-top: 10px;
 }
 .diagnosis-action-copy > p {
   font-size: var(--text-body);
@@ -88,15 +91,31 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  margin: 26px 0 15px;
+  flex-wrap: wrap;
+  margin: 24px 0 16px;
   font-size: var(--text-label);
   color: #bca3d2;
 }
-.diagnosis-summary {
-  margin-bottom: 22px;
+.diagnosis-report {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.diagnosis-report > .panel {
+  margin: 0;
+}
+.diagnosis-report > .chart-caption {
+  padding: 0;
+}
+.diagnosis-report + .notice {
+  margin-top: 24px;
 }
 .diagnosis-summary-body {
-  padding: 24px;
+  padding: var(--panel-padding);
+  overflow-wrap: anywhere;
+}
+.diagnosis-summary-body > p + p {
+  margin-top: 14px;
 }
 .diagnosis-summary-body > p {
   line-height: 1.85;
@@ -112,17 +131,19 @@
 }
 .diagnosis-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
 }
 .finding-list {
-  padding: 0 23px;
+  padding: 0 var(--panel-padding);
 }
 .finding-list > .help-text {
   padding: 24px 0;
 }
 .finding-list article {
-  padding: 23px 0;
+  padding: 22px 0;
+  overflow-wrap: anywhere;
 }
 .finding-list article + article {
   border-top: 1px solid #342a3e;
@@ -135,7 +156,7 @@
 .finding-list article > p {
   color: #c0b1cf;
   font-size: 0.9375rem;
-  margin-top: 12px;
+  margin-top: 8px;
   line-height: 1.8;
   white-space: pre-line;
 }
@@ -302,9 +323,9 @@
   }
 }
 @media (max-width: 700px) {
-  .diagnosis-actions,
-  .diagnosis-summary-body {
-    padding: 21px;
+  .diagnosis-report,
+  .diagnosis-grid {
+    gap: 20px;
   }
   .diagnosis-buttons {
     flex-direction: column;

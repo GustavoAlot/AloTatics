@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  distDir: process.env.ALOTACTICS_PORTFOLIO_PREVIEW === "1" ? ".next-portfolio" : ".next",
   poweredByHeader: false,
   reactStrictMode: true,
   images: {

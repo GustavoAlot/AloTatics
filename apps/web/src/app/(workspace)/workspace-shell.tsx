@@ -6,6 +6,7 @@ import { ChartNoAxesCombined, History, LayoutDashboard, MessageSquare } from "lu
 import { Brand } from "@/shared/components/brand";
 import { usePlayer } from "@/features/players/player-provider";
 import { PlayerControls } from "@/features/players/player-controls";
+import { isPortfolioDeployment } from "@/shared/readiness";
 
 const navigation = [
   { label: "Visão geral", icon: LayoutDashboard, href: "/overview" },
@@ -16,7 +17,7 @@ const navigation = [
 
 export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { configuration } = usePlayer();
+  const { configuration, busy } = usePlayer();
   return (
     <div className="workspace">
       <aside className="sidebar">
@@ -48,9 +49,18 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
         <header className="workspace-topbar">
           <PlayerControls />
         </header>
+        {isPortfolioDeployment() && busy && !configuration && (
+          <p className="public-demo-banner" role="status">
+            Preparando a demonstração… A hospedagem gratuita pode levar cerca de um minuto para
+            iniciar após um período sem visitas. As partidas e exemplos salvos aparecerão em
+            seguida.
+          </p>
+        )}
         {configuration?.mode === "public_demo" && (
           <p className="public-demo-banner">
-            Demonstração com perfis e partidas fictícios. As respostas de IA são exemplos gravados.
+            {configuration.portfolio
+              ? "Portfólio com partidas reais já coletadas. Estatísticas históricas e respostas de IA gravadas, sem atualização ao vivo."
+              : "Demonstração com perfis e partidas fictícios. As respostas de IA são exemplos gravados."}
           </p>
         )}
         {children}

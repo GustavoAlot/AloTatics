@@ -9,6 +9,9 @@ import type { Dashboard } from "@/features/analytics/contracts";
 import type { Match } from "@/features/players/contracts";
 import { GameAsset } from "@/features/game-assets/game-asset";
 import { displayPatch } from "@/shared/presentation";
+import { PatternsView } from "@/features/analytics/patterns-view";
+import { PortfolioNotice } from "@/features/demo/portfolio-notice";
+import { PortfolioStatistics } from "@/features/demo/portfolio-statistics";
 function Metrics({ data }: { data: Dashboard }) {
   const cards = [
     {
@@ -61,17 +64,22 @@ export function MatchTable({
   demo?: boolean;
 }) {
   return (
-    <div className="table-scroll">
+    <div
+      className="table-scroll"
+      role="region"
+      aria-label="Tabela do histórico de partidas"
+      tabIndex={0}
+    >
       <table className="match-table">
         <caption className="sr-only">Partidas recentes; datas no horário de Brasília</caption>
         <thead>
           <tr>
-            <th>Colocação</th>
-            <th>Partida</th>
-            <th>Tabuleiro final</th>
-            <th>Sinergia principal</th>
-            <th>Nível</th>
-            <th>Detalhes</th>
+            <th scope="col">Colocação</th>
+            <th scope="col">Partida</th>
+            <th scope="col">Tabuleiro final</th>
+            <th scope="col">Sinergia principal</th>
+            <th scope="col">Nível</th>
+            <th scope="col">Detalhes</th>
           </tr>
         </thead>
         <tbody>
@@ -378,7 +386,7 @@ function Frequencies({ data }: { data: Dashboard }) {
   );
 }
 export function PerformanceView({ historyOnly = false }: { historyOnly?: boolean }) {
-  const { dashboard, busy } = usePlayer();
+  const { dashboard, busy, configuration } = usePlayer();
   return (
     <main className="workspace-content" id="main-content">
       <div className="page-heading">
@@ -391,6 +399,7 @@ export function PerformanceView({ historyOnly = false }: { historyOnly?: boolean
           </p>
         </div>
       </div>
+      <PortfolioNotice />
       <FilterBar />
       {busy && (
         <div className="data-loading" aria-busy="true" role="status">
@@ -406,6 +415,8 @@ export function PerformanceView({ historyOnly = false }: { historyOnly?: boolean
               <Metrics data={dashboard} />
               <Charts data={dashboard} />
               <Comparison data={dashboard} />
+              {configuration?.portfolio && <PortfolioStatistics />}
+              <PatternsView />
               <GroupTables data={dashboard} />
               <Frequencies data={dashboard} />
             </>

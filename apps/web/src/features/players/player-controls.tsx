@@ -197,7 +197,11 @@ export function PlayerControls() {
                         <small>#{player.tag_line}</small>
                       </span>
                       <span className="subtle-badge">
-                        {player.source === "demo" ? "Demo" : "Recente"}
+                        {player.source === "demo"
+                          ? "Demo"
+                          : configuration?.portfolio
+                            ? "Gravado"
+                            : "Recente"}
                       </span>
                     </button>
                   </li>
@@ -249,24 +253,26 @@ export function PlayerControls() {
                   : (selected.rank ?? "Brasil")}
               </small>
             </div>
-            <button
-              className="icon-button"
-              type="button"
-              disabled={disabled}
-              aria-label="Atualizar partidas do perfil selecionado"
-              title="Atualizar partidas"
-              onClick={() =>
-                void synchronize({
-                  provider: selected.source,
-                  game_name: selected.game_name,
-                  tag_line: selected.tag_line,
-                  region: "BR1",
-                  limit: filters.limit,
-                })
-              }
-            >
-              <RefreshCw size={17} className={busy ? "spin" : undefined} />
-            </button>
+            {configuration?.mode !== "public_demo" && (
+              <button
+                className="icon-button"
+                type="button"
+                disabled={disabled}
+                aria-label="Atualizar partidas do perfil selecionado"
+                title="Atualizar partidas"
+                onClick={() =>
+                  void synchronize({
+                    provider: selected.source,
+                    game_name: selected.game_name,
+                    tag_line: selected.tag_line,
+                    region: "BR1",
+                    limit: filters.limit,
+                  })
+                }
+              >
+                <RefreshCw size={17} className={busy ? "spin" : undefined} />
+              </button>
+            )}
           </div>
         )}
       </div>

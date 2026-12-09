@@ -1,0 +1,111 @@
+.portfolio-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: var(--panel-padding);
+  margin-bottom: 24px;
+  border: 1px solid #49415f;
+  border-radius: 14px;
+  background: #1b1926;
+  line-height: 1.65;
+}
+.portfolio-notice > svg {
+  flex-shrink: 0;
+  color: var(--accent);
+  margin-top: 4px;
+}
+.portfolio-notice > div {
+  min-width: 0;
+}
+.portfolio-notice p {
+  margin: 8px 0 0;
+}
+.portfolio-notice details {
+  margin-top: 12px;
+}
+.portfolio-notice summary {
+  cursor: pointer;
+  color: #cab6ee;
+}
+.portfolio-notice ul {
+  padding-left: 22px;
+  margin: 12px 0 0;
+}
+.portfolio-notice li + li {
+  margin-top: 8px;
+}
+.portfolio-instructions {
+  padding: var(--panel-padding);
+  margin-bottom: 24px;
+}
+.portfolio-instructions h2 {
+  font-size: 1.15rem;
+  margin: 8px 0 12px;
+}
+.portfolio-instructions p + p {
+  margin-top: 12px;
+}
+.portfolio-transcript {
+  max-height: 900px;
+}
+.portfolio-statistics {
+  margin-bottom: 24px;
+}
+.portfolio-statistics-body {
+  display: grid;
+  gap: 20px;
+  padding: var(--panel-padding);
+  min-width: 0;
+}
+.portfolio-statistics-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.portfolio-statistics-controls label {
+  display: grid;
+  gap: 8px;
+  flex: 1 1 180px;
+  min-width: 0;
+  color: var(--muted);
+}
+.portfolio-statistics-controls input,
+.portfolio-statistics-controls select {
+  min-height: 44px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+}
+.portfolio-meta-table {
+  width: 100%;
+  min-width: 660px;
+  border-collapse: collapse;
+}
+.portfolio-meta-table th,
+.portfolio-meta-table td {
+  padding: 15px 18px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.portfolio-meta-table th:first-child,
+.portfolio-meta-table td:first-child {
+  text-align: left;
+  width: 50%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.portfolio-meta-table small {
+  display: block;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.portfolio-meta-table th {
+  color: var(--muted);
+  font-weight: 500;
+}

@@ -1,90 +1,17 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, FileSearch, Lightbulb, LoaderCircle, Sparkles, Target } from "lucide-react";
-import { displayAnalysisText } from "@/shared/presentation";
+import { LoaderCircle, Sparkles } from "lucide-react";
 import { ApiError } from "@/shared/http";
 import { fetchDiagnosis, generateDiagnosis } from "@/features/diagnostics/api";
-import type { DiagnosisReport, DiagnosisState } from "@/features/diagnostics/contracts";
+import { ReferenceNotice } from "@/features/meta/reference-notice";
+import type { DiagnosisState } from "@/features/diagnostics/contracts";
 import { usePlayer } from "@/features/players/player-provider";
-import { date } from "@/shared/format";
 import { FilterBar } from "@/features/analytics/filter-bar";
 import { SiteFooter } from "@/shared/components/site-footer";
+import { Report } from "@/features/diagnostics/report";
+import { PortfolioInsights } from "@/features/demo/portfolio-insights";
 import { RecordedCoachExample } from "@/features/demo/recorded-example";
-
-function Report({ report }: { report: DiagnosisReport }) {
-  const sections = [
-    { title: "Pontos fortes", items: report.diagnosis.strengths, icon: CheckCircle2 },
-    { title: "Pontos de atenção", items: report.diagnosis.weaknesses, icon: Target },
-    { title: "Observações", items: report.diagnosis.observations, icon: FileSearch },
-    {
-      title: "Possibilidades para investigar",
-      items: report.diagnosis.hypotheses,
-      icon: Lightbulb,
-    },
-  ].filter((section) => section.items.length > 0);
-  return (
-    <>
-      <section className="panel diagnosis-summary">
-        <div className="panel-heading">
-          <h2>
-            <Sparkles size={18} /> Seu desempenho em perspectiva
-          </h2>
-          <span className="tag">ANÁLISE POR IA</span>
-        </div>
-        <div className="diagnosis-summary-body">
-          <p>{displayAnalysisText(report.diagnosis.summary)}</p>
-          <span>
-            {report.sample_size} partidas ·{" "}
-            {report.source === "demo" ? "Dados fictícios" : "Histórico Riot"} ·{" "}
-            {date(report.created_at)}
-          </span>
-        </div>
-      </section>
-      <div className="diagnosis-grid">
-        {sections.map(({ title, items, icon: Icon }) => (
-          <section className="panel" key={title}>
-            <div className="panel-heading">
-              <h2>
-                <Icon size={18} />
-                {title}
-              </h2>
-            </div>
-            <div className="finding-list">
-              {items.map((item, index) => (
-                <article key={index}>
-                  <h3>{displayAnalysisText(item.title)}</h3>
-                  <p>{displayAnalysisText(item.description)}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
-      {report.diagnosis.recommendations.length > 0 && (
-        <section className="panel recommendations-panel">
-          <div className="panel-heading">
-            <h2>
-              <Target size={18} /> O que melhorar
-            </h2>
-          </div>
-          <div className="finding-list">
-            {report.diagnosis.recommendations.map((item, index) => (
-              <article key={index}>
-                <h3>{displayAnalysisText(item.title)}</h3>
-                <p>{displayAnalysisText(item.action)}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-      <p className="chart-caption">
-        Orientações de IA com base nas partidas selecionadas. Possibilidades sugeridas podem
-        precisar de confirmação.
-      </p>
-    </>
-  );
-}
 
 export function DiagnosisView() {
   const { selected, dashboard, filters, busy, configuration, setProfileLocked } = usePlayer();
@@ -101,7 +28,7 @@ export function DiagnosisView() {
   const error = problem?.key === key ? problem.error : null;
   const capability = current?.capability ?? configuration?.ai;
   useEffect(() => {
-    if (!playerId) return;
+    if (!playerId || configuration?.mode === "public_demo") return;
     const controller = new AbortController();
     let active = true;
     fetchDiagnosis(playerId, filters, controller.signal)
@@ -125,7 +52,7 @@ export function DiagnosisView() {
       active = false;
       controller.abort();
     };
-  }, [playerId, filters, key]);
+  }, [playerId, filters, key, configuration?.mode]);
   async function generate(refresh = false) {
     if (!playerId) return;
     setGenerating(true);
@@ -157,6 +84,7 @@ export function DiagnosisView() {
     !busy &&
     !generating,
   );
+  if (configuration?.portfolio) return <PortfolioInsights />;
   if (configuration?.mode === "public_demo")
     return (
       <main className="workspace-content" id="main-content">
@@ -265,6 +193,7 @@ export function DiagnosisView() {
             </span>
           </div>
           <Report report={current.report} />
+          <ReferenceNotice reference={current.report.meta_reference} />
         </>
       ) : (
         !generating && (

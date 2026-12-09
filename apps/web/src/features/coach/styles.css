@@ -66,6 +66,34 @@
   min-width: 0;
   overflow: hidden;
 }
+.coach-player-context {
+  display: flex;
+  gap: 12px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.coach-player-context > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--accent);
+}
+.coach-player-context > div {
+  min-width: 0;
+}
+.coach-player-context span,
+.coach-player-context p {
+  color: var(--muted);
+  font-size: var(--text-label);
+}
+.coach-player-context strong {
+  display: block;
+  margin-top: 3px;
+  font-size: var(--text-body);
+  overflow-wrap: anywhere;
+}
+.coach-player-context p {
+  margin: 6px 0 0;
+}
 .coach-scope {
   background: #16161d;
   border-bottom: 1px solid var(--border);
@@ -130,6 +158,9 @@
 .coach-answer-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.coach-answer-text + .notice {
+  margin-top: 24px;
 }
 .coach-answer {
   padding-bottom: 28px;

@@ -37,5 +37,5 @@ export default defineConfig([
       ],
     },
   },
-  globalIgnores([".next/**", "out/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", ".next-portfolio/**", "out/**", "next-env.d.ts"]),
 ]);

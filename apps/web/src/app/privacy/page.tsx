@@ -17,8 +17,12 @@ export default function PrivacyPage() {
       <section className="panel recorded-example">
         <h2>Demonstração pública</h2>
         <p>
-          Os perfis e partidas são fictícios. A orientação de IA é um exemplo gravado com a demo.
-          Esta versão não aceita conversas ao vivo, consultas Riot ou uploads e não envia suas
+          A versão de portfólio apresenta um perfil selecionado, partidas reais já coletadas,
+          estatísticas agregadas dos lobbies e trechos autorizados de conversas anteriores. As datas
+          e o recorte de cada exemplo são informados; tentativas com erro foram omitidas dos trechos
+          publicados. Identificadores internos de partidas foram substituídos e as identidades dos
+          adversários não são publicadas. Perfis fictícios, quando disponíveis, são rotulados como
+          demo. Esta versão não aceita novas conversas, consultas Riot ou uploads e não envia
           perguntas para provedores de IA.
         </p>
         <h2>Análises e conversas</h2>
@@ -41,6 +45,15 @@ export default function PrivacyPage() {
             os termos do Gemini
           </a>
           . Não envie credenciais ou informações pessoais nas perguntas.
+        </p>
+        <h2>Quadros dos lobbies no ambiente local</h2>
+        <p>
+          Ao atualizar um perfil real, o ambiente privado também guarda os oito quadros finais das
+          partidas consultadas, sem nomes, Riot IDs ou PUUIDs dos adversários e sem acompanhá-los
+          entre partidas. Essa amostra é usada para estatísticas e pode fornecer agregados ao Coach.
+          São mantidos até mil lobbies por até 30 dias após a coleta; a limpeza ocorre ao iniciar a
+          API ou salvar uma atualização. O histórico pessoal e as conversas seguem salvos
+          separadamente.
         </p>
         <h2>Imagens do jogo</h2>
         <p>

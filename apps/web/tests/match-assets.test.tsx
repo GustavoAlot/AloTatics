@@ -1,4 +1,6 @@
 import { beforeEach, expect, test, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MatchTable, PerformanceView } from "@/features/analytics/performance-view";
 import { MatchDetail } from "@/features/players/match-detail";
@@ -109,6 +111,33 @@ test("match details resolve champion, item and trait images from the match scope
   expect(container.querySelectorAll(".detail-traits .game-asset-image-trait")).toHaveLength(1);
   expect(screen.getByText(/Partida simulada/)).toBeTruthy();
 });
+
+test.each(["24px", "17px"])(
+  "match context keeps its %s gutters after the complete player stylesheet is applied",
+  async (gutter) => {
+    const sheet = document.createElement("style");
+    sheet.textContent = readFileSync(resolve("src/features/players/styles.css"), "utf8");
+    const root = document.documentElement;
+    const previous = root.style.getPropertyValue("--panel-padding");
+    root.style.setProperty("--panel-padding", gutter);
+    document.head.append(sheet);
+    try {
+      const { container } = render(<MatchDetail playerId="demo-test" matchId="DEMO_1" />);
+      await screen.findByText("Demo#DEMO");
+      const header = container.querySelector(".match-context")!;
+      const computed = getComputedStyle(header);
+      expect(computed.paddingLeft).toBe(gutter);
+      expect(computed.paddingRight).toBe(gutter);
+      expect(computed.paddingTop).toBe("16px");
+      expect(computed.paddingBottom).toBe("16px");
+      expect(computed.marginBottom).toBe("0px");
+    } finally {
+      sheet.remove();
+      if (previous) root.style.setProperty("--panel-padding", previous);
+      else root.style.removeProperty("--panel-padding");
+    }
+  },
+);
 
 test("overview adds category icons while retaining metrics and filtered history", async () => {
   const { container } = render(<PerformanceView />);

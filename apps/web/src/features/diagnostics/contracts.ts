@@ -1,13 +1,17 @@
 import { z } from "zod";
+import { metaReferenceNoticeSchema } from "@/features/meta/contracts";
 import { executionSchema, aiCapabilitySchema } from "@/shared/contracts/generation";
+import { knowledgeHitSchema } from "@/features/knowledge/contracts";
 export const evidenceIds = z.array(z.string()).min(1);
 export const findingSchema = z.object({
   title: z.string(),
   description: z.string(),
   evidence_ids: evidenceIds,
   confidence: z.enum(["limited", "moderate", "strong"]),
+  source_ids: z.array(z.string()).default([]),
 });
 export const diagnosisReportSchema = z.object({
+  meta_reference: metaReferenceNoticeSchema.nullish(),
   id: z.string(),
   player_id: z.string(),
   source: z.enum(["demo", "riot"]),
@@ -27,11 +31,20 @@ export const diagnosisReportSchema = z.object({
     observations: z.array(findingSchema),
     hypotheses: z.array(findingSchema.extend({ confidence: z.literal("limited") })),
     recommendations: z.array(
-      z.object({ title: z.string(), action: z.string(), evidence_ids: evidenceIds }),
+      z.object({
+        title: z.string(),
+        action: z.string(),
+        evidence_ids: evidenceIds,
+        source_ids: z.array(z.string()).default([]),
+      }),
     ),
     training_plan: z.array(
       z.object({
         focus: z.string(),
+        exercise_id: z
+          .enum(["inspect_final_board", "compare_final_boards", "review_sample"])
+          .nullish()
+          .default(null),
         exercise: z.string(),
         success_criterion: z.string(),
         duration_minutes: z.number().int(),
@@ -50,6 +63,14 @@ export const diagnosisReportSchema = z.object({
   ),
   execution: executionSchema,
   limitations: z.array(z.string()),
+  citations: z.array(knowledgeHitSchema).default([]),
+  retrieval: z
+    .object({
+      included_source_ids: z.array(z.string()),
+      result: z.object({ status: z.enum(["ok", "no_evidence", "not_indexed", "unavailable"]) }),
+    })
+    .nullish()
+    .default(null),
 });
 export const diagnosisStateSchema = z.object({
   capability: aiCapabilitySchema,

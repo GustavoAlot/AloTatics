@@ -38,6 +38,8 @@ function state(
       default_region: "BR1",
       max_matches_per_sync: 50,
       demo_players: [demo],
+      published_players: [],
+      portfolio: null,
       ai: {
         enabled: false,
         reason: "disabled",

@@ -8,7 +8,7 @@ export const searchKnowledge = (
   query: string,
   set: number | null,
   patch: string | null,
-  category: "methodology" | "patch" | null = null,
+  category: "methodology" | "fundamentals" | "strategy" | "patch" | null = null,
 ) =>
   request("/api/knowledge/search", knowledgeSearchSchema, {
     method: "POST",

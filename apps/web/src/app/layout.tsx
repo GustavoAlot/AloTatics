@@ -6,6 +6,7 @@ import "@/features/knowledge/styles.css";
 import "@/features/activity/styles.css";
 import "@/features/players/styles.css";
 import "@/features/game-assets/styles.css";
+import "@/features/demo/styles.css";
 
 export const metadata: Metadata = {
   title: { default: "AloTactics — AI-Powered TFT Coaching Platform", template: "%s | AloTactics" },

@@ -1,5 +1,111 @@
 @import "tailwindcss";
 
+.observed-patterns {
+  margin-bottom: 24px;
+}
+.patterns-body {
+  display: grid;
+  gap: 18px;
+  padding: var(--panel-padding);
+  min-width: 0;
+}
+.patterns-body > .chart-caption {
+  padding: 0;
+}
+.patterns-body > .table-scroll {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.patterns-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.patterns-controls label {
+  display: grid;
+  gap: 0.4rem;
+  flex: 1 1 14rem;
+  min-width: 0;
+  color: var(--muted);
+}
+.patterns-controls select {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.7rem;
+  border-radius: 0.6rem;
+  font: inherit;
+}
+.pattern-items,
+.pattern-roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 32rem;
+}
+.pattern-group {
+  display: grid;
+  gap: 10px;
+}
+.pattern-unit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pattern-stars {
+  color: #d4c28b;
+  white-space: nowrap;
+}
+.pattern-trait {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.patterns-table {
+  min-width: 800px;
+  table-layout: fixed;
+}
+.patterns-table th:first-child {
+  width: 48%;
+}
+.patterns-table th,
+.patterns-table td:not(:first-child) {
+  white-space: nowrap;
+}
+.observed-patterns .patterns-table td {
+  vertical-align: top;
+}
+.patterns-table .pattern-group > small {
+  margin: 0;
+}
+.patterns-table td:not(:first-child) small {
+  white-space: normal;
+}
+.pattern-group details {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.pattern-group summary {
+  cursor: pointer;
+}
+.pattern-group details ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+.rank-observations {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.rank-observations summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--text);
@@ -16,6 +122,7 @@
   --muted: #b2b8c7;
   --accent: #b399f5;
   --green: #7bd1ad;
+  --panel-padding: 24px;
   --text-caption: 0.8125rem;
   --text-small: 0.875rem;
   --text-label: 0.9375rem;
@@ -689,7 +796,7 @@ code {
   justify-content: space-between;
   align-items: center;
   min-height: 72px;
-  padding: 20px 24px;
+  padding: 20px var(--panel-padding);
   border-bottom: 1px solid var(--border);
   gap: 12px;
 }
@@ -1659,6 +1766,14 @@ code {
 }
 .table-scroll {
   overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.panel > .table-scroll:last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
 }
 .match-table,
 .group-table {
@@ -1668,7 +1783,15 @@ code {
   text-align: left;
 }
 .match-table {
-  min-width: 790px;
+  min-width: 960px;
+}
+.match-table th:nth-child(3) {
+  width: 36%;
+}
+.match-table td:nth-child(2),
+.match-table td:nth-child(5),
+.match-table td:nth-child(6) {
+  white-space: nowrap;
 }
 .metric-card > strong,
 .match-table,
@@ -1693,6 +1816,14 @@ code {
   padding: 16px;
   border-top: 1px solid var(--border);
   vertical-align: middle;
+}
+.match-table :is(th, td):first-child,
+.group-table :is(th, td):first-child {
+  padding-left: var(--panel-padding);
+}
+.match-table :is(th, td):last-child,
+.group-table :is(th, td):last-child {
+  padding-right: var(--panel-padding);
 }
 .match-table td > strong {
   display: block;
@@ -1880,6 +2011,9 @@ code {
   }
 }
 @media (max-width: 700px) {
+  :root {
+    --panel-padding: 17px;
+  }
   .player-controls {
     padding: 17px;
   }

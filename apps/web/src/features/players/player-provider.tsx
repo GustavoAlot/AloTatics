@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { ApiError } from "@/shared/http";
+import { isPortfolioDeployment, waitForPortfolioApi } from "@/shared/readiness";
 import { fetchConfiguration, fetchPlayers, syncPlayer } from "@/features/players/api";
 import { fetchDashboard } from "@/features/analytics/api";
 import type { Configuration, Player, SyncInput } from "@/features/players/contracts";
@@ -40,19 +41,33 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     let active = true;
     async function initialize() {
       try {
+        if (isPortfolioDeployment()) await waitForPortfolioApi(controller.signal);
         const config = await fetchConfiguration(controller.signal);
+        if (
+          isPortfolioDeployment() &&
+          (config.mode !== "public_demo" ||
+            !config.portfolio ||
+            config.ai.enabled ||
+            config.riot_enabled)
+        )
+          throw new ApiError("O servidor não corresponde à demonstração pública.", "wrong_service");
         const demos = await fetchPlayers("demo", controller.signal);
         const real = config.riot_enabled ? await fetchPlayers("riot", controller.signal) : [];
         if (!active) return;
         setConfiguration(config);
-        setSaved([...demos, ...real]);
+        const published = config.published_players ?? [];
+        setSaved([...demos, ...real, ...published]);
         let remembered: string | null = null;
         try {
           remembered = localStorage.getItem("alotactics.activePlayer");
         } catch {}
-        const cached = [...demos, ...real].find((p) => p.id === remembered);
+        const cached = [...demos, ...real, ...published].find((p) => p.id === remembered);
         if (cached) {
           setSelected(cached);
+          return;
+        }
+        if (published[0]) {
+          setSelected(published[0]);
           return;
         }
         const first = config.demo_players[0];
