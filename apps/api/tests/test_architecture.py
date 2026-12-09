@@ -74,7 +74,7 @@ def test_routes_share_policy_without_importing_other_routes() -> None:
         assert not any(name.endswith(".router") for name in imports(path)), path
 
 
-def test_all_feature_tables_are_registered_without_schema_changes() -> None:
+def test_all_feature_tables_are_registered() -> None:
     from app.infrastructure.database import Base
     from app.model_registry import register_models
 
@@ -90,4 +90,14 @@ def test_all_feature_tables_are_registered_without_schema_changes() -> None:
         "embedding_executions",
         "query_embeddings",
         "evaluation_runs",
+        "collected_lobbies",
+        "rank_observations",
+        "meta_collection_runs",
+        "meta_lobbies",
+        "meta_snapshots",
+        "meta_stat_groups",
+        "meta_candidates",
+        "meta_snapshot_sources",
+        "meta_jobs",
+        "riot_request_state",
     }

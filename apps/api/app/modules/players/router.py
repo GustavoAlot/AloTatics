@@ -3,15 +3,26 @@ from typing import Literal
 
 from fastapi import APIRouter, Request
 
-from app.api.access import guard_private
+from app.api.access import guard_ai_local, guard_private
 from app.core.config import Settings
 from app.core.errors import AppError
+from app.modules.players.observations import ObservationRepository
 from app.modules.players.providers.demo import DemoMatchProvider
 from app.modules.players.repository import MatchRepository
-from app.modules.players.schemas import Match, Player, SyncRequest, SyncResult
+from app.modules.players.schemas import Match, Player, RankObservation, SyncRequest, SyncResult
 from app.modules.players.service import SyncService
 
 router = APIRouter(prefix="/api", tags=["players"])
+
+
+@router.get("/players/{player_id}/rank-history", response_model=list[RankObservation])
+def rank_history(request: Request, player_id: str) -> list[RankObservation]:
+    guard_ai_local(request)
+    repository: MatchRepository = request.app.state.repository
+    player, _, _, _ = repository.load(player_id)
+    if player.source == "riot":
+        guard_private(request)
+    return ObservationRepository(repository.database).ranks(player_id)
 
 
 @router.post("/players/sync", response_model=SyncResult)

@@ -5,7 +5,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-NORMALIZATION_VERSION = "selected-participant-v1"
+NORMALIZATION_VERSION = "selected-participant-v2"
 
 
 def content_hash(value: object) -> str:

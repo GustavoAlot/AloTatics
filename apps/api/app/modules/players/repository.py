@@ -6,7 +6,8 @@ from app.core.errors import AppError
 from app.core.provenance import NORMALIZATION_VERSION, content_hash
 from app.infrastructure.database import Database
 from app.modules.players.models import MatchRow, PlayerRow
-from app.modules.players.schemas import Match, Player, ResolvedPlayer, SyncResult
+from app.modules.players.observations import ObservationRepository
+from app.modules.players.schemas import Match, MatchAcquisition, Player, ResolvedPlayer, SyncResult
 
 
 class MatchRepository:
@@ -55,7 +56,13 @@ class MatchRepository:
                 row.sync_limit,
             )
 
-    def save(self, resolved: ResolvedPlayer, matches: list[Match], limit: int) -> SyncResult:
+    def save(
+        self,
+        resolved: ResolvedPlayer,
+        matches: list[Match],
+        limit: int,
+        acquisitions: list[MatchAcquisition] | None = None,
+    ) -> SyncResult:
         player = resolved.profile
         now = datetime.now(UTC)
         with self.database.sessions.begin() as session:
@@ -87,6 +94,14 @@ class MatchRepository:
                     )
                 )
                 added += 1
+            ObservationRepository.record(
+                session,
+                player.id,
+                player.source,
+                acquisitions or [],
+                resolved.rank_observation,
+                now,
+            )
         _, stored, _, _ = self.load(player.id)
         return SyncResult(
             player=player, new_matches=added, total_matches=len(stored), cached=False, synced_at=now

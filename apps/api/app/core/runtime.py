@@ -2,15 +2,17 @@
 
 import sys
 from pathlib import Path
-from typing import BinaryIO
+from typing import BinaryIO, Literal
 
 from sqlalchemy import text
 from sqlalchemy.engine import Connection, Engine
 
 
 class RuntimeLease:
-    def __init__(self, engine: Engine):
+    def __init__(self, engine: Engine, role: Literal["api", "meta-worker"] = "api"):
         self.engine = engine
+        self.role = role
+        self.lock_id = 719635142410 if role == "api" else 719635142411
         self.file: BinaryIO | None = None
         self.connection: Connection | None = None
 
@@ -18,7 +20,9 @@ class RuntimeLease:
         if self.engine.dialect.name == "postgresql":
             connection = self.engine.connect()
             try:
-                if not connection.scalar(text("SELECT pg_try_advisory_lock(719635142410)")):
+                if not connection.scalar(
+                    text("SELECT pg_try_advisory_lock(:key)"), {"key": self.lock_id}
+                ):
                     raise RuntimeError("Another AloTactics API is using this database")
                 connection.commit()
             except BaseException:
@@ -31,7 +35,8 @@ class RuntimeLease:
             return  # Each normal in-memory test database is isolated already.
         path = Path(database).resolve()
         path.parent.mkdir(parents=True, exist_ok=True)
-        stream = path.with_name(path.name + ".server.lock").open("a+b")
+        suffix = ".server.lock" if self.role == "api" else ".meta-worker.lock"
+        stream = path.with_name(path.name + suffix).open("a+b")
         if stream.tell() == 0:
             stream.write(b"0")
             stream.flush()
@@ -63,7 +68,9 @@ class RuntimeLease:
                 self.file = None
         if self.connection is not None:
             try:
-                self.connection.execute(text("SELECT pg_advisory_unlock(719635142410)"))
+                self.connection.execute(
+                    text("SELECT pg_advisory_unlock(:key)"), {"key": self.lock_id}
+                )
                 self.connection.commit()
             finally:
                 self.connection.close()

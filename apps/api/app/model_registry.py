@@ -2,7 +2,7 @@
 
 from importlib import import_module
 
-MODEL_MODULES = ("players", "generation", "diagnostics", "coach", "knowledge", "activity")
+MODEL_MODULES = ("players", "generation", "diagnostics", "coach", "knowledge", "activity", "meta")
 
 
 def register_models() -> None:

@@ -8,7 +8,21 @@ from app.modules.coach.models import CoachTurnRow, ConversationRow
 from app.modules.diagnostics.models import AnalysisRow
 from app.modules.generation.models import AIExecutionRow
 from app.modules.knowledge.models import EmbeddingExecutionRow, QueryEmbeddingRow
-from app.modules.players.models import PlayerRow
+from app.modules.meta.models import (
+    MetaCandidateRow,
+    MetaGroupRow,
+    MetaJobRow,
+    MetaLobbyRow,
+    MetaRunRow,
+    MetaSnapshotRow,
+    MetaSnapshotSourceRow,
+)
+from app.modules.players.models import (
+    CollectedLobbyRow,
+    PlayerRow,
+    RankObservationRow,
+    RiotRequestStateRow,
+)
 
 
 def assert_public_database(database: Database, allowed_demo_ids: frozenset[str]) -> None:
@@ -24,6 +38,16 @@ def assert_public_database(database: Database, allowed_demo_ids: frozenset[str])
             EmbeddingExecutionRow,
             QueryEmbeddingRow,
             EvaluationRunRow,
+            CollectedLobbyRow,
+            RankObservationRow,
+            MetaRunRow,
+            MetaLobbyRow,
+            MetaSnapshotRow,
+            MetaGroupRow,
+            MetaCandidateRow,
+            MetaJobRow,
+            MetaSnapshotSourceRow,
+            RiotRequestStateRow,
         ]:
             if session.scalar(select(func.count()).select_from(table)):
                 raise ValueError("Public demo database cannot contain private activity")

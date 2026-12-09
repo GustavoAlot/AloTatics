@@ -6,6 +6,7 @@ import math
 import random
 import re
 from collections.abc import Awaitable, Callable
+from datetime import UTC, datetime
 from time import monotonic
 from typing import Literal
 from urllib.parse import quote
@@ -13,12 +14,14 @@ from uuid import NAMESPACE_URL, uuid5
 
 import httpx2 as httpx
 from pydantic import BaseModel, ValidationError
+from starlette.concurrency import run_in_threadpool
 
 from app.core.config import Settings
 from app.core.errors import AppError
 from app.core.http import retry_seconds
-from app.modules.players.providers.normalize import normalize_match
-from app.modules.players.schemas import Match, Player, ResolvedPlayer
+from app.modules.players.pacing import RiotPacing
+from app.modules.players.providers.normalize import normalize_acquisition
+from app.modules.players.schemas import MatchAcquisition, Player, RankObservation, ResolvedPlayer
 
 # Upstream HTTP logs may contain URLs with private player identifiers.
 for logger_name in ("httpx", "httpx2", "httpcore", "httpcore2"):
@@ -45,10 +48,12 @@ class RiotClient:
         transport: httpx.AsyncBaseTransport | None = None,
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
         clock: Callable[[], float] = monotonic,
+        pacing: RiotPacing | None = None,
     ) -> None:
         self.settings = settings
         self.sleep = sleep
         self.clock = clock
+        self.pacing = pacing
         self.lock = asyncio.Lock()
         self.next_request_at = 0.0
         self.blocked_until = 0.0
@@ -93,6 +98,7 @@ class RiotClient:
         path: str,
         params: dict[str, int] | None = None,
         routing: Literal["regional", "platform"] = "regional",
+        before_request: Callable[[], Awaitable[None]] | None = None,
     ) -> object:
         if not self.settings.enable_riot_integration:
             raise AppError(
@@ -117,6 +123,16 @@ class RiotClient:
                     )
                 await self.sleep(max(0, self.next_request_at - self.clock()))
                 self.next_request_at = self.clock() + self.settings.riot_request_interval_seconds
+                host = "br1" if routing == "platform" else "americas"
+                scope = self.pacing.scope(key, host) if self.pacing is not None else ""
+                if self.pacing is not None:
+                    delay = await run_in_threadpool(
+                        self.pacing.reserve, scope, self.settings.riot_request_interval_seconds
+                    )
+                    await self.sleep(delay)
+                    await run_in_threadpool(self.pacing.ensure_open, scope)
+                if before_request is not None:
+                    await before_request()
                 try:
                     host = "br1" if routing == "platform" else "americas"
                     response = await self.http.get(
@@ -135,6 +151,10 @@ class RiotClient:
                     await self.sleep(min(4, 0.5 * 2**attempt) + random.uniform(0, 0.25))
                     continue
                 self.observe_limits(response)
+                if self.pacing is not None:
+                    await run_in_threadpool(
+                        self.pacing.observe, scope, response.status_code, response.headers
+                    )
                 status = response.status_code
                 if status == 200:
                     try:
@@ -196,7 +216,7 @@ class RiotMatchProvider:
     def __init__(self, client: RiotClient) -> None:
         self.client = client
 
-    async def get_rank(self, puuid: str) -> str | None:
+    async def get_rank(self, puuid: str) -> RankObservation | None:
         try:
             payload = await self.client.get(
                 f"/tft/league/v1/by-puuid/{quote(puuid, safe='')}",
@@ -225,7 +245,13 @@ class RiotMatchProvider:
                     and entry.leaguePoints is not None
                 ):
                     tier = tiers.get(entry.tier, entry.tier)
-                    return f"{tier} {entry.rank} · {entry.leaguePoints} PDL"
+                    return RankObservation(
+                        observed_at=datetime.now(UTC),
+                        label=f"{tier} {entry.rank} · {entry.leaguePoints} PDL",
+                        tier=entry.tier,
+                        division=entry.rank,
+                        league_points=entry.leaguePoints,
+                    )
         except (AppError, ValidationError):
             # Ranking is optional; failed lookups must never produce an invented rank.
             return None
@@ -257,9 +283,10 @@ class RiotMatchProvider:
                 tag_line=raw.tagLine or tag_line,
                 region="BR1",
                 source="riot",
-                rank=rank,
+                rank=rank.label if rank else None,
             ),
             puuid=raw.puuid,
+            rank_observation=rank,
         )
 
     async def get_matches(self, puuid: str, limit: int) -> list[str]:
@@ -274,6 +301,6 @@ class RiotMatchProvider:
             raise AppError(502, "riot_invalid_response", "A Riot retornou um histórico inválido.")
         return list(dict.fromkeys(str(item) for item in payload))[:limit]
 
-    async def get_match_details(self, match_id: str, puuid: str) -> Match:
+    async def get_match_details(self, match_id: str, puuid: str) -> MatchAcquisition:
         payload = await self.client.get(f"/tft/match/v1/matches/{quote(match_id, safe='')}")
-        return normalize_match(payload, puuid, match_id)
+        return normalize_acquisition(payload, puuid, match_id)

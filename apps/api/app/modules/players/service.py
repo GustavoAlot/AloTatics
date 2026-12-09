@@ -5,9 +5,10 @@ from starlette.concurrency import run_in_threadpool
 
 from app.core.config import Settings
 from app.core.errors import AppError
+from app.modules.players.observations import ObservationRepository, lobby_key
 from app.modules.players.ports import MatchDataProvider
 from app.modules.players.repository import MatchRepository
-from app.modules.players.schemas import SyncRequest, SyncResult
+from app.modules.players.schemas import Match, MatchAcquisition, SyncRequest, SyncResult
 
 
 class SyncService:
@@ -63,11 +64,32 @@ class SyncService:
                 if error.status != 404:
                     raise
                 stored = []
-            existing_ids = {match.id for match in stored}
+            existing = {match.id: match for match in stored}
             ids = await provider.get_matches(resolved.puuid, query.limit)
-            fetched = []
+            fetched: list[Match] = []
+            acquisitions: list[MatchAcquisition] = []
+            lobby_keys = (
+                await run_in_threadpool(
+                    ObservationRepository(self.repository.database).known_keys, query.provider
+                )
+                if query.provider == "riot"
+                else set()
+            )
             for match_id in dict.fromkeys(ids):
-                if match_id not in existing_ids:
-                    fetched.append(await provider.get_match_details(match_id, resolved.puuid))
+                if match_id not in existing or (
+                    query.provider == "riot"
+                    and existing[match_id].queue_id in {1090, 1100}
+                    and lobby_key("riot", match_id) not in lobby_keys
+                ):
+                    result = await provider.get_match_details(match_id, resolved.puuid)
+                    acquisition = (
+                        result
+                        if isinstance(result, MatchAcquisition)
+                        else MatchAcquisition(match=result)
+                    )
+                    fetched.append(acquisition.match)
+                    acquisitions.append(acquisition)
             # A complete batch is committed atomically; failed syncs preserve prior snapshots.
-            return await run_in_threadpool(self.repository.save, resolved, fetched, query.limit)
+            return await run_in_threadpool(
+                self.repository.save, resolved, fetched, query.limit, acquisitions
+            )

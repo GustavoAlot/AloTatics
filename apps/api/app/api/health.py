@@ -41,8 +41,8 @@ def readiness(request: Request) -> dict[str, str]:
     try:
         with database.engine.connect() as connection:
             revision = connection.scalar(text("SELECT version_num FROM alembic_version"))
-            if revision != "0006":
+            if revision != "0009":
                 raise AppError(503, "schema_not_ready", "O serviço está sendo atualizado.")
     except SQLAlchemyError:
         raise AppError(503, "database_not_ready", "O serviço está indisponível.") from None
-    return {"status": "ready", "schema": "0006"}
+    return {"status": "ready", "schema": "0009"}

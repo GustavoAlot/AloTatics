@@ -32,6 +32,15 @@ class Settings(BaseSettings):
     riot_timeout_seconds: float = Field(default=8, gt=0, le=30)
     riot_max_retries: int = Field(default=2, ge=0, le=3)
     sync_cache_seconds: int = Field(default=60, ge=0, le=3600)
+    meta_execution_mode: Literal["embedded", "worker"] = "embedded"
+    meta_max_games_per_run: int = Field(default=1000, ge=10, le=100000)
+    meta_max_requests_per_run: int = Field(default=2000, ge=5, le=250000)
+    meta_max_seeds: int = Field(default=50, ge=1, le=5000)
+    meta_max_history_pages: int = Field(default=3, ge=1, le=100)
+    meta_source_capacity: int = Field(default=2000, ge=1000, le=1000000)
+    meta_max_group_rows: int = Field(default=500000, ge=1000, le=5000000)
+    meta_compute_seconds: int = Field(default=120, ge=1, le=600)
+    meta_source_batch_size: int = Field(default=100, ge=1, le=1000)
     ai_provider: Literal["gemini"] = "gemini"
     enable_ai_generation: bool = False
     gemini_api_key: SecretStr = Field(default=SecretStr(""), exclude=True, repr=False)
@@ -39,10 +48,10 @@ class Settings(BaseSettings):
     ai_timeout_seconds: float = Field(default=60, ge=5, le=120)
     ai_max_output_tokens: int = Field(default=8192, ge=1024, le=8192)
     ai_max_context_chars: int = Field(default=16000, ge=2000, le=24000)
-    ai_max_calls_per_24h: int = Field(default=10, ge=1, le=100)
+    ai_max_calls_per_24h: int = Field(default=10, ge=1, le=1000)
     ai_min_interval_seconds: int = Field(default=15, ge=0, le=3600)
     ai_cache_seconds: int = Field(default=86400, ge=0, le=604800)
-    ai_session_max_calls_per_24h: int = Field(default=20, ge=1, le=100)
+    ai_session_max_calls_per_24h: int = Field(default=20, ge=1, le=1000)
     max_request_body_bytes: int = Field(default=32768, ge=4096, le=65536)
     coach_max_model_calls: int = Field(default=3, ge=2, le=4)
     coach_max_tool_calls: int = Field(default=4, ge=1, le=6)
@@ -105,6 +114,8 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def guard_connected_mode(self) -> "Settings":
         if self.app_env == "production":
+            if self.meta_execution_mode != "embedded":
+                raise ValueError("The public fixture cannot enable a private collector worker")
             if (
                 self.riot_api_key.get_secret_value().strip()
                 or self.gemini_api_key.get_secret_value().strip()
