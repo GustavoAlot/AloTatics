@@ -1,28 +1,20 @@
-# Review-only blueprint. Creating a service requires owner approval.
+# Read-only portfolio API. Frontend: Vercel Hobby, Root Directory apps/web.
 services:
   - type: web
-    name: alotactics-demo-api
+    name: alotactics-portfolio-api
     runtime: python
     plan: free
-    buildCommand: pip install -r apps/api/requirements.lock && pip install --no-deps -e ./apps/api
-    startCommand: python scripts/serve_public_demo.py --database /tmp/alotactics-public-demo.db --host 0.0.0.0 --port $PORT --origin "$WEB_ORIGIN"
+    autoDeployTrigger: 'off'
+    buildCommand: python scripts/build_render_portfolio.py
+    startCommand: python scripts/serve_render_portfolio.py
     healthCheckPath: /health/ready
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.12
+      - key: PORTFOLIO_ARCHIVE_URL
+        value: https://github.com/GustavoAlot/AloTatics/releases/download/portfolio-data-v1/alotactics-portfolio-v1.zip
+      - key: PORTFOLIO_ARCHIVE_SHA256
+        value: db1e92dd586b5dea32459cc7499262a3fe3e43d8f02cc03ad29096a546acd1e8
+      # No cross-origin browser access until the actual Vercel origin is configured.
       - key: WEB_ORIGIN
-        sync: false
-  - type: web
-    name: alotactics-demo-web
-    runtime: node
-    plan: free
-    buildCommand: npm ci --include=dev && npm test && npm run build
-    startCommand: node node_modules/next/dist/bin/next start apps/web --hostname 0.0.0.0 --port $PORT
-    healthCheckPath: /
-    envVars:
-      - key: NODE_VERSION
-        value: 24.18.0
-      - key: NEXT_TELEMETRY_DISABLED
-        value: '1'
-      - key: NEXT_PUBLIC_API_URL
-        sync: false
+        value: ''
