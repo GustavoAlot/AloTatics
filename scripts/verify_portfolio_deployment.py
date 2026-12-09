@@ -4,7 +4,7 @@ import argparse
 import json
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
 
@@ -82,7 +82,52 @@ def verify(api_url: str, web_url: str) -> dict[str, object]:
     insight, _ = get("/api/portfolio/insight")
     stats, _ = get("/api/portfolio/meta")
     player = config["published_players"][0]["id"]
-    dashboard, _ = get(f"/api/players/{player}/dashboard")
+    dashboard_path = f"/api/players/{player}/dashboard"
+    # The web client always sends these parameters, even for its default filters.
+    dashboard, _ = get(
+        dashboard_path + "?" + urlencode({"limit": 20, "queue_id": 1100})
+    )
+    filter_checks = 0
+    for limit in (10, 20, 50):
+        for queue in (1090, 1100):
+            filtered, _ = get(
+                dashboard_path + "?" + urlencode({"limit": limit, "queue_id": queue})
+            )
+            if (
+                len(filtered["matches"]) > limit
+                or filtered["metrics"]["match_count"] != len(filtered["matches"])
+                or any(match["queue_id"] != queue for match in filtered["matches"])
+            ):
+                raise ValueError(
+                    "The public dashboard returned incompatible filtered matches"
+                )
+            filter_checks += 1
+    if dashboard["matches"]:
+        first = dashboard["matches"][0]
+        scoped, _ = get(
+            dashboard_path
+            + "?"
+            + urlencode(
+                {
+                    "limit": 20,
+                    "queue_id": 1100,
+                    "set_number": first["set_number"],
+                    "patch": first["patch"],
+                }
+            )
+        )
+        if not scoped["matches"] or any(
+            match["set_number"] != first["set_number"]
+            or match["patch"] != first["patch"]
+            for match in scoped["matches"]
+        ):
+            raise ValueError("The public dashboard did not preserve set/patch filters")
+        filter_checks += 1
+        detail, _ = get(f"/api/players/{player}/matches/{first['id']}")
+        if detail["id"] != first["id"]:
+            raise ValueError(
+                "The public match detail does not match the selected history"
+            )
     for path in ("/overview", "/history", "/coach", "/insights", "/privacy"):
         with opener.open(web + path, timeout=15) as response:
             if response.status != 200:
@@ -96,6 +141,7 @@ def verify(api_url: str, web_url: str) -> dict[str, object]:
         "insight_recorded_at": insight["created_at"] if insight else None,
         "read_only": True,
         "private_routes_blocked": True,
+        "dashboard_filter_checks": filter_checks,
     }
 
 

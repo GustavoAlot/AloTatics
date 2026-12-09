@@ -304,6 +304,30 @@ Explique a diferença entre remover identificadores e garantir anonimização ir
 O app agora permite checks explícitos de texto próprio/demo, fora do Lab de leitura. Eles compartilham cliente SDK, lock, quota persistida e cooldown com o diagnóstico. O transporte simulado verifica o contrato e os logs só registram categorias finitas. Nos testes reais houve sucesso e 503 com diferentes tamanhos/formatos; o schema original funcionou depois, mas a última análise normal continuou falhando. Não foi feita uma alteração especulativa de modelo, schema ou validação.
 
 Explique por que uma resposta HTTP do provedor não resolve sozinha a investigação causal, por que testes sequenciais e reinícios limitam a comparação, e por que restaurar uma configuração não significa devolver consumo. O aumento temporário de 20 para 30 foi autorizado, dez chamadas adicionais foram reservadas e o limite original voltou a 20. Arquivos: `api/provider_check.py`, `activity/provider_check.py`, `generation/ports.py`, `infrastructure/gemini.py`, `test_provider_check.py` e `test_gemini_sdk.py`. Veja [verificação](../verification/gemini-controlled-checks.md).
+## Contrato HTTP e uma verificação que deixou passar o erro — 09/12/2026
+
+O site publicado abria o Coach gravado, mas a visão geral e o histórico ficavam
+vazios com HTTP 422. A consulta sem parâmetros retornava 20 partidas; a mesma
+consulta com `?limit=20&queue_id=1100` falhava. O frontend enviava esses filtros
+em toda requisição, enquanto o teste de deploy verificava apenas os valores
+padrão omitidos e o HTTP das páginas HTML.
+
+Parâmetros de URL chegam como texto. A rota pública usava `Literal` numérico,
+que validava o texto contra os inteiros sem a conversão necessária. A correção
+recebe inteiros e depois aplica uma lista explícita de limites e filas aceitos,
+mantendo a validação e o isolamento do perfil. O teste HTTP foi escrito antes
+da correção e reproduziu o 422; depois passou para os valores suportados e
+continuou rejeitando entradas inválidas. O verificador de deploy também passou
+a usar os filtros reais e a abrir um detalhe retornado pelo histórico.
+
+Perguntas de entrevista: por que um endpoint funcionar sem parâmetros não prova
+que o frontend funciona? Qual a diferença entre carregar HTML e executar suas
+requisições JavaScript? Como corrigir a conversão sem aceitar filtros arbitrários?
+Por que um teste com mocks pode deixar passar um erro de integração? Arquivos:
+`demo/portfolio_app.py`, `test_portfolio.py`, `analytics/api.ts` e
+`scripts/verify_portfolio_deployment.py`. Veja a
+[reprodução e os limites da verificação](../verification/portfolio-query-filters-20261209.md).
+
 ## Referência de alto elo e resultados materializados — 07/12/2026
 
 O proprietário pediu uma amostra de até mil partidas recentes do alto elo, em vez de recalcular tudo no chat. A implementação separa seleção por PDL, aquisição com checkpoint, quadros sem identidades e publicação transacional de resumos. O Coach consulta contadores já salvos por SQL; não usa embeddings para calcular estatísticas nem envia todos os tabuleiros ao Gemini.

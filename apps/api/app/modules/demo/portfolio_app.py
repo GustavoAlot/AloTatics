@@ -182,12 +182,16 @@ def create_portfolio_app(directory: Path, origins: list[str]) -> FastAPI:
     @app.get("/api/players/{player_id}/dashboard", response_model=Dashboard)
     def dashboard(
         player_id: str,
-        limit: Literal[10, 20, 50] = 20,
+        limit: int = Query(default=20, ge=10, le=50),
         patch: str | None = Query(default=None, max_length=100),
         set_number: int | None = Query(default=None, ge=1, le=100),
-        queue_id: Literal[1090, 1100] = 1100,
+        queue_id: int = 1100,
     ) -> Dashboard:
         player_scope(player_id)
+        if limit not in {10, 20, 50} or queue_id not in {1090, 1100}:
+            raise AppError(
+                422, "invalid_filter", "Selecione 10, 20 ou 50 partidas e uma fila suportada."
+            )
         return build_dashboard(
             archive.player,
             archive.matches,

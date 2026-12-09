@@ -160,6 +160,65 @@ def test_public_runtime_has_bounded_reads_and_no_private_or_generation_routes(
         assert "Access-Control-Allow-Origin" not in foreign.headers
 
 
+def test_public_dashboard_accepts_browser_serialized_numeric_filters(reference, tmp_path):
+    source, player, conversation = owned_records(reference)
+    directory = tmp_path / "public"
+    export_portfolio(source, directory, player, [conversation], 13)
+    app = create_portfolio_app(directory, ["https://portfolio.example"])
+    recorded = acquisition().match
+    with TestClient(app, base_url="https://portfolio.example") as client:
+        for limit in (10, 20, 50):
+            for queue in (1090, 1100):
+                for scope in ({}, {"set_number": 13}, {"patch": recorded.patch}):
+                    response = client.get(
+                        "/api/players/portfolio-player/dashboard",
+                        params={"limit": limit, "queue_id": queue, **scope},
+                    )
+                    assert response.status_code == 200, response.text
+                    data = response.json()
+                    expected = 1 if queue == recorded.queue_id else 0
+                    assert data["metrics"]["match_count"] == expected
+                    assert len(data["matches"]) == expected
+                    assert data["stored_matches"] == 1
+        other_set = client.get(
+            "/api/players/portfolio-player/dashboard",
+            params={"limit": 20, "queue_id": 1100, "set_number": 99},
+        )
+        assert other_set.status_code == 200
+        assert other_set.json()["matches"] == []
+
+
+def test_public_dashboard_still_rejects_unsupported_or_malformed_numeric_filters(
+    reference, tmp_path
+):
+    source, player, conversation = owned_records(reference)
+    directory = tmp_path / "public"
+    export_portfolio(source, directory, player, [conversation], 13)
+    app = create_portfolio_app(directory, ["https://portfolio.example"])
+    with TestClient(app, base_url="https://portfolio.example") as client:
+        for invalid in (
+            {"limit": 0},
+            {"limit": 9},
+            {"limit": 11},
+            {"limit": 21},
+            {"limit": 51},
+            {"limit": 1000},
+            {"limit": "twenty"},
+            {"limit": "20.5"},
+            {"queue_id": 1160},
+            {"queue_id": "ranked"},
+            {"queue_id": "1100.5"},
+            {"set_number": 0},
+            {"set_number": 101},
+        ):
+            response = client.get(
+                "/api/players/portfolio-player/dashboard",
+                params={"limit": 20, "queue_id": 1100, **invalid},
+            )
+            assert response.status_code == 422, (invalid, response.text)
+            assert response.json()["error"]["code"] == "invalid_filter"
+
+
 def test_modified_or_private_reference_artifact_is_rejected(reference, tmp_path):
     source, player, conversation = owned_records(reference)
     directory = tmp_path / "public"
