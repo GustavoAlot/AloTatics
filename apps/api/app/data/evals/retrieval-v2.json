@@ -1,0 +1,21 @@
+[
+  {"id":"final-board","query":"O que os dados finais mostram e quais decisões por rodada não consigo reconstruir?","category":"methodology","set_number":13,"patch":"14.24","expected":["review-final-board"]},
+  {"id":"sample","query":"Como interpretar taxas com poucas partidas e evitar conclusões fortes?","category":"methodology","set_number":13,"patch":"14.24","expected":["sample-confidence"]},
+  {"id":"periods","query":"Como comparar duas janelas consecutivas quando não tenho partidas no período anterior?","category":"methodology","set_number":13,"patch":"14.24","expected":["period-comparison"]},
+  {"id":"traits","query":"O agrupamento pela trait ativa representa um arquétipo completo?","category":"methodology","set_number":13,"patch":"14.24","expected":["dominant-trait"]},
+  {"id":"historical-patch","query":"Que unidades de custo 6 chegaram no patch 14.24 de Into the Arcane?","category":"patch","set_number":13,"patch":"14.24","expected":["patch-14-24"]},
+  {"id":"wrong-set","query":"Que unidades de custo 6 chegaram no patch 14.24?","category":"patch","set_number":14,"patch":"14.24","expected":[]},
+  {"id":"wrong-patch","query":"Quais mudanças de balanceamento aconteceram no patch 14.23?","category":"patch","set_number":13,"patch":"14.23","expected":[]},
+  {"id":"missing-patch","query":"Quais unidades novas chegaram no meu patch atual?","category":"patch","set_number":13,"patch":null,"expected":[]},
+  {"id":"item-priority","query":"Por que concentrar itens no carry principal e no tanque em vez de espalhar?","category":"strategy","set_number":19,"patch":null,"expected":["carry-frontline-item-priority"]},
+  {"id":"interest-tradeoff","query":"Como equilibrar juros e gasto de ouro para não perder vida demais?","category":"strategy","set_number":19,"patch":null,"expected":["economy-interest-tradeoffs"]},
+  {"id":"slow-roll","query":"Como funciona slow roll e quando gastar para estabilizar antes das três estrelas?","category":"strategy","set_number":19,"patch":null,"expected":["slow-roll-and-stabilization"]},
+  {"id":"fast-eight","query":"Como planejar Fast 8 sem chegar sem vida ou ouro para fazer a transição?","category":"strategy","set_number":19,"patch":null,"expected":["fast-eight-transition"]},
+  {"id":"utility","query":"Qual a diferença entre corta-cura, Fragmentação e Fatiamento?","category":"fundamentals","set_number":19,"patch":null,"expected":["utility-effects-coverage"]},
+  {"id":"renata-nasus","query":"Qual é o plano de Renata e Nasus no guia do Set 19?","category":"strategy","set_number":19,"patch":null,"expected":["set19-renata-nasus-guide"]},
+  {"id":"ionic-spark","query":"Qual o plano de Jinx e Shyvana em Ionic Spark no guia do Set 19?","category":"strategy","set_number":19,"patch":null,"expected":["set19-ionic-spark-guide"]},
+  {"id":"pbe-resources","query":"No relato do PBE, o que Hyperpop e os recursos extras mudam na economia?","category":"strategy","set_number":19,"patch":"PBE","expected":["set19-pbe-resource-examples"]},
+  {"id":"exclude-set19-other-set","query":"Qual é o plano de Renata e Nasus no guia do Set 19?","category":"strategy","set_number":18,"patch":null,"expected":[],"forbidden":["set19-renata-nasus-guide","set19-ionic-spark-guide","set19-pbe-resource-examples"]},
+  {"id":"resources-live-patch","query":"No relato do PBE, o que Hyperpop e os recursos extras mudam na economia?","category":"strategy","set_number":19,"patch":"19.1","expected":["set19-pbe-resource-examples"]},
+  {"id":"resources-unknown-patch","query":"No relato do PBE, o que Hyperpop e os recursos extras mudam na economia?","category":"strategy","set_number":19,"patch":null,"expected":["set19-pbe-resource-examples"]}
+]

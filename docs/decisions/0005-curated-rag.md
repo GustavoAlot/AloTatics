@@ -20,7 +20,13 @@ The coach can inspect player statistics but needs documented study guidance and 
 9. Indexing is explicit and incremental. Embed missing chunks, validate the complete batch, then save atomically. Cache query vectors for 24 hours, keyed by exact query/model/dimensions/task policy; store only the hash and vector, cap at 256 entries. Reindexing unchanged inputs and repeated cached queries make no provider request.
 10. Use a separate persisted embedding request budget (default 20 per rolling 24 hours), one embedding HTTP attempt, provider cooldown and one in-process knowledge lock. Every actual embedding batch/query reserves an attempt; failures count. Generation keeps its existing shared diagnostic/coach budget, including the owner's configured value. A coach retrieval can use an embedding request in addition to its model-generation steps. No billing or global services configured.
 
-## Verification and boundaries
+## Owner-supplied guide extension — 2026-12-04
+
+The owner requested curation of supplied Markdown guides without requiring video links. Fifteen condensed summaries (`provided_summary`) extend the original five documents, with timestamp attribution and internal URLs. New `fundamentals` and `strategy` categories support player questions. Unknown patches remain unknown. After owner clarification, the economic example also applies to live Set 19: a PBE mention is source context and does not create a patch constraint. Its exceptional numbers remain qualified; true patch-specific sources keep exact filtering. New passages keep their caveats within 900 characters. No raw transcripts, automatic ingestion, migration or provider change is introduced. See [curation inventory](../knowledge/curation.md).
+
+Coach prompt `2.1.1` distinguishes guide recommendations from personal facts, asks for concrete rationale/exceptions and avoids unsolicited personal exercises for conceptual questions. Omitted category searches all compatible categories. The real-vector regression advances to v2 with full membership/hash checks; v1 remains historical. Diagnostics/Insights do not retrieve guides in this extension. Live generation availability and semantic limitations are recorded in [verification](../verification/rag-curation.md).
+
+## Original Phase 4 verification and boundaries
 
 Actual Gemini embeddings indexed the corpus and passed eight scoped retrieval cases. A real demo coach turn called `search_knowledge`, then returned a source ID resolving to the authored final-board note; manual review found its guidance consistent with the passage. Repeated sends reused the same saved turn. No personal Riot history was sent by validation.
 

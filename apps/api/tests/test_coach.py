@@ -29,7 +29,7 @@ def final(reference: str = "tool.1", **updates: Any) -> types.Part:
             "answer": "Revise os resultados desta amostra, preservando seus filtros.",
             "evidence_status": "grounded",
             "evidence_ids": [reference],
-            "suggested_exercise": "Anote uma observação verificável após a partida.",
+            "exercise_id": None,
             "limitations": ["Quadros finais não mostram decisões por rodada."],
             **updates,
         },
@@ -42,6 +42,8 @@ class FakeCoach:
     def __init__(self, responses: list[list[types.Part]] | None = None):
         self.responses = responses or [[function("get_performance_summary")], [final()]]
         self.calls: list[tuple[list[types.Content], bool]] = []
+        self.schemas: list[list[dict[str, Any]]] = []
+        self.allowed_tools: list[list[str] | None] = []
         self.failure: Exception | None = None
         self.delay: float = 0
 
@@ -52,8 +54,11 @@ class FakeCoach:
         declarations: list[dict[str, Any]],
         *,
         final_only: bool,
+        allowed_tools: list[str] | None = None,
     ) -> CoachGeneration:
         self.calls.append(([content.model_copy(deep=True) for content in contents], final_only))
+        self.schemas.append(declarations)
+        self.allowed_tools.append(allowed_tools)
         if self.delay:
             await asyncio.sleep(self.delay)
         if self.failure:

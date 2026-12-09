@@ -30,8 +30,8 @@ async def main() -> int:
     args = parser.parse_args()
     suites = []
     for name, runner in [
-        ("coach-v1", coach_evaluate),
-        ("retrieval-v1", retrieval_evaluate),
+        ("coach-and-window-v1", coach_evaluate),
+        ("retrieval-resilience-v1", retrieval_evaluate),
         ("guardrails-v1", guards_evaluate),
     ]:
         result = await runner()

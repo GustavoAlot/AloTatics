@@ -12,11 +12,11 @@ class KnowledgeDocument(StrictModel):
     source_url: str
     attribution: str
     authorization: str
-    category: Literal["methodology", "patch"]
+    category: Literal["methodology", "fundamentals", "strategy", "patch"]
     language: Literal["pt-BR"] = "pt-BR"
     set_number: int | None = Field(default=None, ge=1)
     patch: str | None = None
-    source_kind: Literal["authored", "official_summary"]
+    source_kind: Literal["authored", "official_summary", "provided_summary"]
     reviewed_at: str
     body: str = Field(min_length=50, max_length=6000)
 
@@ -43,7 +43,7 @@ class KnowledgeSearch(StrictModel):
     set_number: int | None = Field(default=None, ge=1)
     patch: str | None = Field(default=None, max_length=100)
     top_k: int = Field(default=3, ge=1, le=5, strict=True)
-    category: Literal["methodology", "patch"] | None = None
+    category: Literal["methodology", "fundamentals", "strategy", "patch"] | None = None
 
 
 class KnowledgeHit(StrictModel):
@@ -55,8 +55,10 @@ class KnowledgeHit(StrictModel):
     set_number: int | None
     patch: str | None
     text: str
-    similarity: float
+    similarity: float | None
     content_hash: str
+    retrieval_method: Literal["semantic", "lexical"] = "semantic"
+    lexical_score: float | None = None
 
 
 class SearchResult(StrictModel):
@@ -65,6 +67,8 @@ class SearchResult(StrictModel):
     model: str | None
     dimensions: int
     query_cached: bool = False
+    method: Literal["semantic", "lexical", "hybrid", "none"] = "semantic"
+    fallback_reason: str | None = None
     limitation: str = (
         "Similaridade não comprova correção. A base é pequena e não cobre o meta atual."
     )

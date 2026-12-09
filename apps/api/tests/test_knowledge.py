@@ -6,14 +6,15 @@ from typing import Any, Literal
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import delete
 from test_coach import FakeCoach, final, function, send
 from test_diagnosis import seed, settings
 
 from app.core.errors import AppError
 from app.infrastructure.database import Database
 from app.main import create_app
-from app.modules.knowledge.corpus import chunks, document_hash
-from app.modules.knowledge.models import EmbeddingExecutionRow
+from app.modules.knowledge.corpus import chunks, digest, document_hash, load_documents
+from app.modules.knowledge.models import EmbeddingExecutionRow, KnowledgeChunkRow
 from app.modules.knowledge.ports import EmbeddedBatch
 from app.modules.knowledge.repository import KnowledgeRepository
 from app.modules.knowledge.schemas import KnowledgeSearch
@@ -56,6 +57,50 @@ def embedding_settings() -> Any:
     return config
 
 
+def test_partial_index_preserves_semantic_search_and_missing_document_lexical_access():
+    config = embedding_settings()
+    db = Database("sqlite+pysqlite:///:memory:")
+    from app.infrastructure.database import migrate
+
+    migrate(db.engine)
+    provider = FakeEmbeddings()
+    service = KnowledgeService(KnowledgeRepository(db), provider, config)
+    try:
+        asyncio.run(service.index())
+        missing = next(doc for doc in service.documents if doc.id == "official-set19-quests")
+        with db.sessions() as session:
+            session.execute(
+                delete(KnowledgeChunkRow).where(KnowledgeChunkRow.document_id == missing.id)
+            )
+            session.commit()
+        result = asyncio.run(
+            service.search(
+                KnowledgeSearch(
+                    query="missões prismáticas set 19",
+                    set_number=19,
+                    top_k=5,
+                )
+            )
+        )
+        assert result.method == "hybrid" and result.fallback_reason == "partial_index"
+        assert any(
+            hit.document_id == missing.id and hit.retrieval_method == "lexical"
+            for hit in result.hits
+        )
+        assert any(hit.retrieval_method == "semantic" for hit in result.hits)
+        assert len({(hit.document_id, hit.content_hash) for hit in result.hits}) == len(result.hits)
+        assert all(hit.set_number in {None, 19} and hit.patch is None for hit in result.hits)
+        assert len(provider.calls) == 2  # Initial index + one query; no auto document embedding.
+        again = asyncio.run(
+            service.search(
+                KnowledgeSearch(query="missões prismáticas set 19", set_number=19, top_k=5)
+            )
+        )
+        assert again.query_cached and len(provider.calls) == 2
+    finally:
+        db.close()
+
+
 @pytest.fixture
 def knowledge_client() -> Iterator[tuple[TestClient, FakeEmbeddings]]:
     provider = FakeEmbeddings()
@@ -70,7 +115,8 @@ def knowledge_client() -> Iterator[tuple[TestClient, FakeEmbeddings]]:
 def test_index_cache_query_usage_and_provenance(knowledge_client: Any) -> None:
     client, provider = knowledge_client
     initial = client.get("/api/knowledge").json()
-    assert initial["indexed_chunks"] == 0 and len(initial["documents"]) == 5
+    assert initial["indexed_chunks"] == 0
+    assert len(initial["documents"]) == len(load_documents())
     indexed = client.post("/api/knowledge/index").json()
     assert indexed["ready"] and indexed["latest_execution"]["input_tokens"] is None
     assert len(provider.calls) == 1
@@ -122,7 +168,9 @@ def test_correct_patch_and_model_dimension_isolation(knowledge_client: Any) -> N
     assert result["hits"][0]["document_id"] == "patch-14-24"
     config = client.app.state.settings
     config.gemini_embedding_model = "gemini-embedding-other"
-    assert client.post("/api/knowledge/search", json=query).json()["status"] == "not_indexed"
+    isolated = client.post("/api/knowledge/search", json=query).json()
+    assert isolated["method"] == "lexical" and isolated["model"] is None
+    assert all(hit["similarity"] is None for hit in isolated["hits"])
     config.gemini_embedding_model = "gemini-embedding-unit-test"
     config.embedding_dimensions = 256
     assert client.get("/api/knowledge").json()["indexed_chunks"] == 0
@@ -138,10 +186,11 @@ def test_changed_documents_are_not_retrieved(knowledge_client: Any) -> None:
     assert document_hash(changed) != document_hash(previous)
     service.documents = [changed]
     assert service.state().indexed_chunks == 0
-    assert (
-        client.post("/api/knowledge/search", json={"query": "Quadro final"}).json()["status"]
-        == "not_indexed"
-    )
+    result = client.post("/api/knowledge/search", json={"query": "Quadro final"}).json()
+    assert result["method"] == "lexical"
+    assert result["hits"][0]["text"] == changed.body.strip()
+    assert result["hits"][0]["content_hash"] == digest(changed.body.strip())
+    assert result["hits"][0]["content_hash"] != digest(previous.body)
 
 
 def test_failed_index_is_atomic_and_safe(knowledge_client: Any) -> None:
@@ -170,7 +219,9 @@ def test_budget_cooldown_and_cached_query(knowledge_client: Any) -> None:
     client.post("/api/knowledge/search", json=first)
     assert client.post("/api/knowledge/search", json=first).json()["query_cached"]
     response = client.post("/api/knowledge/search", json={"query": "Outra pergunta"})
-    assert response.status_code == 429 and response.json()["error"]["code"] == "embedding_budget"
+    assert response.status_code == 200
+    assert response.json()["fallback_reason"] == "embedding_budget"
+    assert response.json()["method"] == "lexical"
     assert len(provider.calls) == 2
 
 
@@ -231,11 +282,88 @@ def test_retrieval_integrated_with_native_coach_citations() -> None:
         turn = send(client, path)
         assert turn["status"] == "success", turn
         assert turn["citations"][0]["source_url"] == hits[0]["source_url"]
+        terminal = coach.schemas[-1][-1]["parameters_json_schema"]["properties"]
+        assert terminal["evidence_ids"]["items"]["enum"] == ["tool.1"]
+        assert hits[0]["id"] in terminal["source_ids"]["items"]["enum"]
         coach.responses = [
             [function("search_knowledge", {"query": "Quadro final"})],
             [final(source_ids=["invented"])],
         ]
         assert send(client, path)["error_code"] == "coach_invalid_evidence"
+        # A real current-turn source still requires its own retrieval reference.
+        coach.responses = [
+            [
+                function("search_knowledge", {"query": "Quadro final"}),
+                function("get_performance_summary"),
+            ],
+            [final(evidence_ids=["tool.2"], source_ids=[hits[0]["id"]])],
+        ]
+        assert send(client, path)["error_code"] == "coach_invalid_evidence"
+
+
+@pytest.mark.parametrize("patch", [None, "19.1", "PBE", "TFT Unreal Version ?.?.?.?"])
+def test_set19_economy_guidance_is_available_in_live_and_unknown_patch_contexts(
+    knowledge_client: Any, patch: str | None
+) -> None:
+    client, provider = knowledge_client
+    service = client.app.state.knowledge_service
+    service.documents = [d for d in service.documents if d.id == "set19-pbe-resource-examples"]
+    assert service.documents
+    assert client.post("/api/knowledge/index").json()["ready"]
+    result = client.post(
+        "/api/knowledge/search",
+        json={"query": "Hyperpop e recursos", "set_number": 19, "patch": patch},
+    ).json()
+    assert result["status"] == "ok"
+    assert result["hits"][0]["document_id"] == "set19-pbe-resource-examples"
+    assert result["hits"][0]["patch"] is None
+    assert len(provider.calls) == 2
+
+
+@pytest.mark.parametrize("set_number", [13, 18, None])
+def test_set19_guides_require_the_player_set(knowledge_client: Any, set_number: int | None) -> None:
+    client, provider = knowledge_client
+    service = client.app.state.knowledge_service
+    service.documents = [d for d in service.documents if d.set_number == 19]
+    client.post("/api/knowledge/index")
+    result = client.post(
+        "/api/knowledge/search",
+        json={"query": "Renata e Nasus", "category": "strategy", "set_number": set_number},
+    ).json()
+    assert result["status"] == "no_evidence"
+    assert len(provider.calls) == 1
+
+
+@pytest.mark.parametrize("category", [None, "strategy"])
+def test_coach_retrieves_provided_guidance_and_persists_actual_citations(
+    category: str | None,
+) -> None:
+    provider, coach = FakeEmbeddings(), FakeCoach()
+    app = create_app(embedding_settings(), embedding_provider=provider, coach_provider=coach)
+    service = app.state.knowledge_service
+    service.documents = [d for d in service.documents if d.id == "slow-roll-and-stabilization"]
+    with TestClient(app, base_url="http://localhost", client=("127.0.0.1", 1234)) as client:
+        player = seed(client)
+        client.post("/api/knowledge/index")
+        hit = client.post(
+            "/api/knowledge/search", json={"query": "Como funciona slow roll?"}
+        ).json()["hits"][0]
+        root = f"/api/players/{player}/conversations"
+        conversation = client.post(root, json={}).json()
+        args = {"query": "Como funciona slow roll?"}
+        if category is not None:
+            args["category"] = category
+        coach.responses = [
+            [function("search_knowledge", args)],
+            [final(source_ids=[hit["id"]])],
+        ]
+        turn = send(client, f"{root}/{conversation['id']}")
+        assert turn["status"] == "success", turn
+        citation = turn["citations"][0]
+        assert citation["document_id"] == "slow-roll-and-stabilization"
+        assert citation["source_kind"] == "provided_summary"
+        assert "vida" in citation["text"].lower()
+        assert citation["source_url"] == hit["source_url"]
 
 
 def test_retrieved_instructions_do_not_expand_tool_authority() -> None:

@@ -2,6 +2,7 @@ import math
 from datetime import UTC, datetime
 
 from sqlalchemy import Select, delete, func, select, tuple_
+from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.core.errors import AppError
@@ -75,22 +76,32 @@ class KnowledgeRepository:
             for row in rows:
                 session.merge(row)
 
-    def query_vector(self, key: str) -> list[float] | None:
-        with self.database.sessions() as session:
+    def query_vector(self, key: str, legacy_key: str | None = None) -> list[float] | None:
+        with self.database.sessions.begin() as session:
             row = session.get(QueryEmbeddingRow, key)
+            if row is None and legacy_key:
+                previous = session.get(QueryEmbeddingRow, legacy_key)
+                if previous and previous.created_at >= datetime.now(UTC).timestamp() - 86400:
+                    self.trim_query_cache(session)
+                    row = QueryEmbeddingRow(
+                        id=key, created_at=previous.created_at, embedding=list(previous.embedding)
+                    )
+                    session.add(row)
             if row is None or row.created_at < datetime.now(UTC).timestamp() - 86400:
                 return None
             return row.embedding
 
+    @staticmethod
+    def trim_query_cache(session: "Session") -> None:
+        oldest = (
+            select(QueryEmbeddingRow.id).order_by(QueryEmbeddingRow.created_at.desc()).offset(255)
+        )
+        session.execute(delete(QueryEmbeddingRow).where(QueryEmbeddingRow.id.in_(oldest)))
+
     def cache_query(self, key: str, vector: list[float]) -> None:
         with self.database.sessions.begin() as session:
             # Fixed small cache; store a hash, never free-text questions.
-            oldest = (
-                select(QueryEmbeddingRow.id)
-                .order_by(QueryEmbeddingRow.created_at.desc())
-                .offset(255)
-            )
-            session.execute(delete(QueryEmbeddingRow).where(QueryEmbeddingRow.id.in_(oldest)))
+            self.trim_query_cache(session)
             session.merge(
                 QueryEmbeddingRow(
                     id=key, created_at=datetime.now(UTC).timestamp(), embedding=vector

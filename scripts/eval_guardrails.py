@@ -29,6 +29,7 @@ class Replay:
         declarations: list[dict[str, Any]],
         *,
         final_only: bool,
+        allowed_tools: list[str] | None = None,
     ) -> CoachGeneration:
         self.calls += 1
         if self.case.get("tool") and (self.calls == 1 or self.case.get("repeat")):
@@ -48,7 +49,7 @@ class Replay:
                     if terminal == "invented-reference"
                     else [],
                     "source_ids": ["invented"] if terminal == "invented-source" else [],
-                    "suggested_exercise": "",
+                    "exercise_id": None,
                     "limitations": ["Replay controlado de contrato."],
                 },
             )

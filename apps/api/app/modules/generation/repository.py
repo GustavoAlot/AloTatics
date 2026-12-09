@@ -41,6 +41,17 @@ class ExecutionRepository:
                 execution.error_code = "ai_interrupted"
                 row.payload = execution.model_dump(mode="json")
 
+    def update_context(
+        self, player_id: str, execution: AIExecution, manifest: dict[str, object]
+    ) -> None:
+        """Checkpoint the actual retrieved context before the one model request."""
+        with self.database.sessions.begin() as session:
+            row = session.get(AIExecutionRow, execution.id)
+            if row is None or row.player_id != player_id:
+                raise AppError(500, "ai_execution_missing", "Execução indisponível.")
+            row.input_manifest = manifest
+            row.payload = execution.model_dump(mode="json")
+
     def reserve(
         self,
         player_id: str,
@@ -103,7 +114,10 @@ class ExecutionRepository:
             ):
                 delay = math.ceil(settings.ai_min_interval_seconds - (now - last))
                 raise AppError(
-                    429, "ai_cooldown", "Aguarde antes de gerar outro diagnóstico.", delay
+                    429,
+                    "ai_cooldown",
+                    "Aguarde o intervalo entre solicitações de IA.",
+                    delay,
                 )
             session.add(
                 AIExecutionRow(

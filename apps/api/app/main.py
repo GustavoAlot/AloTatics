@@ -20,6 +20,7 @@ from starlette.responses import Response
 from app import __version__
 from app.api.configuration import router as configuration_router
 from app.api.health import router as health_router
+from app.api.provider_check import router as provider_check_router
 from app.core.config import Settings
 from app.core.errors import AppError
 from app.core.observability import (
@@ -33,6 +34,7 @@ from app.core.requests import RequestSizeMiddleware
 from app.core.runtime import RuntimeLease
 from app.infrastructure.database import Database, migrate
 from app.infrastructure.gemini import GeminiProvider
+from app.modules.activity.provider_check import ProviderCheck
 from app.modules.activity.repository import LabRepository
 from app.modules.activity.router import router as lab_router
 from app.modules.analytics.router import router as analytics_router
@@ -44,13 +46,24 @@ from app.modules.demo.service import assert_public_database
 from app.modules.diagnostics.repository import AnalysisRepository
 from app.modules.diagnostics.router import router as diagnosis_router
 from app.modules.diagnostics.service import DiagnosisService
-from app.modules.generation.ports import CoachGenerationProvider, StructuredGenerationProvider
+from app.modules.generation.ports import (
+    CoachGenerationProvider,
+    ConnectivityProvider,
+    StructuredGenerationProvider,
+)
 from app.modules.generation.repository import ExecutionRepository
 from app.modules.knowledge.ports import EmbeddingProvider
 from app.modules.knowledge.providers.gemini import GeminiEmbeddingProvider
 from app.modules.knowledge.repository import KnowledgeRepository
 from app.modules.knowledge.router import router as knowledge_router
 from app.modules.knowledge.service import KnowledgeService
+from app.modules.meta.ports import MetaDataProvider
+from app.modules.meta.providers.riot import RiotMetaProvider
+from app.modules.meta.repository import MetaRepository
+from app.modules.meta.router import router as meta_router
+from app.modules.meta.service import MetaService
+from app.modules.players.observations import ObservationRepository
+from app.modules.players.pacing import RiotPacing
 from app.modules.players.providers.demo import DemoMatchProvider
 from app.modules.players.providers.riot import RiotClient, RiotMatchProvider
 from app.modules.players.repository import MatchRepository
@@ -77,14 +90,28 @@ def create_app(
     ai_provider: StructuredGenerationProvider | None = None,
     coach_provider: CoachGenerationProvider | None = None,
     embedding_provider: EmbeddingProvider | None = None,
+    connectivity_provider: ConnectivityProvider | None = None,
+    meta_provider: MetaDataProvider | None = None,
 ) -> FastAPI:
     config = settings if settings is not None else Settings()
     database = Database(config.resolved_database_url)
     repository = MatchRepository(database)
     demo_provider = DemoMatchProvider()
-    riot_client = RiotClient(config, transport=riot_transport)
+    riot_client = RiotClient(config, transport=riot_transport, pacing=RiotPacing(database))
+    meta = MetaService(
+        MetaRepository(database),
+        meta_provider if meta_provider is not None else RiotMetaProvider(riot_client),
+        config,
+    )
     generation_provider = ai_provider if ai_provider is not None else GeminiProvider(config)
     coaching_provider = coach_provider if coach_provider is not None else GeminiProvider(config)
+    probe_provider: ConnectivityProvider
+    if connectivity_provider is not None:
+        probe_provider = connectivity_provider
+    elif isinstance(generation_provider, GeminiProvider):
+        probe_provider = generation_provider
+    else:
+        probe_provider = GeminiProvider(config)
     inference_lock = asyncio.Lock()
     analyses = AnalysisRepository(database)
     executions = ExecutionRepository(database)
@@ -102,14 +129,26 @@ def create_app(
             cleanup.callback(release_logging, log_handler)
             cleanup.callback(database.close)
             cleanup.push_async_callback(run_in_threadpool, lease.close)
-            for provider in (riot_client, generation_provider, coaching_provider, embedding_client):
+            providers = (
+                riot_client,
+                generation_provider,
+                coaching_provider,
+                embedding_client,
+                probe_provider,
+            )
+            for provider in {id(item): item for item in providers}.values():
                 cleanup.push_async_callback(provider.close)
+            cleanup.push_async_callback(meta.close)
             await run_in_threadpool(lease.acquire)
             if config.app_env != "production":
                 await run_in_threadpool(migrate, database.engine)
+                await run_in_threadpool(ObservationRepository(database).prune)
                 await run_in_threadpool(executions.recover_interrupted)
                 await run_in_threadpool(knowledge.repository.recover_interrupted)
                 await run_in_threadpool(conversations.recover_interrupted)
+                if config.meta_execution_mode == "embedded":
+                    await run_in_threadpool(meta.repository.recover)
+                await run_in_threadpool(meta.repository.prune)
             else:
                 await run_in_threadpool(
                     assert_public_database, database, frozenset(p.id for p in demo_provider.players)
@@ -127,6 +166,7 @@ def create_app(
     application.state.repository = repository
     application.state.demo_provider = demo_provider
     application.state.riot_client = riot_client
+    application.state.meta_service = meta
     application.state.diagnosis_service = DiagnosisService(
         repository,
         analyses,
@@ -134,15 +174,34 @@ def create_app(
         generation_provider,
         config,
         inference_lock,
+        knowledge,
+        meta,
     )
     application.state.coach_service = CoachService(
-        repository, conversations, executions, coaching_provider, config, inference_lock, knowledge
+        repository,
+        conversations,
+        executions,
+        coaching_provider,
+        config,
+        inference_lock,
+        knowledge,
+        meta,
     )
     application.state.knowledge_service = knowledge
     application.state.lab_repository = LabRepository(database)
+    application.state.provider_check = ProviderCheck(
+        repository,
+        executions,
+        probe_provider,
+        config,
+        inference_lock,
+        demo_provider.players[0].id,
+        application.state.diagnosis_service,
+    )
     application.state.sync_service = SyncService(
         repository, {"demo": demo_provider, "riot": RiotMatchProvider(riot_client)}, config
     )
+    application.include_router(meta_router)
 
     @application.middleware("http")
     async def request_context(request: Request, call_next: RequestResponseEndpoint) -> Response:
@@ -205,6 +264,7 @@ def create_app(
         return error_response(request, 422, "validation_error", "Verifique os dados enviados.")
 
     application.include_router(health_router)
+    application.include_router(provider_check_router)
     application.include_router(configuration_router)
     application.include_router(analytics_router)
     application.include_router(players_router)

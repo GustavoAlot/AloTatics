@@ -30,6 +30,7 @@ class ReplayProvider:
         declarations: list[dict[str, Any]],
         *,
         final_only: bool,
+        allowed_tools: list[str] | None = None,
     ) -> CoachGeneration:
         self.calls += 1
         if self.calls == 1 or self.case.get("repeat"):
@@ -48,7 +49,14 @@ class ReplayProvider:
                         "evidence_ids": self.case.get(
                             "references", ["tool.1"] if grounded else []
                         ),
-                        "suggested_exercise": "",
+                        "exercise_id": None,
+                        "match_observations": [
+                            {
+                                "recent_index": i,
+                                "observation": "Observação controlada de avaliação.",
+                            }
+                            for i in range(1, self.case.get("review_count", 0) + 1)
+                        ],
                         "limitations": [
                             "Replay não mede a qualidade de um modelo real."
                         ],
@@ -68,6 +76,9 @@ async def evaluate() -> dict[str, object]:
         Path(__file__).resolve().parents[1] / "apps/api/app/data/evals/coach-v1.json"
     )
     cases = json.loads(dataset.read_text(encoding="utf-8"))
+    cases += json.loads(
+        (dataset.parent / "coach-window-v1.json").read_text(encoding="utf-8")
+    )
     provider = ReplayProvider()
     application = create_app(
         Settings(
@@ -118,6 +129,16 @@ async def evaluate() -> dict[str, object]:
                     turn.answer is not None
                     and turn.answer.evidence_status == case["answer_status"]
                 )
+            if "expected_window_count" in case:
+                window = turn.answer.match_window if turn.answer else None
+                checks.append(
+                    window is not None
+                    and window.analyzed_count == case["expected_window_count"]
+                )
+                checks.append(
+                    window is not None
+                    and window.requested_count == case["expected_requested_count"]
+                )
             data = (
                 turn.tool_executions[0].result.get("data", {})
                 if turn.tool_executions
@@ -143,7 +164,7 @@ async def evaluate() -> dict[str, object]:
             )
     return {
         "mode": "offline_native_call_replay",
-        "dataset": "coach-v1",
+        "dataset": ["coach-v1", "coach-window-v1"],
         "passed": sum(r["passed"] for r in results),
         "total": len(results),
         "results": results,

@@ -41,10 +41,24 @@ class RecordedEmbeddings:
 
 async def evaluate() -> dict[str, object]:
     fixture = json.loads(
-        (DATA / "retrieval-vectors-v1.json").read_text(encoding="utf-8")
+        (DATA / "retrieval-vectors-v2.json").read_text(encoding="utf-8")
     )
     documents = load_documents()
+    extension = json.loads(
+        (DATA / "retrieval-resilience-v1.json").read_text(encoding="utf-8")
+    )
+    recorded_ids = {row["document_id"] for row in fixture["documents"]}
     assert fixture["chunk_version"] == CHUNK_VERSION
+    assert {d.id for d in documents} == recorded_ids | set(
+        extension["reviewed_documents"]
+    ), (
+        "Corpus membership changed; review vector coverage or the explicit lexical extension."
+    )
+    for document_id, expected_hash in extension["reviewed_documents"].items():
+        assert (
+            document_hash(next(d for d in documents if d.id == document_id))
+            == expected_hash
+        )
     for recorded in fixture["documents"]:
         current = next(d for d in documents if d.id == recorded["document_id"])
         assert document_hash(current) == recorded["document_hash"], (
@@ -65,11 +79,21 @@ async def evaluate() -> dict[str, object]:
         service = KnowledgeService(
             KnowledgeRepository(db), RecordedEmbeddings(fixture), config
         )
+        # Preserve the actual recorded semantic baseline. The new reviewed note
+        # is evaluated separately with current lexical retrieval, never fake vectors.
+        service.documents = [
+            document for document in documents if document.id in recorded_ids
+        ]
         await service.index()
         results = []
-        for case in json.loads(
-            (DATA / "retrieval-v1.json").read_text(encoding="utf-8")
-        ):
+        semantic_cases = (
+            json.loads((DATA / "retrieval-v2.json").read_text(encoding="utf-8"))
+            + extension["semantic_cases"]
+        )
+        for case in semantic_cases + extension["lexical_cases"]:
+            if case in extension["lexical_cases"]:
+                service.documents = documents
+                service.settings.enable_knowledge_embeddings = False
             query = KnowledgeSearch.model_validate(
                 {key: case[key] for key in ("query", "category", "set_number", "patch")}
             )
@@ -78,18 +102,40 @@ async def evaluate() -> dict[str, object]:
             passed = (
                 any(doc in found for doc in case["expected"])
                 if case["expected"]
-                else not found
+                else (bool(case.get("forbidden")) or not found)
             )
-            results.append({"id": case["id"], "passed": passed, "documents": found})
+            passed = passed and not any(
+                doc in found for doc in case.get("forbidden", [])
+            )
+            passed = passed and (
+                "method" not in case or result.method == case["method"]
+            )
+            passed = passed and (
+                "query_cached" not in case
+                or result.query_cached == case["query_cached"]
+            )
+            results.append(
+                {
+                    "id": case["id"],
+                    "passed": passed,
+                    "documents": found,
+                    "method": result.method,
+                }
+            )
         return {
-            "mode": "offline_recorded_gemini_vectors",
+            "mode": "offline_recorded_semantic_baseline_and_current_lexical",
+            "semantic_documents": len(recorded_ids),
+            "current_documents": len(documents),
+            "pending_semantic_documents": sorted(
+                {d.id for d in documents} - recorded_ids
+            ),
             "model": fixture["model"],
             "dimensions": fixture["dimensions"],
             "top_k": 3,
             "passed": sum(result["passed"] for result in results),
             "total": len(results),
             "results": results,
-            "limitations": "Five positive retrieval cases and three scope exclusions on a five-document corpus; not a broad retrieval or answer-quality benchmark.",
+            "limitations": "Recorded real-vector semantic baseline plus explicit current-corpus lexical cases. Unembedded notes are not claimed as semantic coverage. Does not measure generated answer quality.",
         }
     finally:
         db.close()

@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
+from app.modules.knowledge.schemas import KnowledgeSearch, SearchResult
+
 
 @dataclass(frozen=True)
 class EmbeddedBatch:
@@ -13,3 +15,8 @@ class EmbeddingProvider(Protocol):
         self, texts: list[str], task: Literal["RETRIEVAL_DOCUMENT", "RETRIEVAL_QUERY"]
     ) -> EmbeddedBatch: ...
     async def close(self) -> None: ...
+
+
+class KnowledgeRetriever(Protocol):
+    def signature(self) -> str: ...
+    async def search(self, query: KnowledgeSearch) -> SearchResult: ...

@@ -1,13 +1,13 @@
 """Private lineage verification; no provider calls, identity output or model reasoning."""
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import select
 
 from app.core.provenance import content_hash, source_digest
 from app.infrastructure.database import Database
 from app.modules.analytics.service import calculate_metrics
 from app.modules.diagnostics.models import AnalysisRow
-from app.modules.diagnostics.schemas import DiagnosisReport
+from app.modules.diagnostics.schemas import DiagnosisReport, DiagnosisRetrieval
 from app.modules.generation.models import AIExecutionRow
 from app.modules.players.models import MatchRow
 from app.modules.players.schemas import Match
@@ -21,7 +21,7 @@ class SnapshotReference(BaseModel):
 
 class InputManifest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    version: int = Field(ge=1, le=1)
+    version: int = Field(ge=1, le=2)
     interpretation_version: str
     source_digest: str = Field(pattern=r"^[a-f0-9]{64}$")
     context_hash: str = Field(pattern=r"^[a-f0-9]{64}$")
@@ -29,6 +29,13 @@ class InputManifest(BaseModel):
     schema_hash: str = Field(pattern=r"^[a-f0-9]{64}$")
     recent: list[SnapshotReference] = Field(max_length=50)
     previous: list[SnapshotReference] = Field(max_length=50)
+    retrieval: DiagnosisRetrieval | None = None
+
+    @model_validator(mode="after")
+    def check_retrieval_version(self) -> "InputManifest":
+        if self.version == 2 and self.retrieval is None:
+            raise ValueError("Manifest v2 requires the actual retrieval record")
+        return self
 
 
 def verify_execution(database: Database, execution_id: str) -> dict[str, object]:

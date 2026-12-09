@@ -146,7 +146,7 @@ print("PASS saved conversation list/detail (no model request made)")
 
 with urlopen(f"{args.api_url}/api/knowledge", timeout=10) as response:
     knowledge = json.load(response)
-assert len(knowledge["documents"]) == 5
+assert len(knowledge["documents"]) == 21
 assert "indexed_chunks" in knowledge
 print("PASS curated knowledge catalog/index status (no embedding request made)")
 

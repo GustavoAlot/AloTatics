@@ -1,0 +1,104 @@
+{
+  "reviewed_documents": {
+    "official-set19-quests": "7d612f6a75d4bc32dcac30ae8b4b7054f2b8f58f03cbd46393fc3ae9c3eb4198",
+    "reroll-cost-stars-levels": "5ab28d89b8771328af5737437a926bf1f1204bd1b4d6ea63ec6a70d85ba86015",
+    "official-slow-roll-principles": "b1d57c3c36bdfea22fefe2b31e25fcee019577df36e81d2a7296eb3b043e5bdf"
+  },
+  "semantic_cases": [
+    {
+      "id": "canonical-query-cache",
+      "query": " COMO  FUNCIONA SLOW ROLL E QUANDO GASTAR PARA ESTABILIZAR ANTES DAS TRÊS ESTRELAS? ",
+      "category": "strategy",
+      "set_number": 19,
+      "patch": null,
+      "expected": [
+        "slow-roll-and-stabilization"
+      ],
+      "method": "semantic",
+      "query_cached": true
+    }
+  ],
+  "lexical_cases": [
+    {
+      "id": "local-slow-row-cost-levels",
+      "query": "slow row custo 1 nível 5 três estrelas",
+      "category": "strategy",
+      "set_number": 19,
+      "patch": null,
+      "method": "lexical",
+      "expected": ["reroll-cost-stars-levels"]
+    },
+    {
+      "id": "local-mixed-cost-carries-tanks",
+      "query": "slow roll carregadores tanques custos 2 e 3",
+      "category": "strategy",
+      "set_number": 19,
+      "patch": null,
+      "method": "lexical",
+      "expected": ["reroll-cost-stars-levels"]
+    },
+    {
+      "id": "local-official-slow-roll-principle",
+      "query": "slow roll Riot contexto histórico",
+      "category": "strategy",
+      "set_number": 19,
+      "patch": null,
+      "method": "lexical",
+      "expected": ["official-slow-roll-principles"]
+    },
+    {
+      "category": "fundamentals",
+      "set_number": 19,
+      "patch": null,
+      "method": "lexical",
+      "id": "local-official-quests",
+      "query": "campeões desbloqueáveis missões prismáticas",
+      "expected": [
+        "official-set19-quests"
+      ]
+    },
+    {
+      "category": "fundamentals",
+      "set_number": 13,
+      "patch": null,
+      "method": "lexical",
+      "id": "local-wrong-set",
+      "query": "campeões desbloqueáveis missões prismáticas",
+      "expected": [],
+      "forbidden": [
+        "official-set19-quests"
+      ]
+    },
+    {
+      "category": "fundamentals",
+      "set_number": 19,
+      "patch": null,
+      "method": "lexical",
+      "id": "local-damage-roles",
+      "query": "AD AP função itens",
+      "expected": [
+        "damage-and-item-roles"
+      ]
+    },
+    {
+      "category": "fundamentals",
+      "set_number": 19,
+      "patch": null,
+      "method": "lexical",
+      "id": "local-irrelevant",
+      "query": "geologia vulcânica extraterrestre",
+      "expected": []
+    },
+    {
+      "category": "strategy",
+      "set_number": 19,
+      "patch": null,
+      "method": "lexical",
+      "id": "local-slow-roll",
+      "query": "slow roll juros estabilização",
+      "expected": [
+        "slow-roll-and-stabilization"
+      ]
+    }
+  ]
+}

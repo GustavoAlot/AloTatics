@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = ROOT / "apps/api/app/data/evals/retrieval-v1.json"
+DATASET = ROOT / "apps/api/app/data/evals/retrieval-v2.json"
 
 
 def main() -> int:
@@ -53,8 +53,9 @@ def main() -> int:
         passed = (
             any(doc in found for doc in case["expected"])
             if case["expected"]
-            else not found
+            else (bool(case.get("forbidden")) or not found)
         )
+        passed = passed and not any(doc in found for doc in case.get("forbidden", []))
         results.append(
             {
                 "id": case["id"],
@@ -85,16 +86,20 @@ def main() -> int:
 
 
 def capture_fixture(state: dict[str, object]) -> None:
+    if not state["ready"]:
+        raise ValueError(
+            "Do not replace the real-vector fixture with an incomplete semantic index"
+        )
     from datetime import UTC, datetime
 
     from app.core.config import Settings
     from app.infrastructure.database import Database
     from app.modules.knowledge.corpus import (
         CHUNK_VERSION,
-        digest,
         document_hash,
         load_documents,
     )
+    from app.modules.knowledge.queries import legacy_query_cache_key, query_cache_key
     from app.modules.knowledge.repository import KnowledgeRepository
 
     settings = Settings()
@@ -120,17 +125,24 @@ def capture_fixture(state: dict[str, object]) -> None:
             )
         queries = []
         for case in json.loads(DATASET.read_text(encoding="utf-8")):
-            key = digest(
-                f"retrieval-query-v1:{settings.gemini_embedding_model}:{settings.embedding_dimensions}:{case['query']}"
+            key = query_cache_key(
+                case["query"],
+                settings.gemini_embedding_model,
+                settings.embedding_dimensions,
             )
-            vector = repo.query_vector(key)
+            previous_key = legacy_query_cache_key(
+                case["query"],
+                settings.gemini_embedding_model,
+                settings.embedding_dimensions,
+            )
+            vector = repo.query_vector(key, previous_key)
             if case["expected"] and vector is None:
                 raise ValueError("Missing recorded public query embedding")
             queries.append(
                 {"case_id": case["id"], "query": case["query"], "vector": vector}
             )
         fixture = {
-            "provenance": "Explicit Gemini embedContent capture of owned/public corpus and fixed queries; no player data.",
+            "provenance": "Explicit Gemini embedContent capture of original editorial notes/summaries and fixed synthetic queries after owner-requested transcript curation; no raw transcripts or player data.",
             "captured_at": datetime.now(UTC).isoformat(),
             "model": settings.gemini_embedding_model,
             "dimensions": settings.embedding_dimensions,
@@ -138,7 +150,7 @@ def capture_fixture(state: dict[str, object]) -> None:
             "documents": recorded,
             "queries": queries,
         }
-        target = ROOT / "apps/api/app/data/evals/retrieval-vectors-v1.json"
+        target = ROOT / "apps/api/app/data/evals/retrieval-vectors-v2.json"
         target.write_text(
             json.dumps(fixture, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8",

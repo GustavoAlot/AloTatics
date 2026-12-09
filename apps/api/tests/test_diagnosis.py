@@ -42,15 +42,7 @@ def valid_payload() -> dict[str, Any]:
                 "evidence_ids": ["sample"],
             }
         ],
-        "training_plan": [
-            {
-                "focus": "Revisão pós-partida",
-                "exercise": "Anote o que lembra da partida e separe fatos de hipóteses.",
-                "success_criterion": "Registrar uma observação verificável e um dado ausente.",
-                "duration_minutes": 15,
-                "evidence_ids": ["sample"],
-            }
-        ],
+        "training_plan": [{"exercise_id": "inspect_final_board"}],
         "limitations": ["O histórico final não reconstrói decisões por rodada."],
     }
 
@@ -159,8 +151,11 @@ def test_model_context_excludes_identity_and_real_match_identifiers(
         "played_at",
     ]:
         assert private not in context
-    evidence = json.loads(context)["evidence"]
-    assert len([e for e in evidence if e["id"].startswith("recent.")]) == 3
+    payload = json.loads(context)
+    evidence = payload["evidence"]
+    retained = len([e for e in evidence if e["id"].startswith("recent.")])
+    assert 1 <= retained <= 3
+    assert retained + payload.get("omitted_recent_boards", 0) == 3
     assert (
         next(e for e in evidence if e["id"] == "metric.top_four_rate")["data"]["value"] is not None
     )
@@ -315,11 +310,11 @@ def test_unknown_evidence_and_external_urls_are_rejected() -> None:
     payload = valid_payload()
     payload["strengths"][0]["evidence_ids"] = ["invented.round_economy"]
     with pytest.raises(AppError, match="ai_invalid_evidence"):
-        validate_diagnosis(json.dumps(payload), context.evidence)
+        validate_diagnosis(json.dumps(payload), context.evidence, context.exercises)
     payload = valid_payload()
     payload["summary"] = "Confira https://invented.example"
     with pytest.raises(AppError, match="ai_invalid_evidence"):
-        validate_diagnosis(json.dumps(payload), context.evidence)
+        validate_diagnosis(json.dumps(payload), context.evidence, context.exercises)
 
 
 def test_confidence_is_capped_by_referenced_sample_size() -> None:
@@ -332,7 +327,9 @@ def test_confidence_is_capped_by_referenced_sample_size() -> None:
     payload = valid_payload()
     payload["strengths"][0].update({"evidence_ids": ["recent.0"], "confidence": "strong"})
     assert (
-        validate_diagnosis(json.dumps(payload), context.evidence).strengths[0].confidence
+        validate_diagnosis(json.dumps(payload), context.evidence, context.exercises)
+        .strengths[0]
+        .confidence
         == "limited"
     )
 

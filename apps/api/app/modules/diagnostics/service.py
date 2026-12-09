@@ -8,11 +8,12 @@ from starlette.concurrency import run_in_threadpool
 from app.core.config import Settings
 from app.core.errors import AppError
 from app.modules.analytics.service import build_dashboard, select_match_scope
-from app.modules.diagnostics.context import DiagnosisContext, build_context
+from app.modules.diagnostics.context import DiagnosisContext, build_context, with_retrieval
 from app.modules.diagnostics.prompt import PROMPT_ID, PROMPT_VERSION, SYSTEM_INSTRUCTION
 from app.modules.diagnostics.repository import AnalysisRepository
+from app.modules.diagnostics.retrieval import POLICY_VERSION, retrieve_study
 from app.modules.diagnostics.schemas import (
-    Diagnosis,
+    DiagnosisDraft,
     DiagnosisQuery,
     DiagnosisReport,
     DiagnosisState,
@@ -22,6 +23,9 @@ from app.modules.generation.capability import ai_capability
 from app.modules.generation.ports import StructuredGenerationProvider
 from app.modules.generation.repository import ExecutionRepository
 from app.modules.generation.schemas import AIExecution, TokenUsage
+from app.modules.knowledge.ports import KnowledgeRetriever
+from app.modules.meta.schemas import MetaQuery
+from app.modules.meta.service import MetaService
 from app.modules.players.repository import MatchRepository
 
 
@@ -34,6 +38,8 @@ class DiagnosisService:
         provider: StructuredGenerationProvider,
         settings: Settings,
         lock: asyncio.Lock | None = None,
+        knowledge: KnowledgeRetriever | None = None,
+        meta: MetaService | None = None,
     ):
         self.matches = matches
         self.analyses = analyses
@@ -41,6 +47,8 @@ class DiagnosisService:
         self.provider = provider
         self.settings = settings
         self.lock = lock if lock is not None else asyncio.Lock()
+        self.knowledge = knowledge
+        self.meta = meta
 
     def context(self, player_id: str, query: DiagnosisQuery) -> DiagnosisContext:
         player, matches, synced_at, _ = self.matches.load(player_id)
@@ -48,7 +56,15 @@ class DiagnosisService:
             player, matches, synced_at, query.limit, query.patch, query.set_number, query.queue_id
         )
         scope, _, _ = select_match_scope(matches, query.patch, query.set_number, query.queue_id)
-        return build_context(dashboard, query, self.settings, scope)
+        signature = (
+            f"{POLICY_VERSION}:{self.knowledge.signature() if self.knowledge else 'unavailable'}"
+        )
+        reference = (
+            self.meta.tool_report(dashboard.matches[0].set_number, query.patch, MetaQuery(top_k=3))
+            if self.meta is not None and player.source == "riot" and dashboard.matches
+            else None
+        )
+        return build_context(dashboard, query, self.settings, scope, signature, reference)
 
     def state(self, player_id: str, query: DiagnosisQuery) -> DiagnosisState:
         try:
@@ -160,9 +176,22 @@ class DiagnosisService:
                 raise
             started = perf_counter()
             try:
+                retrieval = await retrieve_study(self.knowledge, context, self.settings)
+                context = with_retrieval(context, retrieval, self.settings)
+                execution.context_chars = len(context.payload)
+                checkpoint = asyncio.create_task(
+                    run_in_threadpool(
+                        self.executions.update_context, player_id, execution, context.manifest
+                    )
+                )
+                try:
+                    await asyncio.shield(checkpoint)
+                except asyncio.CancelledError:
+                    await checkpoint
+                    raise
                 async with asyncio.timeout(self.settings.ai_timeout_seconds):
                     result = await self.provider.generate(
-                        SYSTEM_INSTRUCTION, context.payload, Diagnosis.model_json_schema()
+                        SYSTEM_INSTRUCTION, context.payload, DiagnosisDraft.model_json_schema()
                     )
                 execution.usage = result.usage
                 execution.actual_model = result.actual_model
@@ -181,7 +210,16 @@ class DiagnosisService:
                     raise AppError(
                         502, "ai_output_blocked", "O modelo não retornou um diagnóstico utilizável."
                     )
-                diagnosis = validate_diagnosis(result.text, context.evidence)
+                diagnosis = validate_diagnosis(
+                    result.text,
+                    context.evidence,
+                    context.exercises,
+                    [
+                        hit
+                        for hit in retrieval.result.hits
+                        if hit.id in retrieval.included_source_ids
+                    ],
+                )
             except asyncio.CancelledError:
                 interrupted = AppError(503, "ai_interrupted", "A análise foi interrompida.")
                 await asyncio.shield(
@@ -221,6 +259,11 @@ class DiagnosisService:
                 evidence=context.evidence,
                 execution=execution,
                 limitations=context.limitations,
+                retrieval=context.retrieval,
+                meta_reference=context.meta_reference,
+                citations=[
+                    hit for hit in retrieval.result.hits if hit.id in diagnosis.cited_source_ids()
+                ],
             )
             publication = asyncio.create_task(
                 run_in_threadpool(self.analyses.save, report, context.fingerprint)

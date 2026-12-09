@@ -1,4 +1,5 @@
 from datetime import UTC, datetime, timedelta
+from hashlib import sha256
 from pathlib import Path
 from uuid import uuid4
 
@@ -17,6 +18,7 @@ from app.modules.activity.repository import budget
 from app.modules.activity.schemas import EvaluationRun, EvaluationSuite
 from app.modules.demo.service import assert_public_database
 from app.modules.generation.models import AIExecutionRow
+from app.modules.generation.schemas import AIExecution, TokenUsage
 from app.modules.players.models import PlayerRow
 
 
@@ -95,6 +97,73 @@ def test_moving_budget_release_time_and_expired_reservations() -> None:
     assert result.reserved == 3 and result.remaining == 0
     assert result.next_available_at is not None
     assert abs((result.next_available_at - (now + timedelta(hours=2))).total_seconds()) < 2
+
+
+def test_larger_local_quotas_preserve_prior_reservations_and_enforce_both_caps() -> None:
+    config = settings(ai_max_calls_per_24h=1000, ai_session_max_calls_per_24h=500)
+    provider = FakeCoach()
+    app = create_app(config, coach_provider=provider)
+    browser_session = str(uuid4())
+    headers = {"X-Session-ID": browser_session}
+    digest = sha256(f"alotactics-session:{browser_session}".encode()).hexdigest()
+    with TestClient(app, base_url="http://localhost", client=("127.0.0.1", 123)) as client:
+        player = seed(client)
+
+        def reserve_owned_fixtures(count: int, session_hash: str) -> None:
+            now = datetime.now(UTC)
+            rows = []
+            for _ in range(count):
+                execution = AIExecution(
+                    id=str(uuid4()),
+                    requested_model="owned-test-model",
+                    actual_model=None,
+                    prompt_id="owned-quota-fixture",
+                    prompt_version="fixture",
+                    status="failed",
+                    error_code="owned-test-failure",
+                    created_at=now,
+                    latency_ms=0,
+                    context_chars=0,
+                    usage=TokenUsage(),
+                    finish_reason=None,
+                )
+                rows.append(
+                    AIExecutionRow(
+                        id=execution.id,
+                        player_id=player,
+                        created_at=now.timestamp(),
+                        blocked_until=0,
+                        session_hash=session_hash,
+                        payload=execution.model_dump(mode="json"),
+                    )
+                )
+            with app.state.database.sessions.begin() as session:
+                session.add_all(rows)
+
+        reserve_owned_fixtures(100, digest)
+        conversation = client.post(f"/api/players/{player}/conversations", json={}).json()
+        path = f"/api/players/{player}/conversations/{conversation['id']}/messages"
+
+        def question():
+            return client.post(
+                path,
+                json={
+                    "request_id": str(uuid4()),
+                    "message": "Revisar amostra",
+                },
+                headers=headers,
+            ).json()
+
+        assert question()["status"] == "success"
+        usage = client.get("/api/lab", headers=headers).json()
+        assert usage["session_budget"]["reserved"] == 102
+        assert usage["session_budget"]["remaining"] == 398
+        assert usage["generation_budget"]["remaining"] == 898
+        reserve_owned_fixtures(398, digest)
+        assert question()["error_code"] == "ai_session_budget"
+        reserve_owned_fixtures(500, "owned-other-session")
+        assert question()["error_code"] == "ai_budget_exhausted"
+        assert len(provider.calls) == 2
 
 
 def test_request_body_limit_cors_and_chunked_body() -> None:
