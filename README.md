@@ -14,6 +14,8 @@ The interface is in Brazilian Portuguese. Code and primary technical documentati
 
 ## Purpose and scope
 
+I created AloTactics out of a passion for TFT and statistics, and a desire to connect both with my software and AI engineering studies. The motivation is to turn questions about compositions, items and player performance into an opportunity to learn how data pipelines, statistical analysis and language models work together in a usable application.
+
 The project explores how to build an inspectable AI application around actual data: obtain and normalize observations, calculate statistics in code, retrieve relevant knowledge, constrain model access and retain execution records. It also provides concrete architecture and implementation examples for engineering interviews.
 
 It is an independent portfolio demonstration, not an official Riot product, a replacement for large statistical platforms or a validated competitive coaching service. It does not automate gameplay, modify the client or provide dynamic in-game recommendations.
@@ -38,6 +40,18 @@ The portfolio snapshot prepared on **December 9, 2026** contains:
 - The last valid Insight, originally generated on **December 5, 2026**, for **30 matches**. It was not regenerated for publication.
 
 The attempted collection and diagnostic refresh for this release did not succeed. Existing valid data and the report were retained without changing their dates. Recorded conversations can refer to a different historical reference than the published statistical snapshot. See the [export and verification record](docs/verification/portfolio-preview-20261209.md).
+
+### Riot API access and larger datasets
+
+Development used Riot development/personal access, without a production key approved for public live integration. Request limits, key validity and permitted use constrain collection; development keys expire every 24 hours. The saved sample also reflects the eligible seeds, history window, pagination and application budgets. These factors explain the bounded dataset rather than coverage of the entire server. See [Riot's key and rate-limit documentation](https://developer.riotgames.com/docs/portal).
+
+The pipeline already supports additional compatible matches through paginated collection, deduplication, durable jobs, a separate worker and materialized statistics. Broader approved access could expand that sample after capacity configuration and validation. This is preparation for growth, **not a claim that ingestion of every server match is production-ready**: sampling, throughput, storage and concurrency still need measurements at the intended scale. More access also cannot create round-by-round fields absent from the source API. See the [implemented processing boundaries](docs/decisions/0017-durable-reference-processing.md).
+
+### Gemini free tier and response quality
+
+The project was developed using Gemini's **free tier**, with a configurable model chosen for a cost-free prototype rather than a claim to use the strongest available model. Free access has model availability and request/token quotas that depend on the model and project; see Google's [pricing](https://ai.google.dev/gemini-api/docs/pricing) and [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits).
+
+Free-tier access is not itself a model-quality ranking. Answer quality also depends on the selected model, evidence coverage, prompts, retrieval and validation; a paid tier alone does not fix weak context or reasoning. Provider quota exhaustion and temporary service failures are distinct from the application's local budgets. The public demo generates no new responses: it displays examples previously saved during development.
 
 ## Limitations and responsible interpretation
 

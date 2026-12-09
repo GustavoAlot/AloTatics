@@ -14,6 +14,8 @@ A interface e o material de aprendizado estão em português brasileiro. O códi
 
 ## Intuito e escopo
 
+Criei o AloTactics a partir da minha paixão por TFT e estatística, e da vontade de aproximar esses interesses dos meus estudos de engenharia de software e IA. A motivação é transformar perguntas sobre composições, itens e desempenho do jogador em uma oportunidade de aprender como pipelines de dados, análise estatística e modelos de linguagem funcionam juntos em uma aplicação utilizável.
+
 O projeto explora a construção de uma aplicação de IA cujo funcionamento possa ser inspecionado: obter e normalizar observações, calcular estatísticas em código, recuperar conhecimento relevante, limitar o acesso do modelo e registrar as execuções. Também oferece exemplos concretos de arquitetura e implementação para entrevistas de engenharia.
 
 É uma demonstração independente de portfólio, não um produto oficial da Riot, um substituto de grandes plataformas estatísticas ou um serviço de treinamento competitivo com eficácia comprovada. Não automatiza jogadas, modifica o cliente ou fornece recomendações dinâmicas durante uma partida.
@@ -38,6 +40,18 @@ O snapshot do portfólio preparado em **9 de dezembro de 2026** contém:
 - O último Insight válido, gerado originalmente em **5 de dezembro de 2026**, sobre **30 partidas**. Ele não foi gerado novamente para a publicação.
 
 A tentativa de atualizar a coleta e o diagnóstico para esta versão não teve sucesso. Os dados e o relatório válidos foram preservados, sem alterar suas datas. As conversas gravadas podem citar uma referência histórica diferente da amostra estatística publicada. Veja o [registro da exportação e verificação](docs/verification/portfolio-preview-20261209.md).
+
+### Acesso à API da Riot e ampliação da base
+
+O desenvolvimento usou acesso de desenvolvimento/pessoal da Riot, sem uma chave de produção aprovada para integração pública ao vivo. Limites de requisições, validade das chaves e permissões de uso restringem a coleta; chaves de desenvolvimento expiram a cada 24 horas. A amostra salva também depende das contas elegíveis, janela de histórico, paginação e limites da aplicação. Esses fatores explicam a base limitada, em vez de uma cobertura do servidor inteiro. Veja a [documentação de chaves e limites da Riot](https://developer.riotgames.com/docs/portal).
+
+O pipeline já suporta receber partidas adicionais compatíveis por meio de coleta paginada, deduplicação, tarefas duráveis, worker separado e estatísticas materializadas. Um acesso ampliado aprovado pode aumentar essa amostra após configurar e validar a capacidade. Isso é preparação para crescer, **não uma afirmação de que a ingestão de todas as partidas do servidor está pronta para produção**: amostragem, vazão, armazenamento e concorrência ainda precisam ser medidos na escala pretendida. Mais acesso também não cria informações de cada rodada que a API de origem não fornece. Veja os [limites do processamento implementado](docs/decisions/0017-durable-reference-processing.md).
+
+### Plano gratuito do Gemini e qualidade das respostas
+
+O projeto foi desenvolvido usando o **plano gratuito do Gemini**, com um modelo configurável escolhido para um protótipo sem custo, sem a pretensão de utilizar o modelo mais poderoso disponível. O acesso gratuito tem disponibilidade de modelos e cotas de requisições/tokens que dependem do modelo e do projeto; consulte os [preços](https://ai.google.dev/gemini-api/docs/pricing) e [limites do Google](https://ai.google.dev/gemini-api/docs/rate-limits).
+
+O uso gratuito, por si só, não é um ranking de qualidade do modelo. A qualidade da resposta também depende do modelo escolhido, cobertura dos dados, prompts, recuperação e validação; pagar pelo acesso não corrige automaticamente contexto ou raciocínio fracos. Esgotamento de cota e falhas temporárias do provedor são diferentes dos limites locais da aplicação. A demonstração pública não gera novas respostas: ela exibe exemplos salvos durante o desenvolvimento.
 
 ## Limitações e interpretação dos resultados
 

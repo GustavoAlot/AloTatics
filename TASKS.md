@@ -1,5 +1,12 @@
 # AloTactics tasks
 
+## Provider constraints and personal motivation — 2026-12-09
+
+- [x] Add the owner's stated passion for TFT/statistics and software/AI learning motivation to both READMEs, without inventing biography, rank or qualifications.
+- [x] Make Riot key/rate/use restrictions and the bounded collection method explicit. Explain exercised growth paths while preserving unverified regional-scale capacity and absent source telemetry.
+- [x] Identify Gemini free-tier development, configurable model selection and provider quotas; distinguish access tier from model quality, evidence quality, local budgets and temporary provider failure. Preserve the recorded-only public boundary.
+- [x] Pass Prettier, 52 distinct relative-target checks across both languages, reference/command/heading parity, credential-pattern and Git whitespace checks. Deliver the documentation follow-up separately through the authorized native Git workflow. No provider settings, generation/embedding calls or quotas are changed.
+
 ## Bilingual portfolio README — 2026-12-09
 
 - [x] Replace the accumulated English milestone log with a coherent project introduction and add `README.pt-BR.md` with matching scope and reciprocal language links. Preserve English as the default technical entry point.
