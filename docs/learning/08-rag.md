@@ -12,11 +12,15 @@ Na pergunta: `search_knowledge(query, category)` → filtros de set/patch perten
 
 O terminal não aceita URLs do modelo. `validate_answer` em `modules/coach/service.py` verifica que cada source ID apareceu em uma busca bem-sucedida deste turno e que a consulta é referenciada. `CoachTurn.citations` recebe os registros reais, incluindo título, URL, texto e hash. Respostas antigas preservam suas fontes mesmo quando a base muda depois.
 
+## RAG também nos Insights
+
+A extensão de qualidade conecta `diagnostics/retrieval.py` ao mesmo port de conhecimento. Depois do cache e da reserva, uma consulta do servidor usa set/patch e até três unidades observadas. O contexto inclui os trechos; `source_ids` são validados separadamente dos dados pessoais. Falhas de recuperação permitem análise limitada aos dados finais. O manifesto v2 preserva a recuperação e o hash do contexto realmente enviado; o cache considera as versões da base e do índice. Detalhes e limites em [qualidade de coaching](15-coaching-quality.md).
+
 ## Curadoria e chunking
 
 A base inicial tem quatro notas autorais sobre metodologia e um resumo breve de uma publicação histórica oficial da Riot. A interface diferencia os tipos e exibe atribuição/revisão. Isso não é uma biblioteca atualizada automaticamente do meta.
 
-Trechos têm até 900 caracteres, respeitando parágrafos; parágrafos maiores recebem sobreposição de 100 caracteres. Os cinco documentos atuais são curtos e viraram cinco trechos. A política é versionada; conteúdo e metadados participam do hash. Fragmentar mais pode perder contexto; fragmentar menos aumenta conteúdo irrelevante. Ainda não há um estudo amplo de tamanho ideal.
+Trechos têm até 900 caracteres, respeitando parágrafos; parágrafos maiores recebem sobreposição de 100 caracteres. A base inicial tinha cinco trechos. A extensão de 04/12/2026 acrescentou 15 resumos de três transcrições fornecidas, totalizando 20 documentos e 20 trechos. Conteúdo e metadados participam do hash. Fragmentar mais pode perder contexto; fragmentar menos aumenta conteúdo irrelevante. Ainda não há um estudo amplo de tamanho ideal.
 
 ## Guardrails e limites de evidência
 
@@ -35,9 +39,13 @@ Esses controles não provam que o modelo interpretou toda frase corretamente nem
 .\.venv\Scripts\python.exe scripts/verify_coach.py --knowledge
 ```
 
-O conjunto de oito casos cobre cinco tópicos e três exclusões por escopo. O replay guarda os vetores reais em `retrieval-vectors-v1.json` com procedência e hashes, sem dados de jogadores. Alterar o corpus exige uma nova captura explícita; não edite resultados para manter o teste verde. Os dez replays do Coach continuam verificando orquestração, uma dimensão diferente de qualidade.
+O conjunto inicial de oito casos ficou preservado como v1. A base semântica `retrieval-v2.json` tem 19 casos: 15 buscas de tópicos e quatro exclusões por set/patch. Os vetores reais de 20 documentos ficam em `retrieval-vectors-v2.json`, sem dados de jogadores, e o replay verifica seus hashes. A extensão `retrieval-resilience-v1.json` acrescenta um caso de equivalência de cache e cinco de busca lexical no corpus atual de 21 documentos, incluindo a nota oficial nova sem inventar seu vetor. Mudanças exigem recaptura explícita; não edite vetores para manter o teste verde. Os dez replays do Coach verificam orquestração, uma dimensão diferente de qualidade.
+
+As transcrições foram condensadas por tema, sem duplicar o arquivo reenviado. Notas `provided_summary` mantêm timestamps e referências internas mesmo sem link do vídeo. `fundamentals` e `strategy` separam conceitos e planos de jogo das notas de metodologia e patch. Omitir categoria busca em todas as categorias compatíveis. A menção ao PBE identifica o contexto do exemplo, mas não restringe sua orientação econômica ao PBE: ela também pode ser recuperada para o live do Set 19. Valores excepcionais continuam sendo exemplos, sem confirmação de balanceamento atual. Filtros exatos continuam valendo para documentos realmente específicos de um patch. Os resumos explicam estratégias, mas não demonstram que o jogador tomou uma decisão ruim por rodada. Veja [inventário e decisões](../knowledge/curation.md).
 
 Depois de revisar uma alteração de corpus, `scripts/verify_retrieval.py --capture-fixture` permite uma recaptura deliberada com a API local e seus vetores realmente persistidos. Revise a mudança do fixture e repita o eval offline. Essa operação pode consumir cota por cache miss; não entra no CI.
+
+Quando vetores não estão disponíveis, o RAG agora pode recuperar trechos por palavras, com método e pontuação distintos e os mesmos filtros. Veja [recuperação resiliente](16-retrieval-resilience.md) e os [resultados reais](../verification/retrieval-resilience.md).
 
 ## Experimentos e perguntas de entrevista
 

@@ -1,5 +1,8 @@
 # Public demo candidate — review before hosting
 
+This guide covers the original fictional-data candidate. For the owner-authorized
+frozen real-data candidate, use [the separate portfolio preview](portfolio-preview.md).
+
 Reviewed 2026-11-27. This is a preparation guide, **not a deployed service or approval record**. The owner has not authorized publication, remote push, account creation, billing or external submissions.
 
 ## What this candidate serves

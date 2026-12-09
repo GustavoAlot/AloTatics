@@ -4,7 +4,7 @@
 
 Uma resposta de chat pode exigir mais de uma chamada ao modelo e uma consulta de embeddings. Para entender consumo e falhas, precisamos registrar operações reais. A Fase 5 acrescenta o AI Lab, uma área **interna de desenvolvimento**. Ele ajuda quem mantém o software; o jogador continua usando histórico, métricas e Coach.
 
-`modules/activity/repository.py` lê os registros já produzidos pelas fases anteriores. A tela `/lab` mostra modelo solicitado/retornado, versão do prompt, estado, falha segura, latência medida e tokens informados. Um resumo de turno registra quantas ferramentas/trechos/fontes participaram, sem enviar perguntas privadas para esse endpoint agregado. Abrir o Lab não faz inferência.
+`modules/activity/repository.py` lê os registros já produzidos pelas fases anteriores. A API privada `/api/lab` fornece modelo solicitado/retornado, versão do prompt, estado, falha segura, latência medida e tokens informados; a antiga tela foi retirada da navegação do jogador. Um resumo de turno registra quantas ferramentas/trechos/fontes participaram, sem enviar perguntas privadas para esse endpoint agregado. Ler o Lab não faz inferência.
 
 ## Valores observados e ausentes
 
@@ -42,3 +42,16 @@ Não adicionamos Langfuse ou uma infraestrutura de telemetria distribuída: o ba
 - Como demonstrar que um cache hit não consumiu outra inferência?
 - Por que um UUID anônimo não substitui login/autorização?
 - O que a latência medida inclui e o que fica ausente?
+## Experimento controlado de indisponibilidade — 07/12/2026
+
+Isolar uma falha é comparar pedidos conhecidos, alterando uma dimensão por vez, registrando também os fracassos. HTTP 503 recebido do Google identifica a origem da resposta; sozinho não determina se um tipo de pedido aumenta a chance da falha. Cota local, cota do provedor, tamanho do contexto e teto de saída são controles diferentes.
+
+O caminho real é `api/provider_check.py` → `modules/activity/provider_check.py` → porta `ConnectivityProvider` → `infrastructure/gemini.py`. O teste usa texto próprio ou demo fixa, reserva o consumo antes da chamada e salva hashes, latência e uso fornecido. Só aceita casos nomeados; não permite enviar um prompt, modelo ou URL arbitrário. A API de saúde e a leitura do Lab não gastam chamadas. Categorias finitas de erro ajudam a investigar sem salvar mensagens que possam carregar conteúdo privado.
+
+Um pedido de 30 caracteres recebeu 503; um contexto de 8.424 caracteres funcionou. Duas saídas com referências de schema expandidas funcionaram, mas o schema original também funcionou depois. Portanto, remover referências ou reduzir tokens não foi adotado como uma cura sem comprovação. A última análise normal, com recuperação de documentos, ainda falhou. Reinícios de desenvolvimento, tempo e diferenças entre o teste sem RAG e a rota normal limitam a comparação. Treze casos não medem a disponibilidade geral do modelo.
+
+O proprietário autorizou dez reservas extras, elevando temporariamente a sessão de 20 para 30, com global 100. A configuração voltou a 20 e as reservas não foram apagadas. Uma alternativa seria um script chamando o SDK diretamente, mas ele precisaria compartilhar contabilização e cancelamento; usar outra sessão para contornar a cota invalidaria o controle.
+
+`test_provider_check.py` verifica isolamento, parâmetros fixos, quotas, cooldown e origem. `test_gemini_sdk.py` verifica o HTTP real do SDK com transporte simulado, uma tentativa e ausência de segredos nos logs. Esses testes não reproduzem capacidade do Google. Um experimento futuro autorizado deve repetir pares em horários distintos ou comparar modelos mantendo os demais fatores, sem ativar cobrança ou reenviar conversas pessoais.
+
+Perguntas de entrevista: por que o primeiro sucesso não prova a causa? Como preservar o orçamento sob cancelamento? Por que 503 não significa automaticamente cota esgotada? Que dados faltam para concluir que o schema causou o problema? Veja [resultados reais](../verification/gemini-controlled-checks.md).

@@ -6,11 +6,42 @@
 
 AloTactics turns Teamfight Tactics match history into a foundation for evidence-based post-game learning. It is both a portfolio project and a practical AI engineering learning environment.
 
-**Current milestone: clearer player views, readable typography and official TFT portraits.** History, match detail and overview use reviewed versioned Data Dragon images and Portuguese labels, with readable fallbacks. The local app retains private Riot data, diagnostics, Coach, RAG and reliability controls; canonical observations and AI inputs are unchanged. A separate credential-free read-only public candidate is prepared. See [asset verification](docs/verification/game-assets.md), [code ownership](docs/architecture/code-organization.md) and [hardening](docs/verification/hardening.md). Nothing has been published; browser/hosted and owner/policy gates remain pending.
+**Current milestone: a private high-elo BR statistical reference, with resumable collection and saved aggregates used by Coach/Insights.** History, match detail and overview use reviewed versioned Data Dragon images and Portuguese labels, with readable fallbacks. The local app retains private Riot data, diagnostics, Coach, RAG and reliability controls; canonical observations stay unchanged; explicit recent-window requests now receive a bounded matching AI context. See [recent-window verification](docs/verification/recent-match-window.md). A separate credential-free read-only public candidate is prepared. See [asset verification](docs/verification/game-assets.md), [code ownership](docs/architecture/code-organization.md) and [hardening](docs/verification/hardening.md). Nothing has been published; browser/hosted and owner/policy gates remain pending.
 
 UI: Brazilian Portuguese. Code and primary technical documentation: English. Practical learning materials: Brazilian Portuguese.
 
+## Recorded portfolio preview
+
+For the prepared Vercel Hobby + Render Free deployment, see the
+[step-by-step guide](docs/deployment/vercel-render.md). The public data is a pinned
+Release asset, separate from source Git history; use the correct local Git/VS Code
+account and `main`. See [actual preparation results](docs/verification/free-deployment-preparation-20261209.md).
+
+A separate provider-free production preview now uses a reviewed frozen real-data
+snapshot: the selected FOUR vakio#br1 profile, 69 saved matches, a 556-game / 4,448-board
+aggregate reference, two conversation excerpts with seven saved answers, and the
+last valid recorded Insight. The attempted fresh collection/key validation and
+diagnostic refresh failed; original source/report dates remain visible. Source
+changes are separated into local commits; actual upload and hosting status must
+be checked independently in the deployment verification.
+
+With repository dependencies installed and the locally prepared artifact present:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/preview_portfolio.py
+```
+
+Open **http://localhost:3001**. This single command supervises the read-only API on
+8001 and a separate production web build. Ctrl+C or `q` + Enter stops the preview;
+development on 3000/8000 remains independent. `--check` runs build/HTTP checks and
+exits. The local snapshot is ignored, approximately 269 MiB, and is not bundled
+with a source checkout. See [preparation and review](docs/deployment/portfolio-preview.md),
+[ADR 0019](docs/decisions/0019-read-only-portfolio-snapshot.md) and
+[actual verification](docs/verification/portfolio-preview-20261209.md).
+
 ## What works
+
+- Explicit private high-elo BR collection, targeting up to 1,000 unique recent games, with paginated histories, shared Riot pacing, per-attempt budgets, pause/resume and identity-free final boards. SQL reads published statistics for composition cores, units, builds, items and matched-window trends. First actual collection: **487 games / 3,896 boards**, without guessing unknown patch metadata. See [verification](docs/verification/high-elo-reference.md) and [ADR 0015](docs/decisions/0015-high-elo-reference.md).
 
 - Landing, one shared profile search, overview, historical match list, match details, Coach and Insights. Technical settings remain in local configuration and backend APIs.
 - Two explicitly fictional demo profiles with 20 and 50 prepared historical Set 13 matches. They are not current-meta recommendations.
@@ -24,12 +55,12 @@ UI: Brazilian Portuguese. Code and primary technical documentation: English. Pra
 - Optional Gemini diagnostics in **Insights**: strengths, points to investigate, observations, hypotheses and recommendations. Complete reports, training plans and evidence references remain persisted; the player UI shows the summary and actionable findings.
 - Versioned prompt, bounded de-identified context, Pydantic output validation, reference checks, sample-based confidence caps, persisted reports and actual usage/latency metadata.
 - One model request per diagnostic generation, explicit regeneration, a local report cache and a persistent rolling 24-hour request budget. Missing keys/provider failures leave statistics and saved reports usable.
-- **Treinador IA**: conversations saved per profile with fixed filters, bounded recent memory, four match-data tools plus knowledge retrieval, validated references and recorded per-step usage. The player sees answers and suggested actions; internal traces remain in the database/API. Every coach generation shares the diagnostics budget.
+- **Treinador IA**: conversations saved per profile with fixed filters, bounded recent memory, eight read-only data/reference tools, validated references and recorded per-step usage. The player sees answers, suggested actions and a backend-calculated recap for reviewed recent windows; internal traces remain in the database/API. Every coach generation shares the diagnostics budget.
 - Idempotent message submissions, preserved history on failure, startup recovery of interrupted turns, and a credential-free ten-case replay evaluation command.
-- Knowledge backend: four original methodology notes and one attributed historical Riot summary, explicit incremental indexing, real Gemini embeddings, exact semantic search and source-backed coach answers. Sources are filtered by set/patch/category and vectors by model/dimensions/content hash. Index/search controls are developer API operations; existing citation URLs retain a read-only reference page.
-- SQLite exact cosine locally, PostgreSQL/pgvector migration and optional live integration test, plus eight retrieval regressions using recorded real public-corpus vectors without external calls.
-- Internal observability API: actual generation/embedding records, rolling global/session budgets, bounded Coach tool/retrieval summaries and persisted results of 30 offline cases (10 Coach, 8 retrieval, 12 guardrails). Lab/settings pages were retired from the player app.
-- Production-mode read-only candidate: isolated fictitious profiles/history, a labeled recorded Coach answer and support texts. Live AI, Riot, private chats and Lab are blocked in this mode; provider credentials are rejected.
+- Knowledge backend: 21 curated notes, including 15 condensed owner-provided guide summaries on fundamentals, economy, items and Set 19 examples. Explicit indexing, real Gemini embeddings and source-backed Coach and Insights answers preserve set/patch/category and model/dimension/hash isolation. General economic guidance also applies to live Set 19; mentioning PBE does not create an exclusive patch filter. [Curation and limits](docs/knowledge/curation.md).
+- SQLite exact cosine locally, PostgreSQL/pgvector migration and optional live integration test, plus 19 retrieval regressions using recorded real vectors without external calls.
+- Internal observability API: actual generation/embedding records, rolling global/session budgets, bounded Coach tool/retrieval summaries and optionally persisted evaluation runs. Current 55 offline cases comprise 18 Coach, 25 retrieval/cache/lexical and 12 guardrail checks; old stored runs retain their historical counts. Lab/settings pages were retired from the player app.
+- Read-only public candidates: the original isolated fictitious-data factory and the explicitly selected real-data portfolio snapshot factory. Both block live AI, Riot, private conversations and Lab. The portfolio exposes only reviewed projections and materialized aggregate reads; neither loads provider credentials.
 
 A private Riot validation synchronized 20 official matches. Separately, an authorized real Gemini call produced a validated diagnostic using **20 fictional demo matches**, with a subsequent cache hit. Real Riot history was not sent during that Gemini validation. No private exports or credentials are versioned. See [Phase 2 verification](docs/verification/phase-2.md). Browser rendering/interaction QA remains unavailable; no screenshots are fabricated.
 
@@ -212,7 +243,14 @@ The unpaid service may use submitted content and outputs for product improvement
 
 The SDK's automatic retries are disabled. Invalid JSON, unknown references, URLs, blocked/truncated output, quota errors and timeouts do not publish partial diagnoses. Failed attempts count conservatively toward the local call budget. **Gerar novamente** bypasses report reuse but still respects the budget/cooldown. Cache invalidation includes the prompt body/version, output schema, selected matches, context and model.
 
-The owner currently configured the global generation budget as 100; code/examples retain conservative defaults. An anonymous browser UUID (`X-Session-ID`) is hashed for the separate session cap. It is not a login and can be reset; global controls remain in effect. Older reservations still count globally but are not retroactively assigned to a browser session. Non-browser clients without the header use a shared local fallback session. Every model step, including internal continuations, counts toward both caps; only the inter-interaction interval is skipped internally.
+For private local testing, both generation reservation limits accept values from
+1 to 1,000. A looser local setup is `AI_MAX_CALLS_PER_24H=1000` and
+`AI_SESSION_MAX_CALLS_PER_24H=500` in the root `.env`; reload the API after changing
+them. Code/examples retain the conservative defaults above. These are application
+guardrails, separate from Google's quotas. Raising them preserves existing
+reservations and does not reset the rolling 24-hour window.
+
+An anonymous browser UUID (`X-Session-ID`) is hashed for the separate session cap. It is not a login and can be reset; global controls remain in effect. Older reservations still count globally but are not retroactively assigned to a browser session. Non-browser clients without the header use a shared local fallback session. Every model step, including internal continuations, counts toward both caps; only the inter-interaction interval is skipped internally.
 
 An explicit live check uses only an owned demo profile and may consume quota on a cache miss:
 
@@ -224,7 +262,7 @@ This command is separate from credential-free CI and does not analyze real playe
 
 ### Coach limits and verification
 
-The coach has no live web/meta lookup. Match tools read a single authorized dashboard snapshot; `search_knowledge` retrieves only compatible curated passages. Tools cannot change player/filter scope or execute SQL, commands or arbitrary URLs. A terminal `finish_coaching` call carries the strict answer schema. Tool/source references must resolve to current successful results; source URLs are attached by the backend. This validates structure/reference existence, not complete factual accuracy. Exercises may still need human review.
+The coach has no live web/meta lookup. Match tools read a single authorized dashboard snapshot; `search_knowledge` retrieves only compatible curated passages. Tools cannot change player/filter scope or execute SQL, commands or arbitrary URLs. A terminal `finish_coaching` call carries the strict answer schema. Native terminal declarations offer only actual current-turn reference choices, exclude empty retrieval and distinguish tool IDs from passage IDs. Each step records its actual context/schema hash. The chat retains failed questions and shows the saved cooldown deadline without automatically resending. Tool/source references must resolve to current successful results; source URLs are attached by the backend. This validates structure/reference existence, not complete factual accuracy. Exercises may still need human review.
 
 | Backend variable | Default | Purpose |
 | --- | --- | --- |
@@ -236,6 +274,12 @@ The coach has no live web/meta lookup. Match tools read a single authorized dash
 | `COACH_MAX_TURNS` | `30` | Saved sends per conversation; at most 50 conversations per profile |
 | `COACH_TIMEOUT_SECONDS` | `120` | Whole-turn timeout |
 | `COACH_TOOL_TIMEOUT_SECONDS` | `3` | Tool wait timeout; tools perform only bounded local reads |
+
+For a larger local context budget, set `COACH_MAX_CONTEXT_CHARS=48000` in the root
+`.env` and reload the API. This is the supported upper bound; the default remains
+24,000. It limits serialized characters across instructions, tool declarations,
+history and query results per model step. Call quotas and output-token limits are
+configured separately. An environment-file change requires an API reload/restart.
 
 ```powershell
 # Offline: isolated in-memory demo DB, no external calls or real credentials.
@@ -260,24 +304,26 @@ EMBEDDING_MAX_CALLS_PER_24H=20
 KNOWLEDGE_MIN_SIMILARITY=0.55
 ```
 
-Restart the API after `.env` changes. The example embedding model has no Python default. Indexing/search are explicit; application startup never calls Google. All indexing/search writes remain local-only. The local 20-call embedding budget is separate from `AI_MAX_CALLS_PER_24H`: a coach turn can consume both types. Batches and failures reserve calls, with no hidden retry. Metadata records measured latency and only supplied tokens. A repeated index with identical documents/model/dimensions or a cached exact query makes no new embedding request.
+Restart the API after `.env` changes. The example embedding model has no Python default. Indexing/search are explicit; application startup never calls Google. All indexing/search writes remain local-only. The local 20-call embedding budget is separate from `AI_MAX_CALLS_PER_24H`: a coach turn can consume both types. Batches and failures reserve calls, with no hidden retry. Metadata records measured latency and only supplied tokens. A repeated index with identical documents/model/dimensions or a cached equivalent query makes no new embedding request.
 
-The source manifest is `apps/api/app/data/knowledge.json`: original texts, attribution, authorization basis, review date, language, category, source kind and optional set/patch. There is no remote fetch/scrape during ingestion. Chunking is paragraph-based, capped at 900 characters, with overlap only for long paragraphs. Full metadata/content hashes invalidate stale vectors; changing the model/dimension requires reindexing. Missing keys leave the notes and previously saved citations readable.
+The source manifest is `apps/api/app/data/knowledge.json`: original texts/condensed summaries, attribution, authorization basis, review date, language, category, source kind and optional set/patch. No remote fetch/scrape occurs during ingestion. Chunks respect paragraphs, cap at 900 characters and overlap only for long paragraphs. Metadata/content hashes invalidate stale vectors; changed model/dimension requires reindexing. Missing keys leave notes and saved citations readable. Categories are `methodology`, `fundamentals`, `strategy` and `patch`; omitted category searches all compatible notes. Supplied guides are not verified current-meta evidence. Insights also retrieve compatible notes through one bounded server-owned query per uncached analysis. They retain match-data-only operation when retrieval is unavailable; see [coaching quality](docs/verification/coaching-quality.md).
 
-Generic methodology applies across scopes; patch-specific material requires both exact set and explicit patch. Search filters compatible sources before ranking and returns at most three hits by default (maximum five). The configurable cosine threshold is a heuristic, not calibrated confidence. The current base does not cover live patches, complete strategy guides or current meta.
+Generic methodology applies across scopes; patch-specific material requires both exact set and explicit patch. Search filters compatible sources before ranking and returns at most three hits by default (maximum five). The configurable cosine threshold is a heuristic, not calibrated confidence. When eligible indexing is incomplete, embeddings are disabled/busy/unavailable, quota blocks a new vector, or semantic retrieval has no hits, a bounded local word-matching fallback searches the same scope-compatible reviewed texts. It explicitly reports lexical provenance and a separate score with `similarity=null`; it does not claim semantic similarity. The current base does not cover live patches, complete strategy guides or current meta.
 
 ```powershell
 # Offline: actual recorded public vectors + current ranking/filter implementation.
 .\.venv\Scripts\python.exe scripts/eval_retrieval.py
 # Live, fixed owned/public queries only; cache misses consume embedding quota.
 .\.venv\Scripts\python.exe scripts/verify_retrieval.py
+# Live five-game review, fixed fictional demo only; repeated ID is reused.
+.\.venv\Scripts\python.exe scripts/verify_coach.py --recent
 # Live Coach RAG check, fixed demo question only; repeated ID is reused.
 .\.venv\Scripts\python.exe scripts/verify_coach.py --knowledge
 ```
 
-The recorded vector fixture contains only this public/owned corpus and fixed queries, with model/dimensions/provenance/document hashes. Recapture deliberately after a reviewed corpus change with `scripts/verify_retrieval.py --capture-fixture`, then inspect the diff and rerun offline evals. Do not silently change expected results to hide regressions. The eight cases are a small regression suite, not broad semantic-quality proof.
+The v2 recorded fixture contains real vectors for original editorial notes/summaries and fixed synthetic queries, with model/dimensions/provenance/document hashes. Recapture deliberately after a reviewed corpus change with `scripts/verify_retrieval.py --capture-fixture`, inspect the diff and rerun offline evals. Do not change expected results to hide regressions. The resilience runner keeps those 19 cases, adds one equivalent-query cache case, and separately tests five current-corpus lexical cases. The unchanged semantic fixture covers 20 notes; the additional official Set 19 note has a hash-bound lexical extension and awaits explicit semantic indexing. A complete index is required before fixture capture. These checks establish retrieval and scope, not general answer quality. [Actual curation verification](docs/verification/rag-curation.md) distinguishes successful indexing/search from generation failures and semantic limitations.
 
-Knowledge API: `GET /api/knowledge`, `POST /api/knowledge/index`, `POST /api/knowledge/search` with `{query, category, set_number, patch, top_k}`. UI and Coach show the actual retrieved text/source, not fabricated citations. Embedding query cache stores hashes and vectors for 24 hours, capped at 256 entries; it does not persist free-text queries.
+Knowledge API: `GET /api/knowledge`, `POST /api/knowledge/index`, `POST /api/knowledge/search` with `{query, category, set_number, patch, top_k}`. UI and Coach show the actual retrieved text/source, not fabricated citations. Embedding query cache stores hashes and vectors for 24 hours, capped at 256 entries; it does not persist free-text queries. Cache equivalence normalizes NFC, whitespace and case, preserving accents, punctuation, numbers and word order. Exact legacy keys can be reused with their original expiry. Diagnostic queries prioritize observed unit item records, stars and board presence rather than input-list order. See [retrieval resilience](docs/verification/retrieval-resilience.md) and the [official-source note](docs/knowledge/set19-missions.pt-BR.md).
 
 ### Internal Lab, offline evaluation and public candidate
 
@@ -336,9 +382,13 @@ python scripts/smoke.py
 
 The smoke check loads a demo profile, so it writes fictional records but never calls Riot or Gemini. It verifies pages/assets, CORS, persistence, metrics, detail routes and saved diagnostic/chat state. It does not execute browser JavaScript or replace responsive/keyboard/visual testing.
 
-Latest recorded results (2026-12-04): **182 API tests passed, 2 PostgreSQL skips** in the asset milestone, **37 frontend tests passed** in the readability refinement, and **30/30 offline evaluation cases** passed. Strict mypy, Ruff, ESLint, TypeScript, Prettier and production build passed. The refactor preserved existing data without a schema migration; local private/public HTTP checks passed. The earlier SQLite restore drill remains documented in the hardening record. See [verification](docs/verification/feature-modules.md). Core tests/evals need no real credentials or external calls. These results establish the named cases, not general model accuracy, load behavior or jailbreak immunity.
+Conversational milestone results (2026-12-07): **291 API tests passed, 2 PostgreSQL skips**, **52 frontend tests passed**, and **56/56 offline evaluation cases** passed. Strict mypy (91 app files), Ruff lint/format, ESLint, TypeScript, Prettier and production build passed. Actual fictional-demo Coach checks completed under the existing model and budgets; explicit review still identifies jargon, unnecessary retrieval and methodological overstatement. These are bounded examples, not a semantic benchmark or a controlled comparison of models. See [conversational verification](docs/verification/conversational-coach.md). Earlier Riot acquisition, backup/preservation, provider-error and context-budget checks remain documented milestones. Core tests/evals require no real credentials. Browser visual/E2E, actual PostgreSQL and hosted operation remain separate gates.
 
 GitHub Actions defines web checks and API jobs on Python 3.12/3.14 with PostgreSQL. No push or remote workflow execution has been performed. `package-lock.json` and the pip-compatible `requirements.lock` pin resolved dependencies; the Python file is a snapshot without hashes, not a universal multi-platform lock.
+
+The subsequent [controlled Gemini investigation](docs/verification/gemini-controlled-checks.md) passed **306 API tests** (two optional PostgreSQL skips), **56 offline cases**, Ruff lint/format and strict mypy (93 app files). No frontend code changed in that follow-up. Thirteen real owned-text/demo checks included both successes and HTTP 503; the final normal diagnosis still failed. No permanent provider fix is claimed. The explicitly authorized temporary session cap was restored from 30 to its original default 20, preserving all reservations and global cap 100.
+
+The high-elo reference milestone passed **320 API tests** (two optional PostgreSQL skips), **55 frontend tests**, **56 offline cases**, lint/format/types and the web build. Actual acquisition saved **487 ranked Set 19 lobbies / 3,896 boards** from eight available high-tier seeds. Aggregation took **1,070 ms** and five direct-loopback reference queries took **12.51–23.47 ms** for that sample. All observed patches remain unknown; verified current-patch/cost claims and real-model strategic quality are not established. See [actual verification](docs/verification/high-elo-reference.md).
 
 ## Code ownership
 
@@ -346,7 +396,7 @@ Player views use a larger shared type scale, clearer card/filter hierarchy and c
 
 Features own their routes, services, schemas and persistence; only implemented layers exist. Provider contracts isolate orchestration from adapters. Shared generation accounting is independent of diagnostic reports; table ownership does not change the existing atomic report/execution transaction. The frontend groups feature API calls, Zod schemas, views and styles, with thin App Router composition and a common HTTP transport.
 
-Architecture tests enforce dependency direction, backend feature cycles, frontend runtime cycles, route independence and complete table registration; ESLint keeps shared code independent. See [ADR 0008](docs/decisions/0008-feature-modules.md) and the [change guide](docs/architecture/code-organization.md). The HTTP contract remains identical to the prior version.
+Architecture tests enforce dependency direction, backend feature cycles, frontend runtime cycles, route independence and complete table registration; ESLint keeps shared code independent. See [ADR 0008](docs/decisions/0008-feature-modules.md) and the [change guide](docs/architecture/code-organization.md). That ownership refactor preserved the existing contract; subsequent milestones add explicit typed routes and optional backward-compatible fields.
 
 ## Reliability and operation
 
@@ -364,7 +414,7 @@ Read [LLM fundamentals](docs/learning/01-llm-fundamentals.md), [prompt engineeri
 
 Phase 2 uses the official SDK directly so model inputs, outputs and failure behavior remain inspectable. Phase 3 adds a bounded tool-calling coach; Phase 4 adds RAG with authorized documents, embeddings, pgvector, scope filters and actual retrieved-source references. Planned agent flow: **question → bounded context/tools → argument validation → execution → evidence assessment → grounded answer → execution metadata**. Planned RAG flow: **authorized source → chunks/metadata → embeddings → filtered retrieval → source-backed generation**.
 
-The tests verify schema, references, SDK behavior and failure handling. The implemented offline runner covers 30 orchestration, retrieval and guardrail cases; it is not a broad benchmark of coaching quality or factual correctness. Bounded tool calling, scoped RAG and internal observability APIs are implemented; broad semantic quality evaluation remains future work.
+The tests verify schema, references, SDK behavior and failure handling. The implemented offline runner covers 55 orchestration, retrieval and guardrail cases; it is not a broad benchmark of coaching quality or factual correctness. Bounded tool calling, scoped RAG and internal observability APIs are implemented; broad semantic quality evaluation remains future work.
 
 ## Limits and publication
 
@@ -379,3 +429,52 @@ The tests verify schema, references, SDK behavior and failure handling. The impl
 Riot [TFT policy](https://developer.riotgames.com/docs/tft) requires registration for player-facing products even without official API usage; demo mode does not waive it. Before public release, recheck registration/approval, required notices, permitted assets and provider policies. Vercel/Render/Supabase/Gemini remain hosting candidates whose current free-tier limits must be verified; R$0 hosting is not guaranteed now. Publication, remote pushes, paid services and submissions require explicit owner authorization.
 
 Independent project, not affiliated with or endorsed by Riot Games. Teamfight Tactics and Riot Games are trademarks of their respective owners.
+
+
+The subsequent [HTTP 503 follow-up](docs/verification/gemini-transient-503.md) verified a successful real fictional-demo Coach `3.3.0` turn and improved explicit failure/retry feedback. This does not establish permanent provider availability or general answer quality.
+
+Coach `3.3.1` also corrects request context growth after combining match and retrieval tools: repeated scope warnings are suppressed before optional old memory, preserving current questions/evidence and existing quotas. See [context-budget verification](docs/verification/coach-context-budget.md).
+
+## Observed final-board patterns
+
+In local mode, open **Visão geral → Padrões dos quadros finais** and select your history or collected lobbies. Groups compare champion/stars/item multisets, roster/active-trait tiers or final level, with sample sizes and separate version/queue scope. Refreshing a real profile with a valid private Riot key also captures its complete standard lobbies without opponent names/PUUIDs or opponent-history queries. The existing short sync cache still applies. No generation is required to browse these statistics.
+
+Coach `3.3.0` introduced queries over those aggregates; Insights `2.1.0` introduced compact personal build observations. This is a structured statistical source alongside the curated RAG, not a current-meta feed or a causal explanation. Official reviewed costs/unlocks are used only for compatible known set/patch pairs. Public fixture mode keeps these private APIs blocked. See [ADR 0013](docs/decisions/0013-observed-final-board-corpus.md), [verification](docs/verification/observed-patterns.md) and [lesson 18](docs/learning/18-observed-patterns.md).
+
+## Durable private reference processing
+
+[ADR 0017](docs/decisions/0017-durable-reference-processing.md) adds persistent jobs/checkpoints, a separate worker, shared Riot pacing, disk-backed bounded aggregation and staged atomic publication. Coach `3.8.0` pins one reference per turn, uses shared champion-name resolution and validates declared numeric meta claims. Both sides of unit comparisons require support. Builds can be filtered by item-record count; reviewed metadata coverage stays explicit.
+
+For queued processing, set `META_EXECUTION_MODE=worker` in the root `.env`, restart the API and run this in another terminal (the owner's current local configuration uses worker mode):
+
+```powershell
+.venv/Scripts/python.exe scripts/run_meta_worker.py
+```
+
+The API, web and worker are independent processes. An idle worker does not collect or generate anything; Coach reads published results even when the worker is stopped. With the API and worker running, reprocess existing data without provider calls:
+
+```powershell
+.venv/Scripts/python.exe scripts/collect_meta.py --rebuild --set 19 --wait
+```
+
+`--wait-seconds` bounds CLI waiting without cancelling the job. Worker mode sends rebuilds to `/api/internal/meta/jobs/rebuild`; `/capacity` and `/jobs` remain private operational APIs. Interrupted running jobs pause and require an explicit new rebuild/resume; queued jobs represent earlier explicit requests. `META_EXECUTION_MODE=embedded` retains the original simpler local workflow.
+
+Current acquisition limits remain unchanged. Independent `META_MAX_*`, `META_SOURCE_CAPACITY`, `META_SOURCE_BATCH_SIZE`, `META_MAX_GROUP_ROWS` and `META_COMPUTE_SECONDS` settings permit reviewed future capacity profiles; they do not grant Riot access. The normal compute deadline is 120 seconds. Do not expand collection just because a schema accepts a larger number. An approved larger key, measured dataset/storage sizes and provider limits are separate requirements.
+
+See the [runbook](docs/deployment/operations.md), [actual checks and measurements](docs/verification/durable-reference-processing.md) and [Portuguese lesson 21](docs/learning/21-processamento-duravel.md). The owned 10,000-game synthetic workload took about 72 seconds with a repeated small catalog; it is not a regional capacity benchmark. Live PostgreSQL and new real-model semantic quality remain unverified.
+
+### Reliable numeric answers
+
+Coach `3.9.0` uses short references to current-turn reference metrics; Python renders the displayed numbers and records their exact canonical sources. If numeric validation still fails, a usable latest reference query can be delivered as verified results with a clear interpretation-failure notice. Rejected model prose is discarded, the actual failed execution remains recorded and no extra provider request is made. Source/security checks, personal-window coverage, missing-data behavior and provider errors retain their controls. Old saved messages stay unchanged. See [verification](docs/verification/numeric-answer-delivery.md) and [lesson 21](docs/learning/21-processamento-duravel.md).
+
+## Contextual high-elo reference — earlier milestone
+
+Coach `3.7.0` can query saved high-elo statistics for items/builds inside a composition core, observed unit variations, active synergy tiers, final-lobby contention, consistency/risk and approximate mean-placement uncertainty by lobby. Diagnostics `2.3.0` interprets the richer existing reference. Character/trait names are resolved locally; a specific core uses its returned key. The core remains an approximate grouping, and associations do not establish ideal items or causal impact.
+
+Materialization v2 reuses the existing tables. Explicitly upgrade a retained reference with the local API running:
+
+```powershell
+.venv/Scripts/python.exe scripts/collect_meta.py --rebuild --set 19
+```
+
+The actual 487-game sample was rebuilt in 12.679 seconds without new acquisition or inference. Original rows and base counters were preserved. Queries read published groups; neither chat nor startup triggers recalculation. See [ADR 0016](docs/decisions/0016-contextual-reference-statistics.md), [verification](docs/verification/contextual-reference-statistics.md), [runbook](docs/deployment/operations.md) and [lesson 20](docs/learning/20-contextual-statistics.md). Unknown patch/cost coverage, broad real-model strategic evaluation and public live access remain separate work.
