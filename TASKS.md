@@ -9,7 +9,10 @@
 - [x] Pass 474 API tests (3 optional PostgreSQL skips), all 70 web tests, lint/type/format checks and a production build. Run the GET-only deployment verifier against the actually installed archive: 556 reference games, 69 stored matches, two examples/seven answers, blocked private routes and exact CORS. Add bounded server shutdown and a direct-child fallback after a Windows teardown timed out; the resumed production-preview check exits successfully and releases both preview ports.
 - [x] Audit 427 source files and the four existing Git commits for credential patterns; none found. Owner confirms `GustavoAlot/AloTatics` and local Git/VS Code publication on `main`; do not use the differently authenticated ChatGPT GitHub integration.
 - [x] Create responsibility-separated local implementation commits for data/statistics, grounded AI, web UI, read-only portfolio and deployment, followed by the documentation/verification commit. Configure only this repository's confirmed GustavoAlot noreply identity and `origin=https://github.com/GustavoAlot/AloTatics.git`, branch `main`. No force push or global credential/account change.
-- [ ] Publish the pinned public release asset, create the actual free hosting projects, configure their real origins and run the hosted smoke/browser checks. Prepared configuration is not a claim these external steps completed.
+- [x] Push all six responsibility-separated commits to `origin/main` through native Git as the confirmed owner. Verify remote head `40ae231` and the completed successful GitHub Actions run; preserve the original history without force push.
+- [x] Publish `portfolio-data-v1` with the reviewed ZIP and checksum sidecar. Verify GitHub's asset sizes/digests. The repository is private, so publishing the Release does not make its assets anonymously downloadable.
+- [ ] Resolve public artifact access after the owner's visibility decision. Do not make the private source/history public without explicit authorization or persist broad Git credentials in a host.
+- [ ] Create the actual free hosting projects, configure their real origins and run hosted smoke/browser checks. No Render/Vercel project or hosted URL has been verified.
 
 
 ## Recorded real-data portfolio preview — 2026-12-09

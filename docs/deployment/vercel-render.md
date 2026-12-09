@@ -5,6 +5,19 @@ development database, Riot/Gemini keys, live generation, reference worker or Lab
 Use the repository owner's **correct GitHub account** in VS Code and the hosts.
 The remote selected by the owner is `GustavoAlot/AloTatics`; keep its spelling.
 
+## Current delivery status
+
+The six implementation/documentation commits are already on `main`, and
+[GitHub Actions passed](https://github.com/GustavoAlot/AloTatics/actions/runs/48351352953)
+for `40ae231`. The [data Release](https://github.com/GustavoAlot/AloTatics/releases/tag/portfolio-data-v1)
+is uploaded with both verified assets. The repository is still **private**: its
+Release cannot yet be downloaded without authentication. Resolve the owner's
+visibility decision before creating the Render service. Do not add a broad local
+Git credential to the hosting environment to bypass this boundary.
+
+No hosted application URL is verified yet. The steps below remain the operator
+runbook; completed Git publication does not need to be repeated.
+
 ## Prepared public asset
 
 The reviewed archive is `.artifacts/deploy/alotactics-portfolio-v1.zip`, with the
@@ -50,7 +63,8 @@ the build intentionally uses no GitHub token. The configured URL is:
 https://github.com/GustavoAlot/AloTatics/releases/download/portfolio-data-v1/alotactics-portfolio-v1.zip
 ```
 
-This is the **prepared destination**, not a claim the release is already uploaded.
+The Release is already uploaded at this destination, but remains accessible only
+to authorized repository users while the repository is private.
 Do not replace an immutable release asset with different bytes. New data needs a
 new export/archive/tag/checksum and a reviewed configuration update.
 
@@ -59,6 +73,9 @@ new export/archive/tag/checksum and a reviewed configuration update.
 Choose a **Hobby workspace** and **Free web service**, import this repository as a
 Blueprint using `render.yaml`. It declares exactly one Python service, no paid
 disk/database, no worker and no second Node service. Automatic deploys are off.
+
+After anonymous asset access is resolved, open the [Render Blueprint import](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FGustavoAlot%2FAloTatics).
+Review the declared Free service before approving creation in the owner's account.
 
 The blueprint pins the public archive URL/checksum. Its build installs locked
 dependencies and downloads/verifies/installs the snapshot. Startup only reads the
