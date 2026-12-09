@@ -23,6 +23,45 @@ O módulo da aplicação agora exporta uma factory, sem criar configuração no 
 
 ## Hosting e política
 
+### Atualização: dados reais em uma cópia pública revisada
+
+O pedido de portfólio de 09/12/2026 acrescentou outra factory, sem enfraquecer as
+regras da demo fictícia. Um **snapshot público** é uma cópia congelada e selecionada
+dos dados que queremos demonstrar. Ele permite navegar sem depender de chaves,
+disponibilidade do modelo ou do banco pessoal.
+
+O fluxo é: coleta privada explícita → estatísticas materializadas → seleção do
+perfil/conversas → projeção de campos permitidos → artefato revisado → API de
+leitura. `demo/portfolio_export.py` copia somente as informações de exibição e duas
+tabelas de agregados; `demo/portfolio_app.py` reutiliza os cálculos de dashboard e
+as consultas estatísticas. O arquivo público não contém PUUIDs, sementes de coleta,
+execuções, prompts internos ou o histórico completo de conversas. As respostas
+publicadas preservam o texto/data; omitir erros do exemplo não os apaga da auditoria.
+
+O manifesto tem hashes para detectar mudança dos arquivos e só é escrito ao final.
+Isso não é uma assinatura: quem consegue substituir o arquivo e o manifesto pode
+recalcular hashes. A API também verifica contratos, tabelas permitidas e o snapshot
+selecionado. A revisão do texto continua necessária; contrato válido não prova
+qualidade da resposta.
+
+Um detalhe importante é o WAL do SQLite: a conexão de exportação usa `mode=ro`,
+para enxergar gravações já confirmadas do banco ativo. Só o arquivo público fechado
+usa `immutable=1`. Usar immutable no banco em uso pode ignorar dados recentes do
+WAL. O teste grava um valor confirmado antes de ler pelo exportador e exige vê-lo.
+
+Exemplos reais de testes: `test_portfolio.py` comprova omissão de falhas na cópia,
+preservação dos originais, impossibilidade de escrever na referência pública,
+rejeição de alterações e ausência de rotas privadas. `portfolio.test.tsx` comprova
+a seleção do perfil sem sincronizar, troca dos exemplos, data do relatório e
+filtros estatísticos. A prévia é iniciada com `scripts/preview_portfolio.py` e os
+resultados efetivos estão na [verificação](../verification/portfolio-preview-20261209.md).
+
+Experimento: modifique um texto no artefato local e tente iniciar a prévia; o hash
+deve impedir a carga. Faça isso em outra cópia, preservando o candidato revisado.
+Para entrevistas: por que exportar uma allowlist em vez de copiar todo o banco?
+Por que omitir falhas não autoriza apresentar um relatório antigo como novo?
+Quando uma referência congelada é suficiente e quando precisamos de atualização?
+
 `docs/deployment/public-demo.md` registra fontes oficiais verificadas, limitações dos planos e gates. `render.yaml` é apenas um blueprint para revisão. Não foram criadas contas, registrados produtos ou habilitados pagamentos. Banco fictício de leitura pode ser regenerado em armazenamento efêmero; dados pessoais e contadores de consumo não poderiam depender dessa mesma estratégia.
 
 Não colocamos chaves em `NEXT_PUBLIC_*`. A URL pública da API é definida antes do build web e o CORS usa a origem exata. A versão pública foi testada pela API local, mas o navegador/hosting real ainda exigem verificação própria. A revisão documental das políticas não equivale a aprovação da Riot ou certificação jurídica.
