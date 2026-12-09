@@ -9,7 +9,7 @@ This roadmap is incremental. Phases 0–5 define a deliberately small MVP; the o
 | 2 — First LLM integration | Official Gemini SDK, versioned prompts, validated diagnostics, token/latency capture | Real structured diagnostic with a configured key; explicit unavailable state without one; mocked tests | Implemented; real demo diagnosis and cache hit verified. Browser QA remains pending; broader quality evaluation is later work |
 | 3 — Coach and tools | Chat persistence, explicit tools, bounded loop and context, recorded tool executions | Questions execute actual allowlisted tools; missing evidence is acknowledged; first eval cases | Implemented; exact recent windows, 18 native replays and a real five-game demo review verified. Browser QA and broad semantic evaluation remain pending |
 | 4 — RAG | Authorized documents, chunking, embeddings, PostgreSQL/pgvector, set/patch filters and references | Retrieval can be evaluated separately; responses cite retrieved sources; no fabricated URLs | Implemented; 20-note real-vector baseline, 25 retrieval/cache/lexical cases and source-backed demo Coach verified. PostgreSQL/pgvector runtime and browser QA remain pending |
-| 5 — Quality and public-demo preparation | Guardrails, execution Lab, evaluations, quotas, deployment configuration and policy review | Credential-free checks/evals; documented free-tier limits; demo prepared; publication only with owner approval | Implemented locally: Lab, 55 offline cases, session/global controls and read-only demo candidate. No publication; owner/policy, browser/hosting and optional PostgreSQL gates remain pending |
+| 5 — Quality and public-demo preparation | Guardrails, execution Lab, evaluations, quotas, deployment configuration and policy review | Credential-free checks/evals; documented free-tier limits; demo prepared; publication only with owner approval | Implemented locally: Lab, offline evaluations and session/global controls. The later owner-authorized recorded portfolio is published and hosted HTTP checks pass; policy, browser QA and optional local PostgreSQL remain separate gates |
 | 6 — Later evolution | Screenshot analysis, LangGraph where justified, advanced observability, read-oriented MCP, composition lab, auth and approved public Riot integration | Independent scoped milestones; none blocks the initial MVP | Backlog |
 
 ## MVP completion criteria
@@ -20,8 +20,10 @@ routes. It preserves the selected profile, aggregate statistics and reviewed
 recorded excerpts rather than deploying the private database. See the
 [preview command](docs/deployment/portfolio-preview.md) and [actual verification](docs/verification/portfolio-preview-20261209.md).
 New collection and diagnostic attempts failed; the prepared historical sample is
-not claimed to be fresh. Public hosting, policy review and live inference remain
-separate gates.
+not claimed to be fresh. The owner-authorized recorded portfolio is now published
+on Vercel/Render and passed the combined GET-only verifier with exact-origin CORS.
+See the [actual deployment record](docs/verification/free-deployment-preparation-20261209.md).
+Policy review, rendered browser QA and live inference remain separate gates.
 
 After Phase 5, the player-facing UI was simplified without starting Phase 6: one profile search, four user functions, display-only game-name cleanup and internal analysis metadata kept in backend/docs. Lab/settings UI routes were retired; existing source URLs remain read-only. See `docs/verification/player-ui.md`; browser interaction QA is still pending.
 

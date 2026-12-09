@@ -1,5 +1,13 @@
 # AloTactics tasks
 
+## Bilingual portfolio README — 2026-12-09
+
+- [x] Replace the accumulated English milestone log with a coherent project introduction and add `README.pt-BR.md` with matching scope and reciprocal language links. Preserve English as the default technical entry point.
+- [x] Explain portfolio purpose, the public recorded/private interactive distinction, exact published sample/report dates, curated conversation selection and statistical/AI/hosting/privacy limitations before implementation details.
+- [x] Describe the implemented modular monolith, deterministic metrics, bounded tools, scoped RAG, persistence/audit and immutable publication; retain runnable credential-free setup/check commands and links to detailed guides instead of duplicating milestone history.
+- [x] Validate both READMEs with Prettier, 60 relative-link checks, reciprocal language navigation, identical reference targets, four matching command blocks and matching heading hierarchy. Pass Git whitespace checks and review factual parity; keep application code unchanged. Deliver the documentation as its own commit through the already authorized native Git workflow.
+- [x] Add the owner's actual Vercel address and repeat the combined GET-only deployment verifier after the owner configures Render's exact `WEB_ORIGIN`: readiness, public mode, CORS, read-only/private boundaries, saved data and all five web pages pass. Record HTTP scope without claiming browser execution or new semantic-quality measurements.
+
 ## Free deployment preparation and main publication — 2026-12-09
 
 - [x] Prepare a three-file public ZIP (31,201,909 bytes) and SHA-256 sidecar; keep the private DB, keys, backups and binary archive out of source history. Install the actual pinned archive with the real Render build script.
@@ -10,9 +18,10 @@
 - [x] Audit 427 source files and the four existing Git commits for credential patterns; none found. Owner confirms `GustavoAlot/AloTatics` and local Git/VS Code publication on `main`; do not use the differently authenticated ChatGPT GitHub integration.
 - [x] Create responsibility-separated local implementation commits for data/statistics, grounded AI, web UI, read-only portfolio and deployment, followed by the documentation/verification commit. Configure only this repository's confirmed GustavoAlot noreply identity and `origin=https://github.com/GustavoAlot/AloTatics.git`, branch `main`. No force push or global credential/account change.
 - [x] Push all six responsibility-separated commits to `origin/main` through native Git as the confirmed owner. Verify remote head `40ae231` and the completed successful GitHub Actions run; preserve the original history without force push.
-- [x] Publish `portfolio-data-v1` with the reviewed ZIP and checksum sidecar. Verify GitHub's asset sizes/digests. The repository is private, so publishing the Release does not make its assets anonymously downloadable.
-- [ ] Resolve public artifact access after the owner's visibility decision. Do not make the private source/history public without explicit authorization or persist broad Git credentials in a host.
-- [ ] Create the actual free hosting projects, configure their real origins and run hosted smoke/browser checks. No Render/Vercel project or hosted URL has been verified.
+- [x] Publish `portfolio-data-v1` with the reviewed ZIP and checksum sidecar; verify GitHub asset sizes/digests. Diagnose the initial Render HTTP 404: authenticated source cloning did not make the private Release anonymously downloadable.
+- [x] After the owner makes the repository public, verify the anonymous asset download, SHA-256 and a clean installation. A pre-existing local cache permission error is isolated; preserve existing files and use a new temporary directory. No broad Git credentials are persisted in a host.
+- [x] Owner creates the Render/Vercel services and supplies their actual origins. Guide the missing Vercel environment/Node settings and exact Render CORS configuration; the final GET-only hosted verifier passes with 556 games, 69 saved matches, two examples/seven answers and all five pages.
+- [ ] Complete manual rendered browser/mobile/keyboard QA. Passing hosted HTTP checks does not establish browser behavior or Riot registration/approval.
 
 
 ## Recorded real-data portfolio preview — 2026-12-09
@@ -26,7 +35,7 @@
 - [x] Final regression: 460 API tests passed (three optional PostgreSQL skips), all 64 web tests, ESLint, TypeScript, production preview build, Ruff lint/format and strict mypy. Real preview also verifies the served client API URL, absence of credential markers, and `q` + Enter shutdown. No visual browser pass is claimed.
 - [ ] Refresh the reference with a working Riot key and export a NEW reviewed candidate; the current key was rejected.
 - [ ] Obtain a valid new diagnostic if desired; the attempted new response did not pass evidence validation.
-- [ ] Owner reviews the local UI/texts; browser visual QA, Riot registration/policy resolution, hosting/artifact distribution, publication and Git commit remain pending. The 269 MiB aggregate file is ignored, not added to Git.
+- [ ] Complete owner UI/text review, rendered browser QA and Riot registration/policy resolution. Source/artifact publication and hosted HTTP checks are recorded in the deployment follow-up above; the 269 MiB aggregate file remains outside source Git history.
 
 
 ## Visible conversation player — 2026-12-09

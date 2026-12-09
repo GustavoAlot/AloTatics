@@ -56,17 +56,71 @@ completed with `conclusion=success` for that head. This records the observed ove
 workflow result, not an inference from local test results.
 
 The [portfolio-data-v1 Release](https://github.com/GustavoAlot/AloTatics/releases/tag/portfolio-data-v1)
-was published with both assets. A fresh authenticated API check confirmed the ZIP's
-31,201,909-byte size and pinned SHA-256, plus the 95-byte checksum sidecar. The same
-check confirmed that the repository remains **private**. A published Release in a
-private repository is not anonymously downloadable; the credential-free Render
-build cannot use it yet. The owner has been asked to decide whether the source,
-history and reviewed Release may become public. No visibility change was made.
+was published with both assets. An authenticated API check confirmed the ZIP's
+31,201,909-byte size and pinned SHA-256, plus the 95-byte checksum sidecar. At that
+initial checkpoint the repository was private. This caused the first actual Render
+build to fail with HTTP 404 on the anonymous asset download, despite successful
+dependency installation and authenticated source access.
 
-No Render/Vercel project or hosted URL has been verified. Host credentials are not
-configured in this environment. No paid resource or provider secret is included in
-source. Anonymous artifact download, hosted checks, account eligibility/limits,
-Riot registration/policy and browser visual QA remain separate external results.
+The owner subsequently made the repository public. An actual anonymous download
+passed the outer SHA-256 check. A first local reuse attempt hit a Windows permission
+error reading the pre-existing cache manifest; a separate clean temporary install
+then passed archive/inner-manifest/contracts validation. No provider credentials
+were used and no asset bytes were changed.
+
+## Actual hosted checks and README follow-up
+
+The owner supplied the deployed API and frontend addresses:
+
+- API: `https://alotactics-portfolio-api.onrender.com`.
+- Frontend: `https://alo-tatics-bay.vercel.app`.
+
+The first Vercel build log showed an absent `NEXT_PUBLIC_API_URL` and Node 26,
+instead of the documented Node 24. The owner was instructed to configure the API
+URL for the target environments, select Node 24 and redeploy. No project settings
+were altered by the agent and the final Node version is not independently asserted.
+
+API-only GET checks passed: exact `portfolio-v1` readiness, disabled live providers,
+read-only OpenAPI, three private administrative routes returning 404 and foreign
+origin denial. The first combined check then failed the exact-origin CORS condition.
+After the owner configured `WEB_ORIGIN=https://alo-tatics-bay.vercel.app` and
+reported a completed API redeploy, the actual combined command passed:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify_portfolio_deployment.py --api https://alotactics-portfolio-api.onrender.com --web https://alo-tatics-bay.vercel.app
+```
+
+Its returned result was:
+
+```json
+{
+  "examples": 2,
+  "insight_recorded_at": "2026-12-05T15:52:45.492008Z",
+  "private_routes_blocked": true,
+  "read_only": true,
+  "reference_games": 556,
+  "saved_answers": 7,
+  "status": "passed",
+  "stored_matches": 69
+}
+```
+
+The verifier checked the exact frontend CORS origin, foreign-origin denial, mode,
+readiness, absence of private/write routes, saved examples/report/statistics and
+HTTP 200 for overview, history, Coach, Insights and privacy. It does not run browser
+JavaScript or prove visual, mobile or keyboard behavior.
+
+The bilingual README follow-up replaces stale milestone claims with matching
+English/Portuguese purpose, limitations, public/private capabilities, architecture,
+AI/statistical flow and local instructions. Documentation validation checks actual
+60 relative targets, reciprocal language links, identical reference-target sets,
+four matching PowerShell blocks, heading hierarchy, Prettier formatting and Git
+whitespace; all passed. Full application tests above are historical results from the
+preceding implementation regression, not tests rerun for documentation-only edits.
+
+No paid resource or provider secret is included in source. Host account eligibility,
+Riot registration/approval, manual browser QA, broad real-model semantic quality and
+regional-scale operation remain separate from these successful HTTP checks.
 
 See [deployment instructions](../deployment/vercel-render.md),
 [ADR 0020](../decisions/0020-free-portfolio-delivery.md) and

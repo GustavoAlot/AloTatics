@@ -2,7 +2,10 @@
 
 This candidate uses a reviewed frozen copy of real data. It does not publish or
 modify the development database, call Riot/Gemini, accept new conversations or
-collect visitor questions. Hosting and Git publication have not been performed.
+collect visitor questions. Source and the reviewed Release are now published; the
+actual Vercel/Render deployment passed the combined HTTP verifier. See the
+[deployment runbook](vercel-render.md) for current origins and
+[verification](../verification/free-deployment-preparation-20261209.md) for limits.
 
 ## Review the prepared candidate
 
@@ -69,7 +72,7 @@ actual counts. Inspect the texts and original dates before choosing an artifact 
 publication. The original private records, failure history and execution metadata
 are preserved; no database migration is needed for this snapshot runtime.
 
-## Later deployment
+## Read-only runtime and deployment
 
 The stateless API can run with:
 
@@ -77,10 +80,10 @@ The stateless API can run with:
 .\.venv\Scripts\python.exe scripts/serve_portfolio.py --directory .artifacts/portfolio/current --port 8001
 ```
 
-Actual hosting requires explicit HTTPS frontend origins, a frontend build with its
-public API URL and an approved way to distribute the reviewed artifact. The current
-uncompressed reference is approximately 269 MiB, excluded from Git; a compressed
-release artifact/object store or a smaller reviewed export is a later packaging
-decision. Do not commit `.env`, the private DB or backups. Riot registration/policy
-review and owner publication approval remain pending. Live inference would require
-a separate access/privacy/audience and abuse-control implementation.
+Hosting requires explicit HTTPS frontend origins and a frontend build with its
+public API URL. The current uncompressed reference is approximately 269 MiB and
+stays outside source history; the reviewed compressed archive is distributed as
+the pinned GitHub Release asset described in the [runbook](vercel-render.md).
+Do not commit `.env`, the private DB or backups. Successful deployment does not
+establish Riot registration/approval. Live inference would require separate owner
+authorization and an access/privacy/audience and abuse-control implementation.
