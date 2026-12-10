@@ -53,10 +53,38 @@ The targeted seven-test portfolio suite passed, followed by the full API suite:
 passed. No frontend source changed, so no new frontend build is claimed for this
 backend/query-verifier change. Git whitespace checks also passed.
 
-The source fix requires a new deploy of the Render API. Render automatic deploys
-are disabled, so a Git push alone does not establish that the live service is
-fixed. Repeat the revised verifier after the owner deploys the corrected commit;
-retain the pre-fix observations above rather than rewriting them as success.
+The source fix was published as `8ab2eea`. Render automatic deploys are disabled,
+so a Git push alone did not update the live API. An initial status check on
+2026-12-10 still returned 422; the public OpenAPI still showed the old numeric
+literal schemas. The owner then reported another completed deployment.
+
+### Hosted confirmation — 2026-12-10
+
+The revised GET-only verifier passed against
+`https://alotactics-portfolio-api.onrender.com` and
+`https://alo-tatics-bay.vercel.app`, returning:
+
+```json
+{
+  "dashboard_filter_checks": 7,
+  "examples": 2,
+  "insight_recorded_at": "2026-12-05T15:52:45.492008Z",
+  "private_routes_blocked": true,
+  "read_only": true,
+  "reference_games": 556,
+  "saved_answers": 7,
+  "status": "passed",
+  "stored_matches": 69
+}
+```
+
+This covers the six supported limit/queue pairs, explicit set/patch filtering,
+a returned match detail, public saved content, exact CORS, private-route/read-only
+checks and HTTP 200 for the five pages. The actual public snapshot also passed
+local HTTP reads with 10/20/50 ranked Set 19 matches; its normal-queue selection
+correctly returned zero. Saved data was not refreshed or rewritten. These checks
+verify the reported query-contract fix; they do not claim full browser rendering,
+mobile/keyboard QA or new model-quality evaluation.
 
 Relevant contracts: [FastAPI query conversion](https://fastapi.tiangolo.com/tutorial/query-params/),
 [Pydantic literal validation](https://docs.pydantic.dev/latest/api/standard_library_types/#literals).

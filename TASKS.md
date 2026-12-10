@@ -6,7 +6,7 @@
 - [x] Parse numeric dashboard filters as integers and explicitly enforce the supported limits/queues, matching private-route behavior. Add a failing-then-passing HTTP regression for browser-serialized values, set/patch/queue isolation, supported limits and malformed/unsupported filters.
 - [x] Extend the GET-only deployment verifier to send the browser's default filters, exercise all six limit/queue pairs, a returned set/patch and actual match detail. Retain existing privacy/mode/CORS checks; do not claim this executes browser JavaScript.
 - [x] Pass the full API regression (476 passed, three optional PostgreSQL skips), all 70 web tests, Ruff lint/format, strict mypy and Git whitespace checks. Deliver a scoped fix commit; no frontend source, artifact/data refresh or provider calls are involved.
-- [ ] Verify the hosted filtered reads and revised deployment smoke after the owner redeploys the corrected Render API; a push alone does not update this manually deployed service.
+- [x] On 2026-12-10, after the owner's Render redeploy, pass the revised hosted verifier: seven dashboard filter checks, returned match detail, 69 stored matches, 556 reference games, two examples/seven answers, exact CORS, private-route protection and all five HTML pages. Render rollout is verified by these reads; rendered browser/mobile/keyboard QA remains separate.
 
 ## Provider constraints and personal motivation — 2026-12-09
 
