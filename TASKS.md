@@ -3,7 +3,9 @@
 ## Riot website ownership verification — 2026-12-10
 
 - [x] Read the owner's production-key verification screenshot and the installed Next.js public-folder guide. Add `apps/web/public/riot.txt` with only the public ownership challenge: 36 ASCII bytes, no BOM/newline. This is a public verification marker, not an API key; live integration flags and provider credentials remain untouched.
-- [x] Publish the static marker as `a9bb59b` through the authorized Git/Vercel workflow. Verify `https://alo-tatics-bay.vercel.app/riot.txt` returns HTTP 200, `text/plain; charset=utf-8` and exactly the expected 36 bytes. The owner completes the portal's Verify URL action; serving the file does not establish Riot approval or production access.
+- [x] Publish the initial marker as `a9bb59b` and verify HTTP 200, plain text and 36 bytes. That check matched the initial transcription, not a successful portal verification: the owner subsequently supplied portal text identifying `4cc2` where the file contained `4ce2`.
+- [x] Correct the public marker to the latest pasted portal challenge (`4cc2`) and publish through the authorized Git/Vercel workflow, retaining exactly 36 ASCII bytes without BOM or whitespace. No provider configuration or application logic changes.
+- [ ] Owner retries Verify URL after the corrected marker is deployed. File availability alone does not establish Riot verification, approval or production access.
 
 ## Public dashboard HTTP 422 — 2026-12-09
 
